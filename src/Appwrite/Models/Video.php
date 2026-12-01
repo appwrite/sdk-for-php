@@ -43,6 +43,7 @@ readonly class Video
      * @param int $audioSampleRate audio sample rate in hertz.
      * @param VideoTimelineStatus $timelineStatus thumbnail timeline job status: one of `pending`, `started`, `ready`, `skipped` (source has no video track) or `error`.
      * @param string $timelineError why the timeline job failed. empty unless `timelinestatus` is `error`.
+     * @param list<VideoRendition> $renditions ready renditions of the video, lowest resolution first.
      */
     public function __construct(
         public string $id,
@@ -69,7 +70,8 @@ readonly class Video
         public int $audioBitRate,
         public int $audioSampleRate,
         public VideoTimelineStatus $timelineStatus,
-        public string $timelineError
+        public string $timelineError,
+        public array $renditions
     ) {
     }
 
@@ -104,6 +106,7 @@ readonly class Video
             'audioSampleRate' => 0,
             'timelineStatus' => "pending",
             'timelineError' => "",
+            'renditions' => [],
         ];
 
         return new static(
@@ -131,7 +134,13 @@ readonly class Video
             audioBitRate: $data['audioBitRate'],
             audioSampleRate: $data['audioSampleRate'],
             timelineStatus: static::hydrateTypedValue(VideoTimelineStatus::class, $data['timelineStatus']),
-            timelineError: $data['timelineError']
+            timelineError: $data['timelineError'],
+            renditions: is_array($data['renditions'])
+                ? array_map(
+                    static fn (mixed $item): mixed => static::hydrateTypedValue(VideoRendition::class, $item),
+                    $data['renditions']
+                )
+                : $data['renditions']
         );
     }
 
@@ -165,7 +174,8 @@ readonly class Video
             'audioBitRate' => static::serializeValue($this->audioBitRate),
             'audioSampleRate' => static::serializeValue($this->audioSampleRate),
             'timelineStatus' => static::serializeValue($this->timelineStatus),
-            'timelineError' => static::serializeValue($this->timelineError)
+            'timelineError' => static::serializeValue($this->timelineError),
+            'renditions' => static::serializeValue($this->renditions)
         ];
     }
 }

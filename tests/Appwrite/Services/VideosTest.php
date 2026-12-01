@@ -55,7 +55,30 @@ final class VideosTest extends TestCase
                     "audioBitRate" => 127999,
                     "audioSampleRate" => 48000,
                     "timelineStatus" => "pending",
-                    "timelineError" => "The requested file is not a valid video or audio file (ffprobe: Invalid data found when processing input)"
+                    "timelineError" => "The requested file is not a valid video or audio file (ffprobe: Invalid data found when processing input)",
+                    "renditions" => [
+                        [
+                            "\$id" => "5e5ea5c16897e",
+                            "\$createdAt" => "2020-10-15T06:38:00.000+00:00",
+                            "\$updatedAt" => "2020-10-15T06:38:00.000+00:00",
+                            "videoId" => "5e5ea5c16897e",
+                            "profileId" => "d5fg5ehg1c168g7c",
+                            "name" => "1280X720@3679",
+                            "startedAt" => "2020-10-15T06:38:00.000+00:00",
+                            "endedAt" => "2020-10-15T06:38:00.000+00:00",
+                            "width" => 1280,
+                            "height" => 720,
+                            "videoBitRate" => 3551000,
+                            "audioBitRate" => 128000,
+                            "targetDuration" => 6.006,
+                            "status" => "pending",
+                            "error" => "The requested file is not a valid video or audio file (ffprobe: Invalid data found when processing input)",
+                            "progress" => 88,
+                            "output" => "hls",
+                            "codec" => "h264",
+                            "size" => 18350080
+                        ]
+                    ]
                 ]
             ]
         ];
@@ -115,7 +138,30 @@ final class VideosTest extends TestCase
             "audioBitRate" => 127999,
             "audioSampleRate" => 48000,
             "timelineStatus" => "pending",
-            "timelineError" => "The requested file is not a valid video or audio file (ffprobe: Invalid data found when processing input)"
+            "timelineError" => "The requested file is not a valid video or audio file (ffprobe: Invalid data found when processing input)",
+            "renditions" => [
+                [
+                    "\$id" => "5e5ea5c16897e",
+                    "\$createdAt" => "2020-10-15T06:38:00.000+00:00",
+                    "\$updatedAt" => "2020-10-15T06:38:00.000+00:00",
+                    "videoId" => "5e5ea5c16897e",
+                    "profileId" => "d5fg5ehg1c168g7c",
+                    "name" => "1280X720@3679",
+                    "startedAt" => "2020-10-15T06:38:00.000+00:00",
+                    "endedAt" => "2020-10-15T06:38:00.000+00:00",
+                    "width" => 1280,
+                    "height" => 720,
+                    "videoBitRate" => 3551000,
+                    "audioBitRate" => 128000,
+                    "targetDuration" => 6.006,
+                    "status" => "pending",
+                    "error" => "The requested file is not a valid video or audio file (ffprobe: Invalid data found when processing input)",
+                    "progress" => 88,
+                    "output" => "hls",
+                    "codec" => "h264",
+                    "size" => 18350080
+                ]
+            ]
         ];
 
         $this->client
@@ -212,7 +258,30 @@ final class VideosTest extends TestCase
             "audioBitRate" => 127999,
             "audioSampleRate" => 48000,
             "timelineStatus" => "pending",
-            "timelineError" => "The requested file is not a valid video or audio file (ffprobe: Invalid data found when processing input)"
+            "timelineError" => "The requested file is not a valid video or audio file (ffprobe: Invalid data found when processing input)",
+            "renditions" => [
+                [
+                    "\$id" => "5e5ea5c16897e",
+                    "\$createdAt" => "2020-10-15T06:38:00.000+00:00",
+                    "\$updatedAt" => "2020-10-15T06:38:00.000+00:00",
+                    "videoId" => "5e5ea5c16897e",
+                    "profileId" => "d5fg5ehg1c168g7c",
+                    "name" => "1280X720@3679",
+                    "startedAt" => "2020-10-15T06:38:00.000+00:00",
+                    "endedAt" => "2020-10-15T06:38:00.000+00:00",
+                    "width" => 1280,
+                    "height" => 720,
+                    "videoBitRate" => 3551000,
+                    "audioBitRate" => 128000,
+                    "targetDuration" => 6.006,
+                    "status" => "pending",
+                    "error" => "The requested file is not a valid video or audio file (ffprobe: Invalid data found when processing input)",
+                    "progress" => 88,
+                    "output" => "hls",
+                    "codec" => "h264",
+                    "size" => 18350080
+                ]
+            ]
         ];
 
         $this->client
@@ -268,7 +337,30 @@ final class VideosTest extends TestCase
             "audioBitRate" => 127999,
             "audioSampleRate" => 48000,
             "timelineStatus" => "pending",
-            "timelineError" => "The requested file is not a valid video or audio file (ffprobe: Invalid data found when processing input)"
+            "timelineError" => "The requested file is not a valid video or audio file (ffprobe: Invalid data found when processing input)",
+            "renditions" => [
+                [
+                    "\$id" => "5e5ea5c16897e",
+                    "\$createdAt" => "2020-10-15T06:38:00.000+00:00",
+                    "\$updatedAt" => "2020-10-15T06:38:00.000+00:00",
+                    "videoId" => "5e5ea5c16897e",
+                    "profileId" => "d5fg5ehg1c168g7c",
+                    "name" => "1280X720@3679",
+                    "startedAt" => "2020-10-15T06:38:00.000+00:00",
+                    "endedAt" => "2020-10-15T06:38:00.000+00:00",
+                    "width" => 1280,
+                    "height" => 720,
+                    "videoBitRate" => 3551000,
+                    "audioBitRate" => 128000,
+                    "targetDuration" => 6.006,
+                    "status" => "pending",
+                    "error" => "The requested file is not a valid video or audio file (ffprobe: Invalid data found when processing input)",
+                    "progress" => 88,
+                    "output" => "hls",
+                    "codec" => "h264",
+                    "size" => 18350080
+                ]
+            ]
         ];
 
         $this->client
