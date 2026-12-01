@@ -71,7 +71,7 @@ readonly class Video
         public int $audioSampleRate,
         public VideoTimelineStatus $timelineStatus,
         public string $timelineError,
-        public array $renditions
+public array $renditions = []
     ) {
     }
 
