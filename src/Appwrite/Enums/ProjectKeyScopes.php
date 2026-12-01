@@ -123,7 +123,6 @@ class ProjectKeyScopes implements JsonSerializable, Stringable
     private static ProjectKeyScopes $REVIEWSWRITE;
     private static ProjectKeyScopes $PRESENCESREAD;
     private static ProjectKeyScopes $PRESENCESWRITE;
-    private static ProjectKeyScopes $VIDEOSPLAY;
     private static ProjectKeyScopes $VIDEOSREAD;
     private static ProjectKeyScopes $VIDEOSWRITE;
     private static ProjectKeyScopes $DEDICATEDDATABASESEXECUTE;
@@ -845,12 +844,6 @@ class ProjectKeyScopes implements JsonSerializable, Stringable
 
         return self::$PRESENCESWRITE;
     }
-    public static function VIDEOSPLAY(): ProjectKeyScopes
-    {
-        self::$VIDEOSPLAY ??= new ProjectKeyScopes('videos.play');
-
-        return self::$VIDEOSPLAY;
-    }
     public static function VIDEOSREAD(): ProjectKeyScopes
     {
         self::$VIDEOSREAD ??= new ProjectKeyScopes('videos.read');
@@ -1101,7 +1094,6 @@ class ProjectKeyScopes implements JsonSerializable, Stringable
             'reviews.write' => self::REVIEWSWRITE(),
             'presences.read' => self::PRESENCESREAD(),
             'presences.write' => self::PRESENCESWRITE(),
-            'videos.play' => self::VIDEOSPLAY(),
             'videos.read' => self::VIDEOSREAD(),
             'videos.write' => self::VIDEOSWRITE(),
             'dedicatedDatabases.execute' => self::DEDICATEDDATABASESEXECUTE(),
