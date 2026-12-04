@@ -12,7 +12,7 @@ $client = (new Client())
 $account = new Account($client);
 
 $result = $account->updateRecoveryOTP(
-    userId: '<USER_ID>',
+    tokenId: '<TOKEN_ID>',
     secret: '<SECRET>',
     password: 'password'
 );

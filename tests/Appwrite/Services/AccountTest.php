@@ -1816,9 +1816,9 @@ final class AccountTest extends TestCase
                 '/account/recovery/otp',
                 Mockery::any(),
                 Mockery::on(function (array $params): bool {
-                    $this->assertSame(['userId', 'secret', 'password'], array_keys($params));
+                    $this->assertSame(['tokenId', 'secret', 'password'], array_keys($params));
                     $expected = [
-                        'userId' => "<USER_ID>",
+                        'tokenId' => "<TOKEN_ID>",
                         'secret' => "<SECRET>",
                         'password' => "password",
                     ];
@@ -1833,7 +1833,7 @@ final class AccountTest extends TestCase
             ->andReturn('');
 
         $response = $this->account->updateRecoveryOTP(
-            "<USER_ID>",
+            "<TOKEN_ID>",
             "<SECRET>",
             "password"
         );
@@ -2359,9 +2359,9 @@ final class AccountTest extends TestCase
                 '/account/sessions/token',
                 Mockery::any(),
                 Mockery::on(function (array $params): bool {
-                    $this->assertSame(['userId', 'secret'], array_keys($params));
+                    $this->assertSame(['tokenId', 'secret'], array_keys($params));
                     $expected = [
-                        'userId' => "<USER_ID>",
+                        'tokenId' => "<TOKEN_ID>",
                         'secret' => "<SECRET>",
                     ];
                     $this->assertSame($expected, array_intersect_key($params, $expected));
@@ -2375,7 +2375,7 @@ final class AccountTest extends TestCase
             ->andReturn('');
 
         $response = $this->account->createSession(
-            "<USER_ID>",
+            "<TOKEN_ID>",
             "<SECRET>"
         );
 
