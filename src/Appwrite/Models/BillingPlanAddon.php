@@ -18,10 +18,14 @@ readonly class BillingPlanAddon
      *
      * @param BillingPlanAddonDetails|null $seats addon seats
      * @param BillingPlanAddonDetails|null $projects addon projects
+     * @param BillingPlanAddonDetails|null $probes addon synthetic checks
+     * @param BillingPlanAddonDetails|null $responders addon on-call responders
      */
     public function __construct(
         public ?BillingPlanAddonDetails $seats = null,
-        public ?BillingPlanAddonDetails $projects = null
+        public ?BillingPlanAddonDetails $projects = null,
+        public ?BillingPlanAddonDetails $probes = null,
+        public ?BillingPlanAddonDetails $responders = null
     ) {
     }
 
@@ -33,7 +37,9 @@ readonly class BillingPlanAddon
 
         return new static(
             seats: array_key_exists('seats', $data) ? static::hydrateTypedValue(BillingPlanAddonDetails::class, $data['seats'], true) : null,
-            projects: array_key_exists('projects', $data) ? static::hydrateTypedValue(BillingPlanAddonDetails::class, $data['projects'], true) : null
+            projects: array_key_exists('projects', $data) ? static::hydrateTypedValue(BillingPlanAddonDetails::class, $data['projects'], true) : null,
+            probes: array_key_exists('probes', $data) ? static::hydrateTypedValue(BillingPlanAddonDetails::class, $data['probes'], true) : null,
+            responders: array_key_exists('responders', $data) ? static::hydrateTypedValue(BillingPlanAddonDetails::class, $data['responders'], true) : null
         );
     }
 
@@ -44,7 +50,9 @@ readonly class BillingPlanAddon
     {
         return [
             'seats' => static::serializeValue($this->seats),
-            'projects' => static::serializeValue($this->projects)
+            'projects' => static::serializeValue($this->projects),
+            'probes' => static::serializeValue($this->probes),
+            'responders' => static::serializeValue($this->responders)
         ];
     }
 }

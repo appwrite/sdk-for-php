@@ -25,12 +25,14 @@ readonly class Organization
      * @param array $budgetAlerts project budget limit
      * @param array $budgetNotify organization roles whose confirmed members are emailed when a budget alert fires.
      * @param array $budgetCritical budget alert percentages whose push notifications are critical.
+     * @param bool $reviewCreditsOverage whether code reviews keep running past the included review credits and bill the extra. when false, reviews stop at the allowance and no extra credits are billed.
      * @param string $billingPlan organization's billing plan id.
      * @param string $billingPlanId organization's billing plan id.
      * @param BillingPlan $billingPlanDetails organization's billing plan.
      * @param string $billingEmail billing email set for the organization.
      * @param string $status team status.
      * @param bool $markedForDeletion marked for deletion
+     * @param bool $ssoRequired whether members on the organization's verified domains must reach it through single sign-on. owners are exempt and can always sign in with any method.
      * @param string $platform product with which the organization is associated (appwrite or imagine)
      * @param array $projects selected projects
      * @param int|null $billingBudget project budget limit. null when no budget is set.
@@ -65,12 +67,14 @@ readonly class Organization
         public array $budgetAlerts,
         public array $budgetNotify,
         public array $budgetCritical,
+        public bool $reviewCreditsOverage,
         public string $billingPlan,
         public string $billingPlanId,
         public BillingPlan $billingPlanDetails,
         public string $billingEmail,
         public string $status,
         public bool $markedForDeletion,
+        public bool $ssoRequired,
         public string $platform,
         public array $projects,
         public ?int $billingBudget = null,
@@ -111,11 +115,13 @@ readonly class Organization
             'budgetAlerts' => [75],
             'budgetNotify' => ["owner", "billing"],
             'budgetCritical' => [],
+            'reviewCreditsOverage' => true,
             'billingPlan' => "tier-0",
             'billingPlanId' => "tier-0",
             'billingEmail' => "",
             'status' => "draft",
             'markedForDeletion' => false,
+            'ssoRequired' => false,
             'platform' => "appwrite",
             'projects' => [],
         ];
@@ -137,12 +143,14 @@ readonly class Organization
             budgetAlerts: $data['budgetAlerts'],
             budgetNotify: $data['budgetNotify'],
             budgetCritical: $data['budgetCritical'],
+            reviewCreditsOverage: $data['reviewCreditsOverage'],
             billingPlan: $data['billingPlan'],
             billingPlanId: $data['billingPlanId'],
             billingPlanDetails: static::hydrateTypedValue(BillingPlan::class, $data['billingPlanDetails']),
             billingEmail: $data['billingEmail'],
             status: $data['status'],
             markedForDeletion: $data['markedForDeletion'],
+            ssoRequired: $data['ssoRequired'],
             platform: $data['platform'],
             projects: $data['projects'],
             billingBudget: $data['billingBudget'] ?? null,
@@ -185,6 +193,7 @@ readonly class Organization
             'budgetAlerts' => static::serializeValue($this->budgetAlerts),
             'budgetNotify' => static::serializeValue($this->budgetNotify),
             'budgetCritical' => static::serializeValue($this->budgetCritical),
+            'reviewCreditsOverage' => static::serializeValue($this->reviewCreditsOverage),
             'billingPlan' => static::serializeValue($this->billingPlan),
             'billingPlanId' => static::serializeValue($this->billingPlanId),
             'billingPlanDetails' => static::serializeValue($this->billingPlanDetails),
@@ -211,6 +220,7 @@ readonly class Organization
             'billingPlanDowngrade' => static::serializeValue($this->billingPlanDowngrade),
             'billingTaxId' => static::serializeValue($this->billingTaxId),
             'markedForDeletion' => static::serializeValue($this->markedForDeletion),
+            'ssoRequired' => static::serializeValue($this->ssoRequired),
             'platform' => static::serializeValue($this->platform),
             'projects' => static::serializeValue($this->projects)
         ];

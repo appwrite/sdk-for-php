@@ -69,7 +69,7 @@ class Sites extends Service
      *
      * @throws AppwriteException
      */
-    public function create(string $siteId, string $name, Framework $framework, BuildRuntime $buildRuntime, ?bool $enabled = null, ?bool $logging = null, ?int $timeout = null, ?string $installCommand = null, ?string $buildCommand = null, ?string $startCommand = null, ?string $outputDirectory = null, ?Adapter $adapter = null, ?string $installationId = null, ?string $fallbackFile = null, ?string $providerRepositoryId = null, ?string $providerBranch = null, ?bool $providerSilentMode = null, ?string $providerRootDirectory = null, ?array $providerBranches = null, ?array $providerPaths = null, ?string $buildSpecification = null, ?string $runtimeSpecification = null, ?int $deploymentRetention = null, ?array $scopes = null, ?string $description = null): \Appwrite\Models\Site
+    public function create(string $siteId, string $name, Framework $framework, BuildRuntime $buildRuntime, ?bool $enabled = null, ?bool $logging = null, ?int $timeout = null, ?string $installCommand = null, ?string $buildCommand = null, ?string $startCommand = null, ?string $outputDirectory = null, ?Adapter $adapter = null, ?string $installationId = null, ?string $fallbackFile = null, ?string $providerRepositoryId = null, ?string $providerBranch = null, ?bool $providerSilentMode = null, ?string $providerRootDirectory = null, ?array $providerBranches = null, ?array $providerPaths = null, ?string $buildSpecification = null, ?string $runtimeSpecification = null, ?int $deploymentRetention = null, ?array $scopes = null, ?string $description = null, ?bool $providerComments = null, ?bool $providerDeployments = null, ?bool $providerStatuses = null): \Appwrite\Models\Site
     {
         $apiPath = str_replace(
             [],
@@ -165,6 +165,18 @@ class Sites extends Service
 
         if (!is_null($description)) {
             $apiParams['description'] = $description;
+        }
+
+        if (!is_null($providerComments)) {
+            $apiParams['providerComments'] = $providerComments;
+        }
+
+        if (!is_null($providerDeployments)) {
+            $apiParams['providerDeployments'] = $providerDeployments;
+        }
+
+        if (!is_null($providerStatuses)) {
+            $apiParams['providerStatuses'] = $providerStatuses;
         }
 
         $apiHeaders = [];
@@ -308,7 +320,7 @@ class Sites extends Service
      *
      * @throws AppwriteException
      */
-    public function update(string $siteId, string $name, Framework $framework, ?bool $enabled = null, ?bool $logging = null, ?int $timeout = null, ?string $installCommand = null, ?string $buildCommand = null, ?string $startCommand = null, ?string $outputDirectory = null, ?BuildRuntime $buildRuntime = null, ?Adapter $adapter = null, ?string $fallbackFile = null, ?string $installationId = null, ?string $providerRepositoryId = null, ?string $providerBranch = null, ?bool $providerSilentMode = null, ?string $providerRootDirectory = null, ?array $providerBranches = null, ?array $providerPaths = null, ?string $buildSpecification = null, ?string $runtimeSpecification = null, ?int $deploymentRetention = null, ?array $scopes = null, ?string $description = null): \Appwrite\Models\Site
+    public function update(string $siteId, string $name, Framework $framework, ?bool $enabled = null, ?bool $logging = null, ?int $timeout = null, ?string $installCommand = null, ?string $buildCommand = null, ?string $startCommand = null, ?string $outputDirectory = null, ?BuildRuntime $buildRuntime = null, ?Adapter $adapter = null, ?string $fallbackFile = null, ?string $installationId = null, ?string $providerRepositoryId = null, ?string $providerBranch = null, ?bool $providerSilentMode = null, ?string $providerRootDirectory = null, ?array $providerBranches = null, ?array $providerPaths = null, ?string $buildSpecification = null, ?string $runtimeSpecification = null, ?int $deploymentRetention = null, ?array $scopes = null, ?string $description = null, ?bool $providerComments = null, ?bool $providerDeployments = null, ?bool $providerStatuses = null): \Appwrite\Models\Site
     {
         if ($siteId === '') {
             throw new AppwriteException('Missing required parameter: "siteId"');
@@ -358,6 +370,9 @@ class Sites extends Service
         $apiParams['deploymentRetention'] = $deploymentRetention;
         $apiParams['scopes'] = $scopes;
         $apiParams['description'] = $description;
+        $apiParams['providerComments'] = $providerComments;
+        $apiParams['providerDeployments'] = $providerDeployments;
+        $apiParams['providerStatuses'] = $providerStatuses;
 
         $apiHeaders = [];
         $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');

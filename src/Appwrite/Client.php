@@ -45,11 +45,11 @@ class Client
      *
      */
     protected array $headers = [
-        'user-agent' => 'AppwritePHPSDK/33.0.0 ()',
+        'user-agent' => 'AppwritePHPSDK/34.0.0 ()',
         'x-sdk-name' => 'PHP',
         'x-sdk-platform' => 'server',
         'x-sdk-language' => 'php',
-        'x-sdk-version' => '33.0.0',
+        'x-sdk-version' => '34.0.0',
     ];
 
     /**
@@ -108,7 +108,7 @@ class Client
     public function __construct(private readonly ?ClientInterface $transport = null)
     {
         $this->requestFactory = new RequestFactory();
-        $this->headers['X-Appwrite-Response-Format'] = '2.7.2';
+        $this->headers['X-Appwrite-Response-Format'] = '3.0.0';
     }
 
     /**
@@ -242,6 +242,21 @@ class Client
     {
         $this->addHeader('X-Forwarded-User-Agent', $value);
         $this->config['forwardeduseragent'] = $value;
+
+        return $this;
+    }
+
+    /**
+     * Set ForwardedIP
+     *
+     * The IP address of the client that made the request
+     *
+     *
+     */
+    public function setForwardedIP(string $value): Client
+    {
+        $this->addHeader('X-Forwarded-IP', $value);
+        $this->config['forwardedip'] = $value;
 
         return $this;
     }

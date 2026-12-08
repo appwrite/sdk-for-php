@@ -1540,6 +1540,45 @@ final class ProjectTest extends TestCase
 
         $this->assertInstanceOf(\Appwrite\Models\OAuth2Autodesk::class, $response);
     }
+    public function testMethodUpdateOAuth2Bird(): void
+    {
+        $data = [
+            "\$id" => "github",
+            "enabled" => true,
+            "clientId" => "oac_01m7sv000000000000008r9qt6",
+            "clientSecret" => "D6XGgt0000000000000000000000000000000l7JvQ8"
+        ];
+
+        $this->client
+            ->expects()->call(
+                'PATCH',
+                '/project/oauth2/bird',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['clientId', 'clientSecret', 'enabled'], array_keys($params));
+                    $expected = [
+                        'clientId' => "<CLIENT_ID>",
+                        'clientSecret' => "<CLIENT_SECRET>",
+                        'enabled' => false,
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->project->updateOAuth2Bird(
+            clientId: "<CLIENT_ID>",
+            clientSecret: "<CLIENT_SECRET>",
+            enabled: false
+        );
+
+        $this->assertInstanceOf(\Appwrite\Models\OAuth2Bird::class, $response);
+    }
     public function testMethodUpdateOAuth2Bitbucket(): void
     {
         $data = [
@@ -1656,6 +1695,48 @@ final class ProjectTest extends TestCase
         );
 
         $this->assertInstanceOf(\Appwrite\Models\OAuth2Box::class, $response);
+    }
+    public function testMethodUpdateOAuth2Clerk(): void
+    {
+        $data = [
+            "\$id" => "github",
+            "enabled" => true,
+            "clientId" => "0000000000000000",
+            "clientSecret" => "00000000000000000000000000000000",
+            "endpoint" => "clerk.example.com"
+        ];
+
+        $this->client
+            ->expects()->call(
+                'PATCH',
+                '/project/oauth2/clerk',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['clientId', 'clientSecret', 'endpoint', 'enabled'], array_keys($params));
+                    $expected = [
+                        'clientId' => "<CLIENT_ID>",
+                        'clientSecret' => "<CLIENT_SECRET>",
+                        'endpoint' => "<ENDPOINT>",
+                        'enabled' => false,
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->project->updateOAuth2Clerk(
+            clientId: "<CLIENT_ID>",
+            clientSecret: "<CLIENT_SECRET>",
+            endpoint: "<ENDPOINT>",
+            enabled: false
+        );
+
+        $this->assertInstanceOf(\Appwrite\Models\OAuth2Clerk::class, $response);
     }
     public function testMethodUpdateOAuth2Cloudflare(): void
     {
@@ -3242,6 +3323,45 @@ final class ProjectTest extends TestCase
         );
 
         $this->assertInstanceOf(\Appwrite\Models\OAuth2Stripe::class, $response);
+    }
+    public function testMethodUpdateOAuth2Supabase(): void
+    {
+        $data = [
+            "\$id" => "github",
+            "enabled" => true,
+            "clientId" => "00000000-0000-0000-0000-000000000000",
+            "clientSecret" => "00000000000000000000000000000000"
+        ];
+
+        $this->client
+            ->expects()->call(
+                'PATCH',
+                '/project/oauth2/supabase',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['clientId', 'clientSecret', 'enabled'], array_keys($params));
+                    $expected = [
+                        'clientId' => "<CLIENT_ID>",
+                        'clientSecret' => "<CLIENT_SECRET>",
+                        'enabled' => false,
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->project->updateOAuth2Supabase(
+            clientId: "<CLIENT_ID>",
+            clientSecret: "<CLIENT_SECRET>",
+            enabled: false
+        );
+
+        $this->assertInstanceOf(\Appwrite\Models\OAuth2Supabase::class, $response);
     }
     public function testMethodUpdateOAuth2TikTok(): void
     {
@@ -6373,10 +6493,12 @@ final class ProjectTest extends TestCase
         $data = array_replace(
             [
                 "\$id" => "password-dictionary",
-                "enabled" => true
+                "retention" => true,
+                "regions" => ["eu"],
+                "training" => true
             ],
             [
-                "\$id" => "account-devices"
+                "\$id" => "ai-data"
             ]
         );
 
@@ -6404,7 +6526,7 @@ final class ProjectTest extends TestCase
             ProjectPolicyId::PASSWORDDICTIONARY()
         );
 
-        $this->assertInstanceOf(\Appwrite\Models\PolicyAccountDevices::class, $response);
+        $this->assertInstanceOf(\Appwrite\Models\PolicyAiData::class, $response);
     }
     public function testMethodGetPrefs(): void
     {

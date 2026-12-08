@@ -16,9 +16,11 @@ class ProjectOAuthProviderId implements JsonSerializable, Stringable
     private static ProjectOAuthProviderId $AUTH0;
     private static ProjectOAuthProviderId $AUTHENTIK;
     private static ProjectOAuthProviderId $AUTODESK;
+    private static ProjectOAuthProviderId $BIRD;
     private static ProjectOAuthProviderId $BITBUCKET;
     private static ProjectOAuthProviderId $BITLY;
     private static ProjectOAuthProviderId $BOX;
+    private static ProjectOAuthProviderId $CLERK;
     private static ProjectOAuthProviderId $CLOUDFLARE;
     private static ProjectOAuthProviderId $DAILYMOTION;
     private static ProjectOAuthProviderId $DISCORD;
@@ -58,6 +60,7 @@ class ProjectOAuthProviderId implements JsonSerializable, Stringable
     private static ProjectOAuthProviderId $SPOTIFY;
     private static ProjectOAuthProviderId $STRAVA;
     private static ProjectOAuthProviderId $STRIPE;
+    private static ProjectOAuthProviderId $SUPABASE;
     private static ProjectOAuthProviderId $TIKTOK;
     private static ProjectOAuthProviderId $TRADESHIFT;
     private static ProjectOAuthProviderId $TRADESHIFTBOX;
@@ -132,6 +135,12 @@ class ProjectOAuthProviderId implements JsonSerializable, Stringable
 
         return self::$AUTODESK;
     }
+    public static function BIRD(): ProjectOAuthProviderId
+    {
+        self::$BIRD ??= new ProjectOAuthProviderId('bird');
+
+        return self::$BIRD;
+    }
     public static function BITBUCKET(): ProjectOAuthProviderId
     {
         self::$BITBUCKET ??= new ProjectOAuthProviderId('bitbucket');
@@ -149,6 +158,12 @@ class ProjectOAuthProviderId implements JsonSerializable, Stringable
         self::$BOX ??= new ProjectOAuthProviderId('box');
 
         return self::$BOX;
+    }
+    public static function CLERK(): ProjectOAuthProviderId
+    {
+        self::$CLERK ??= new ProjectOAuthProviderId('clerk');
+
+        return self::$CLERK;
     }
     public static function CLOUDFLARE(): ProjectOAuthProviderId
     {
@@ -384,6 +399,12 @@ class ProjectOAuthProviderId implements JsonSerializable, Stringable
 
         return self::$STRIPE;
     }
+    public static function SUPABASE(): ProjectOAuthProviderId
+    {
+        self::$SUPABASE ??= new ProjectOAuthProviderId('supabase');
+
+        return self::$SUPABASE;
+    }
     public static function TIKTOK(): ProjectOAuthProviderId
     {
         self::$TIKTOK ??= new ProjectOAuthProviderId('tiktok');
@@ -497,9 +518,11 @@ class ProjectOAuthProviderId implements JsonSerializable, Stringable
             'auth0' => self::AUTH0(),
             'authentik' => self::AUTHENTIK(),
             'autodesk' => self::AUTODESK(),
+            'bird' => self::BIRD(),
             'bitbucket' => self::BITBUCKET(),
             'bitly' => self::BITLY(),
             'box' => self::BOX(),
+            'clerk' => self::CLERK(),
             'cloudflare' => self::CLOUDFLARE(),
             'dailymotion' => self::DAILYMOTION(),
             'discord' => self::DISCORD(),
@@ -539,6 +562,7 @@ class ProjectOAuthProviderId implements JsonSerializable, Stringable
             'spotify' => self::SPOTIFY(),
             'strava' => self::STRAVA(),
             'stripe' => self::STRIPE(),
+            'supabase' => self::SUPABASE(),
             'tiktok' => self::TIKTOK(),
             'tradeshift' => self::TRADESHIFT(),
             'tradeshiftBox' => self::TRADESHIFTBOX(),

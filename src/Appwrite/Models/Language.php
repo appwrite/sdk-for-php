@@ -17,7 +17,7 @@ readonly class Language
      * Language constructor.
      *
      * @param string $name language name.
-     * @param string $code language two-character iso 639-1 codes.
+     * @param string $code language two-character iso 639-1 code, or three-character iso 639-2 code for languages without one, such as `sgn` for sign languages.
      * @param string $nativeName language native name.
      */
     public function __construct(

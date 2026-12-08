@@ -22,6 +22,7 @@ readonly class Team
      * @param string $name team name.
      * @param int $total total number of team members.
      * @param Preferences $prefs team preferences as a key-value object
+     * @param bool $ssoRequired whether members on the team's verified domains must reach it through single sign-on. owners are exempt and can always sign in with any method.
      */
     public function __construct(
         public string $id,
@@ -29,7 +30,8 @@ readonly class Team
         public string $updatedAt,
         public string $name,
         public int $total,
-        public Preferences $prefs
+        public Preferences $prefs,
+        public bool $ssoRequired
     ) {
     }
 
@@ -44,6 +46,7 @@ readonly class Team
             '$updatedAt' => "",
             'name' => "",
             'total' => 0,
+            'ssoRequired' => false,
         ];
 
         if (!array_key_exists('prefs', $data)) {
@@ -56,7 +59,8 @@ readonly class Team
             updatedAt: $data['$updatedAt'],
             name: $data['name'],
             total: $data['total'],
-            prefs: static::hydrateTypedValue(Preferences::class, $data['prefs'])
+            prefs: static::hydrateTypedValue(Preferences::class, $data['prefs']),
+            ssoRequired: $data['ssoRequired']
         );
     }
 
@@ -71,7 +75,8 @@ readonly class Team
             '$updatedAt' => static::serializeValue($this->updatedAt),
             'name' => static::serializeValue($this->name),
             'total' => static::serializeValue($this->total),
-            'prefs' => static::serializeValue($this->prefs)
+            'prefs' => static::serializeValue($this->prefs),
+            'ssoRequired' => static::serializeValue($this->ssoRequired)
         ];
     }
 }

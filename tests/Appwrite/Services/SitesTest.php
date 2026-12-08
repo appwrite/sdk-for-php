@@ -78,6 +78,9 @@ final class SitesTest extends TestCase
                     "providerBranch" => "main",
                     "providerRootDirectory" => "sites/helloWorld",
                     "providerSilentMode" => true,
+                    "providerComments" => true,
+                    "providerDeployments" => true,
+                    "providerStatuses" => true,
                     "providerBranches" => [],
                     "providerPaths" => [],
                     "buildSpecification" => "s-1vcpu-512mb",
@@ -165,6 +168,9 @@ final class SitesTest extends TestCase
             "providerBranch" => "main",
             "providerRootDirectory" => "sites/helloWorld",
             "providerSilentMode" => true,
+            "providerComments" => true,
+            "providerDeployments" => true,
+            "providerStatuses" => true,
             "providerBranches" => [],
             "providerPaths" => [],
             "buildSpecification" => "s-1vcpu-512mb",
@@ -182,7 +188,7 @@ final class SitesTest extends TestCase
                 '/sites',
                 Mockery::any(),
                 Mockery::on(function (array $params): bool {
-                    $this->assertSame(['siteId', 'name', 'framework', 'buildRuntime', 'enabled', 'logging', 'timeout', 'installCommand', 'buildCommand', 'startCommand', 'outputDirectory', 'adapter', 'installationId', 'fallbackFile', 'providerRepositoryId', 'providerBranch', 'providerSilentMode', 'providerRootDirectory', 'providerBranches', 'providerPaths', 'buildSpecification', 'runtimeSpecification', 'deploymentRetention', 'scopes', 'description'], array_keys($params));
+                    $this->assertSame(['siteId', 'name', 'framework', 'buildRuntime', 'enabled', 'logging', 'timeout', 'installCommand', 'buildCommand', 'startCommand', 'outputDirectory', 'adapter', 'installationId', 'fallbackFile', 'providerRepositoryId', 'providerBranch', 'providerSilentMode', 'providerRootDirectory', 'providerBranches', 'providerPaths', 'buildSpecification', 'runtimeSpecification', 'deploymentRetention', 'scopes', 'description', 'providerComments', 'providerDeployments', 'providerStatuses'], array_keys($params));
                     $expected = [
                         'siteId' => "<SITE_ID>",
                         'name' => "<NAME>",
@@ -209,6 +215,9 @@ final class SitesTest extends TestCase
                         'deploymentRetention' => 1,
                         'scopes' => [ProjectKeyScopes::PROJECTREAD()],
                         'description' => "<DESCRIPTION>",
+                        'providerComments' => false,
+                        'providerDeployments' => false,
+                        'providerStatuses' => false,
                     ];
                     $this->assertSame($expected, array_intersect_key($params, $expected));
 
@@ -245,7 +254,10 @@ final class SitesTest extends TestCase
             runtimeSpecification: "s-1vcpu-512mb",
             deploymentRetention: 1,
             scopes: [ProjectKeyScopes::PROJECTREAD()],
-            description: "<DESCRIPTION>"
+            description: "<DESCRIPTION>",
+            providerComments: false,
+            providerDeployments: false,
+            providerStatuses: false
         );
 
         $this->assertInstanceOf(\Appwrite\Models\Site::class, $response);
@@ -384,6 +396,9 @@ final class SitesTest extends TestCase
             "providerBranch" => "main",
             "providerRootDirectory" => "sites/helloWorld",
             "providerSilentMode" => true,
+            "providerComments" => true,
+            "providerDeployments" => true,
+            "providerStatuses" => true,
             "providerBranches" => [],
             "providerPaths" => [],
             "buildSpecification" => "s-1vcpu-512mb",
@@ -465,6 +480,9 @@ final class SitesTest extends TestCase
             "providerBranch" => "main",
             "providerRootDirectory" => "sites/helloWorld",
             "providerSilentMode" => true,
+            "providerComments" => true,
+            "providerDeployments" => true,
+            "providerStatuses" => true,
             "providerBranches" => [],
             "providerPaths" => [],
             "buildSpecification" => "s-1vcpu-512mb",
@@ -482,7 +500,7 @@ final class SitesTest extends TestCase
                 '/sites/%3CSITE_ID%3E',
                 Mockery::any(),
                 Mockery::on(function (array $params): bool {
-                    $this->assertSame(['siteId', 'name', 'framework', 'enabled', 'logging', 'timeout', 'installCommand', 'buildCommand', 'startCommand', 'outputDirectory', 'buildRuntime', 'adapter', 'fallbackFile', 'installationId', 'providerRepositoryId', 'providerBranch', 'providerSilentMode', 'providerRootDirectory', 'providerBranches', 'providerPaths', 'buildSpecification', 'runtimeSpecification', 'deploymentRetention', 'scopes', 'description'], array_keys($params));
+                    $this->assertSame(['siteId', 'name', 'framework', 'enabled', 'logging', 'timeout', 'installCommand', 'buildCommand', 'startCommand', 'outputDirectory', 'buildRuntime', 'adapter', 'fallbackFile', 'installationId', 'providerRepositoryId', 'providerBranch', 'providerSilentMode', 'providerRootDirectory', 'providerBranches', 'providerPaths', 'buildSpecification', 'runtimeSpecification', 'deploymentRetention', 'scopes', 'description', 'providerComments', 'providerDeployments', 'providerStatuses'], array_keys($params));
                     $expected = [
                         'siteId' => "<SITE_ID>",
                         'name' => "<NAME>",
@@ -509,6 +527,9 @@ final class SitesTest extends TestCase
                         'deploymentRetention' => 1,
                         'scopes' => [ProjectKeyScopes::PROJECTREAD()],
                         'description' => "<DESCRIPTION>",
+                        'providerComments' => false,
+                        'providerDeployments' => false,
+                        'providerStatuses' => false,
                     ];
                     $this->assertSame($expected, array_intersect_key($params, $expected));
 
@@ -545,7 +566,10 @@ final class SitesTest extends TestCase
             runtimeSpecification: "s-1vcpu-512mb",
             deploymentRetention: 1,
             scopes: [ProjectKeyScopes::PROJECTREAD()],
-            description: "<DESCRIPTION>"
+            description: "<DESCRIPTION>",
+            providerComments: false,
+            providerDeployments: false,
+            providerStatuses: false
         );
 
         $this->assertInstanceOf(\Appwrite\Models\Site::class, $response);
@@ -624,6 +648,9 @@ final class SitesTest extends TestCase
             "providerBranch" => "main",
             "providerRootDirectory" => "sites/helloWorld",
             "providerSilentMode" => true,
+            "providerComments" => true,
+            "providerDeployments" => true,
+            "providerStatuses" => true,
             "providerBranches" => [],
             "providerPaths" => [],
             "buildSpecification" => "s-1vcpu-512mb",
@@ -707,6 +734,9 @@ final class SitesTest extends TestCase
             "providerBranch" => "main",
             "providerRootDirectory" => "sites/helloWorld",
             "providerSilentMode" => true,
+            "providerComments" => true,
+            "providerDeployments" => true,
+            "providerStatuses" => true,
             "providerBranches" => [],
             "providerPaths" => [],
             "buildSpecification" => "s-1vcpu-512mb",

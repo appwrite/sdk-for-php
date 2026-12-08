@@ -321,7 +321,11 @@ final class AvatarsTest extends TestCase
                 '/avatars/photo',
                 Mockery::any(),
                 Mockery::on(function (array $params): bool {
-                    $this->assertSame(['file'], array_keys($params));
+                    $this->assertSame(['file', 'userId'], array_keys($params));
+                    $expected = [
+                        'userId' => "<USER_ID>",
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
 
                     return true;
                 })
@@ -332,7 +336,8 @@ final class AvatarsTest extends TestCase
             ->andReturn('');
 
         $response = $this->avatars->updatePhoto(
-            InputFile::withData('', 'image/png')
+            InputFile::withData('', 'image/png'),
+            userId: "<USER_ID>"
         );
 
         $this->assertInstanceOf(\Appwrite\Models\Account::class, $response);
@@ -347,7 +352,11 @@ final class AvatarsTest extends TestCase
                 '/avatars/photo',
                 Mockery::any(),
                 Mockery::on(function (array $params): bool {
-                    $this->assertSame([], array_keys($params));
+                    $this->assertSame(['userId'], array_keys($params));
+                    $expected = [
+                        'userId' => "<USER_ID>",
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
 
                     return true;
                 })
@@ -357,7 +366,9 @@ final class AvatarsTest extends TestCase
             ->allows()->getConfig(Mockery::any())
             ->andReturn('');
 
-        $response = $this->avatars->deletePhoto();
+        $response = $this->avatars->deletePhoto(
+            userId: "<USER_ID>"
+        );
 
         $this->assertSame($data, $response);
     }
@@ -461,6 +472,113 @@ final class AvatarsTest extends TestCase
             height: 1,
             quality: 1,
             output: ImageFormat::JPG()
+        );
+
+        $this->assertSame($data, $response);
+    }
+    public function testMethodGetTeamPhoto(): void
+    {
+        $data = '';
+
+        $this->client
+            ->expects()->call(
+                'GET',
+                '/avatars/teams/%3CTEAM_ID%3E/photo',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['teamId', 'width', 'height', 'quality', 'output'], array_keys($params));
+                    $expected = [
+                        'teamId' => "<TEAM_ID>",
+                        'width' => 1,
+                        'height' => 1,
+                        'quality' => 1,
+                        'output' => "png",
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->avatars->getTeamPhoto(
+            "<TEAM_ID>",
+            width: 1,
+            height: 1,
+            quality: 1,
+            output: "png"
+        );
+
+        $this->assertSame($data, $response);
+    }
+    public function testMethodUpdateTeamPhoto(): void
+    {
+        $data = [
+            "\$id" => "5e5ea5c16897e",
+            "\$createdAt" => "2020-10-15T06:38:00.000+00:00",
+            "\$updatedAt" => "2020-10-15T06:38:00.000+00:00",
+            "name" => "VIP",
+            "total" => 7,
+            "prefs" => [],
+            "ssoRequired" => true
+        ];
+
+        $this->client
+            ->expects()->call(
+                'PUT',
+                '/avatars/teams/%3CTEAM_ID%3E/photo',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['teamId', 'file'], array_keys($params));
+                    $expected = [
+                        'teamId' => "<TEAM_ID>",
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->avatars->updateTeamPhoto(
+            "<TEAM_ID>",
+            InputFile::withData('', 'image/png')
+        );
+
+        $this->assertInstanceOf(\Appwrite\Models\Team::class, $response);
+    }
+    public function testMethodDeleteTeamPhoto(): void
+    {
+        $data = '';
+
+        $this->client
+            ->expects()->call(
+                'DELETE',
+                '/avatars/teams/%3CTEAM_ID%3E/photo',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['teamId'], array_keys($params));
+                    $expected = [
+                        'teamId' => "<TEAM_ID>",
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->avatars->deleteTeamPhoto(
+            "<TEAM_ID>"
         );
 
         $this->assertSame($data, $response);

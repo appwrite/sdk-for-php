@@ -11,5 +11,7 @@ $client = (new Client())
 
 $avatars = new Avatars($client);
 
-$result = $avatars->deletePhoto();
+$result = $avatars->deletePhoto(
+    userId: '<USER_ID>' // optional
+);
 ```
