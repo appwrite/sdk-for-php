@@ -327,3 +327,17 @@ DELETE https://cloud.appwrite.io/v1/apps/{appId}/tokens
 | --- | --- | --- | --- |
 | appId | string | **Required** Application unique ID. |  |
 
+
+```http request
+GET https://cloud.appwrite.io/v1/apps/{appId}/usage
+```
+
+** Get the installation and authorized-user history of an application you manage. Totals are the latest counts; each period carries the count at its end, and a period with no new sample repeats the one before it. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| appId | string | **Required** Application unique ID. |  |
+| range | string | Date range. | 30d |
+

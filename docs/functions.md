@@ -34,14 +34,14 @@ POST https://cloud.appwrite.io/v1/functions
 | schedule | string | Schedule CRON syntax. Cannot be combined with interval. |  |
 | timeout | integer | Function maximum execution time in seconds. | 15 |
 | enabled | boolean | Is function enabled? When set to 'disabled', users cannot access the function but Server SDKs with and API key can still access the function. No data is lost when this is toggled. | 1 |
-| logging | boolean | When disabled, executions will exclude logs and errors, and will be slightly faster. | 1 |
+| logging | boolean | When disabled, executions will exclude logs and errors, and will be slightly faster. Disabled by default. |  |
 | entrypoint | string | Entrypoint File. This path is relative to the "providerRootDirectory". |  |
 | commands | string | Build Commands. |  |
 | scopes | array | List of scopes allowed for API key auto-generated for every execution. Maximum of 200 scopes are allowed. | [] |
 | installationId | string | Appwrite Installation ID for VCS (Version Control System) deployment. |  |
 | providerRepositoryId | string | Repository ID of the repo linked to the function. |  |
 | providerBranch | string | Production branch for the repo linked to the function. |  |
-| providerSilentMode | boolean | Is the VCS (Version Control System) connection in silent mode for the repo linked to the function? In silent mode, comments will not be made on commits and pull requests. |  |
+| providerSilentMode | boolean | Is the VCS (Version Control System) connection in silent mode for the repo linked to the function? In silent mode, no comments or checks are posted to commits and pull requests. |  |
 | providerRootDirectory | string | Path to function code in the linked repo. |  |
 | providerBranches | array | List of branch name patterns to trigger automatic deployments. Supports wildcards. Leave empty to deploy on all branches. | [] |
 | providerPaths | array | List of file path patterns to trigger automatic deployments. Supports wildcards. Leave empty to deploy on all file changes. | [] |
@@ -50,6 +50,9 @@ POST https://cloud.appwrite.io/v1/functions
 | deploymentRetention | integer | Days to keep non-active deployments before deletion. Value 0 keeps all deployments unless the server applies a default retention. | 0 |
 | interval | integer | Minutes between scheduled executions. Appwrite picks when within each interval the function runs. Use 0 to disable. Cannot be combined with schedule. | 0 |
 | description | string | Optional description for the function. |  |
+| providerComments | boolean | Post a build summary on pull requests for the repo linked to the function. Commit statuses are still reported when disabled. Ignored in silent mode. | 1 |
+| providerDeployments | boolean | Deploy every push that matches the branch and path rules for the repo linked to the function. When disabled, deploy manually. | 1 |
+| providerStatuses | boolean | Report the build status on each commit for the repo linked to the function. Ignored in silent mode. | 1 |
 
 
 ```http request
@@ -117,7 +120,7 @@ PUT https://cloud.appwrite.io/v1/functions/{functionId}
 | installationId | string | Appwrite Installation ID for VCS (Version Controle System) deployment. |  |
 | providerRepositoryId | string | Repository ID of the repo linked to the function |  |
 | providerBranch | string | Production branch for the repo linked to the function |  |
-| providerSilentMode | boolean | Is the VCS (Version Control System) connection in silent mode for the repo linked to the function? In silent mode, comments will not be made on commits and pull requests. |  |
+| providerSilentMode | boolean | Is the VCS (Version Control System) connection in silent mode for the repo linked to the function? In silent mode, no comments or checks are posted to commits and pull requests. |  |
 | providerRootDirectory | string | Path to function code in the linked repo. |  |
 | providerBranches | array | List of branch name patterns to trigger automatic deployments. Supports wildcards. Leave empty to deploy on all branches. |  |
 | providerPaths | array | List of file path patterns to trigger automatic deployments. Supports wildcards. Leave empty to deploy on all file changes. |  |
@@ -126,6 +129,9 @@ PUT https://cloud.appwrite.io/v1/functions/{functionId}
 | deploymentRetention | integer | Days to keep non-active deployments before deletion. Value 0 keeps all deployments unless the server applies a default retention. |  |
 | interval | integer | Minutes between scheduled executions. Appwrite picks when within each interval the function runs. Use 0 to disable. Cannot be combined with schedule. When omitted, the current interval is kept unless schedule is set. |  |
 | description | string | Optional description for the function. |  |
+| providerComments | boolean | Post a build summary on pull requests for the repo linked to the function. Commit statuses are still reported when disabled. Ignored in silent mode. |  |
+| providerDeployments | boolean | Deploy every push that matches the branch and path rules for the repo linked to the function. When disabled, deploy manually. |  |
+| providerStatuses | boolean | Report the build status on each commit for the repo linked to the function. Ignored in silent mode. |  |
 | emailEnabled | boolean | Enable inbound email triggering for this function. When false or omitted on create, SMTP recipients are rejected. Opt-in; default is off. |  |
 
 
@@ -178,7 +184,7 @@ POST https://cloud.appwrite.io/v1/functions/{functionId}/deployments
 
 ** Create a new function code deployment. Use this endpoint to upload a new version of your code function. To execute your newly uploaded code, you'll need to update the function's deployment to use your new deployment UID.
 
-This endpoint accepts a tar.gz file compressed with your code. Make sure to include any dependencies your code has within the compressed file. You can learn more about code packaging in the [Appwrite Cloud Functions tutorial](https://appwrite.io/docs/functions).
+This endpoint accepts a tar or tar.gz file containing your code. Make sure to include any dependencies your code has within the archive. You can learn more about code packaging in the [Appwrite Cloud Functions tutorial](https://appwrite.io/docs/functions).
 
 Use the "command" param to set the entrypoint used to execute your code. **
 
@@ -189,7 +195,7 @@ Use the "command" param to set the entrypoint used to execute your code. **
 | functionId | string | **Required** Function ID. |  |
 | entrypoint | string | Entrypoint File. |  |
 | commands | string | Build Commands. |  |
-| code | file | Gzip file with your code package. When used with the Appwrite CLI, pass the path to your code directory, and the CLI will automatically package your code. Use a path that is within the current directory. |  |
+| code | file | Tar or gzip-compressed tar file with your code package. When used with the Appwrite CLI, pass the path to your code directory, and the CLI will automatically package your code. Use a path that is within the current directory. |  |
 | activate | boolean | Automatically activate the deployment when it is finished building. |  |
 
 

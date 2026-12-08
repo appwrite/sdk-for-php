@@ -961,8 +961,10 @@ class Account extends Service
 
     /**
      * Generate recovery codes as backup for MFA flow. It's recommended to
-     * generate and show then immediately after user successfully adds their
-     * authehticator. Recovery codes can be used as a MFA verification type in
+     * generate and show them immediately after the user successfully adds their
+     * authenticator. Once MFA is enabled on the account, a recent MFA challenge
+     * is required to generate them. Recovery codes can be used as a MFA
+     * verification type in
      * [createMfaChallenge](/docs/references/cloud/client-web/account#createMfaChallenge)
      * method.
      *

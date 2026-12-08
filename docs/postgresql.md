@@ -27,7 +27,7 @@ POST https://cloud.appwrite.io/v1/postgresql
 | --- | --- | --- | --- |
 | databaseId | string | Database ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars. |  |
 | name | string | Database display name. Max length: 128 chars. |  |
-| version | string | Database engine version. Defaults to latest for selected engine. |  |
+| version | string | Database engine version. Omit to use the recommended default version for the selected engine, which may be lower than the latest supported version. |  |
 | specification | string | Specification identifier. Drives the allocated CPU, memory, storage, storage class, and connection ceiling. | s-1vcpu-1gb |
 | replicas | integer | Number of high availability replicas (0-5). High availability is enabled when greater than 0. | 0 |
 | syncMode | string | Replication sync mode preference. Allowed values: async, sync, quorum. |  |
@@ -477,10 +477,6 @@ PATCH https://cloud.appwrite.io/v1/postgresql/{databaseId}/pooler
 | maxConnections | integer | Client-connection ceiling the pooler accepts. Supported on MySQL and MariaDB only; the PostgreSQL pooler has no client cap, so set networkMaxConnections on the database instead. |  |
 | defaultPoolSize | integer | Default pool size per user. |  |
 | readWriteSplitting | boolean | Route SELECTs to HA replicas, writes and locked reads to the primary. Off by default, and only takes effect while HA is enabled. Replication is asynchronous, so a read issued immediately after a write may not observe it. |  |
-| poolerCpuRequest | string | Pooler sidecar CPU request override (Kubernetes quantity, e.g. "250m" or "1"). Leave null for the proportional default (5% of DB CPU, floor 100m). |  |
-| poolerCpuLimit | string | Pooler sidecar CPU limit override (Kubernetes quantity, e.g. "500m" or "1"). Leave null for the proportional default (10% of DB CPU, floor 200m). Changing this field rolls the database pod. |  |
-| poolerMemoryRequest | string | Pooler sidecar memory request override (Kubernetes quantity, e.g. "128Mi" or "1Gi"). Leave null for the proportional default (7.5% of DB memory, floor 64Mi). |  |
-| poolerMemoryLimit | string | Pooler sidecar memory limit override (Kubernetes quantity, e.g. "256Mi" or "1Gi"). Leave null for the proportional default (15% of DB memory, floor 128Mi). Changing this field rolls the database pod. |  |
 
 
 ```http request

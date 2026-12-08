@@ -35,6 +35,7 @@ class AnalyticsDimension implements JsonSerializable, Stringable
     private static AnalyticsDimension $USERID;
     private static AnalyticsDimension $EVENTNAME;
     private static AnalyticsDimension $PROPS;
+    private static AnalyticsDimension $GOAL;
 
     private function __construct(private readonly string $value)
     {
@@ -206,6 +207,12 @@ class AnalyticsDimension implements JsonSerializable, Stringable
 
         return self::$PROPS;
     }
+    public static function GOAL(): AnalyticsDimension
+    {
+        self::$GOAL ??= new AnalyticsDimension('goal');
+
+        return self::$GOAL;
+    }
 
     public static function from(string $value): self
     {
@@ -236,6 +243,7 @@ class AnalyticsDimension implements JsonSerializable, Stringable
             'userId' => self::USERID(),
             'eventName' => self::EVENTNAME(),
             'props' => self::PROPS(),
+            'goal' => self::GOAL(),
             default => throw new \InvalidArgumentException('Unknown AnalyticsDimension value: ' . $value),
         };
     }

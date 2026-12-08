@@ -22,10 +22,6 @@ readonly class DedicatedDatabasePooler
      * @param int $defaultPoolSize default pool size per user.
      * @param int $port pooler listening port.
      * @param bool $readWriteSplitting whether selects are routed to ha replicas while writes and locked reads stay on the primary. active only when ha is enabled.
-     * @param string $poolerCpuRequest effective cpu request applied to the pooler sidecar container (kubernetes quantity). returns the proportional default (5% of db cpu, floor 100m) unless overridden.
-     * @param string $poolerCpuLimit effective cpu limit applied to the pooler sidecar container (kubernetes quantity). returns the proportional default (10% of db cpu, floor 200m) unless overridden.
-     * @param string $poolerMemoryRequest effective memory request applied to the pooler sidecar container (kubernetes quantity). returns the proportional default (7.5% of db memory, floor 64mi) unless overridden.
-     * @param string $poolerMemoryLimit effective memory limit applied to the pooler sidecar container (kubernetes quantity). returns the proportional default (15% of db memory, floor 128mi) unless overridden.
      */
     public function __construct(
         public bool $enabled,
@@ -33,11 +29,7 @@ readonly class DedicatedDatabasePooler
         public int $maxConnections,
         public int $defaultPoolSize,
         public int $port,
-        public bool $readWriteSplitting,
-        public string $poolerCpuRequest,
-        public string $poolerCpuLimit,
-        public string $poolerMemoryRequest,
-        public string $poolerMemoryLimit
+        public bool $readWriteSplitting
     ) {
     }
 
@@ -53,10 +45,6 @@ readonly class DedicatedDatabasePooler
             'defaultPoolSize' => 20,
             'port' => 6432,
             'readWriteSplitting' => false,
-            'poolerCpuRequest' => "",
-            'poolerCpuLimit' => "",
-            'poolerMemoryRequest' => "",
-            'poolerMemoryLimit' => "",
         ];
 
         return new static(
@@ -65,11 +53,7 @@ readonly class DedicatedDatabasePooler
             maxConnections: $data['maxConnections'],
             defaultPoolSize: $data['defaultPoolSize'],
             port: $data['port'],
-            readWriteSplitting: $data['readWriteSplitting'],
-            poolerCpuRequest: $data['poolerCpuRequest'],
-            poolerCpuLimit: $data['poolerCpuLimit'],
-            poolerMemoryRequest: $data['poolerMemoryRequest'],
-            poolerMemoryLimit: $data['poolerMemoryLimit']
+            readWriteSplitting: $data['readWriteSplitting']
         );
     }
 
@@ -84,11 +68,7 @@ readonly class DedicatedDatabasePooler
             'maxConnections' => static::serializeValue($this->maxConnections),
             'defaultPoolSize' => static::serializeValue($this->defaultPoolSize),
             'port' => static::serializeValue($this->port),
-            'readWriteSplitting' => static::serializeValue($this->readWriteSplitting),
-            'poolerCpuRequest' => static::serializeValue($this->poolerCpuRequest),
-            'poolerCpuLimit' => static::serializeValue($this->poolerCpuLimit),
-            'poolerMemoryRequest' => static::serializeValue($this->poolerMemoryRequest),
-            'poolerMemoryLimit' => static::serializeValue($this->poolerMemoryLimit)
+            'readWriteSplitting' => static::serializeValue($this->readWriteSplitting)
         ];
     }
 }

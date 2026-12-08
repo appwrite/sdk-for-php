@@ -71,7 +71,7 @@ class Functions extends Service
      *
      * @throws AppwriteException
      */
-    public function create(string $functionId, string $name, Runtime $runtime, ?array $execute = null, ?array $events = null, ?string $schedule = null, ?int $timeout = null, ?bool $enabled = null, ?bool $logging = null, ?string $entrypoint = null, ?string $commands = null, ?array $scopes = null, ?string $installationId = null, ?string $providerRepositoryId = null, ?string $providerBranch = null, ?bool $providerSilentMode = null, ?string $providerRootDirectory = null, ?array $providerBranches = null, ?array $providerPaths = null, ?string $buildSpecification = null, ?string $runtimeSpecification = null, ?int $deploymentRetention = null, ?int $interval = null, ?string $description = null): \Appwrite\Models\FunctionModel
+    public function create(string $functionId, string $name, Runtime $runtime, ?array $execute = null, ?array $events = null, ?string $schedule = null, ?int $timeout = null, ?bool $enabled = null, ?bool $logging = null, ?string $entrypoint = null, ?string $commands = null, ?array $scopes = null, ?string $installationId = null, ?string $providerRepositoryId = null, ?string $providerBranch = null, ?bool $providerSilentMode = null, ?string $providerRootDirectory = null, ?array $providerBranches = null, ?array $providerPaths = null, ?string $buildSpecification = null, ?string $runtimeSpecification = null, ?int $deploymentRetention = null, ?int $interval = null, ?string $description = null, ?bool $providerComments = null, ?bool $providerDeployments = null, ?bool $providerStatuses = null): \Appwrite\Models\FunctionModel
     {
         $apiPath = str_replace(
             [],
@@ -166,6 +166,18 @@ class Functions extends Service
 
         if (!is_null($description)) {
             $apiParams['description'] = $description;
+        }
+
+        if (!is_null($providerComments)) {
+            $apiParams['providerComments'] = $providerComments;
+        }
+
+        if (!is_null($providerDeployments)) {
+            $apiParams['providerDeployments'] = $providerDeployments;
+        }
+
+        if (!is_null($providerStatuses)) {
+            $apiParams['providerStatuses'] = $providerStatuses;
         }
 
         $apiHeaders = [];
@@ -308,7 +320,7 @@ class Functions extends Service
      *
      * @throws AppwriteException
      */
-    public function update(string $functionId, string $name, ?Runtime $runtime = null, ?array $execute = null, ?array $events = null, ?string $schedule = null, ?int $timeout = null, ?bool $enabled = null, ?bool $logging = null, ?string $entrypoint = null, ?string $commands = null, ?array $scopes = null, ?string $installationId = null, ?string $providerRepositoryId = null, ?string $providerBranch = null, ?bool $providerSilentMode = null, ?string $providerRootDirectory = null, ?array $providerBranches = null, ?array $providerPaths = null, ?string $buildSpecification = null, ?string $runtimeSpecification = null, ?int $deploymentRetention = null, ?int $interval = null, ?string $description = null, ?bool $emailEnabled = null): \Appwrite\Models\FunctionModel
+    public function update(string $functionId, string $name, ?Runtime $runtime = null, ?array $execute = null, ?array $events = null, ?string $schedule = null, ?int $timeout = null, ?bool $enabled = null, ?bool $logging = null, ?string $entrypoint = null, ?string $commands = null, ?array $scopes = null, ?string $installationId = null, ?string $providerRepositoryId = null, ?string $providerBranch = null, ?bool $providerSilentMode = null, ?string $providerRootDirectory = null, ?array $providerBranches = null, ?array $providerPaths = null, ?string $buildSpecification = null, ?string $runtimeSpecification = null, ?int $deploymentRetention = null, ?int $interval = null, ?string $description = null, ?bool $providerComments = null, ?bool $providerDeployments = null, ?bool $providerStatuses = null, ?bool $emailEnabled = null): \Appwrite\Models\FunctionModel
     {
         if ($functionId === '') {
             throw new AppwriteException('Missing required parameter: "functionId"');
@@ -357,6 +369,9 @@ class Functions extends Service
         $apiParams['deploymentRetention'] = $deploymentRetention;
         $apiParams['interval'] = $interval;
         $apiParams['description'] = $description;
+        $apiParams['providerComments'] = $providerComments;
+        $apiParams['providerDeployments'] = $providerDeployments;
+        $apiParams['providerStatuses'] = $providerStatuses;
         $apiParams['emailEnabled'] = $emailEnabled;
 
         $apiHeaders = [];
@@ -508,9 +523,9 @@ class Functions extends Service
      * version of your code function. To execute your newly uploaded code, you'll
      * need to update the function's deployment to use your new deployment UID.
      *
-     * This endpoint accepts a tar.gz file compressed with your code. Make sure to
-     * include any dependencies your code has within the compressed file. You can
-     * learn more about code packaging in the [Appwrite Cloud Functions
+     * This endpoint accepts a tar or tar.gz file containing your code. Make sure
+     * to include any dependencies your code has within the archive. You can learn
+     * more about code packaging in the [Appwrite Cloud Functions
      * tutorial](https://appwrite.io/docs/functions).
      *
      * Use the "command" param to set the entrypoint used to execute your code.

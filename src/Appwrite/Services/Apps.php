@@ -7,6 +7,7 @@ namespace Appwrite\Services;
 use Appwrite\AppwriteException;
 use Appwrite\Client;
 use Appwrite\Service;
+use Appwrite\Enums\UsageRange;
 
 class Apps extends Service
 {
@@ -1032,5 +1033,49 @@ class Apps extends Service
             $apiHeaders,
             $apiParams
         );
+    }
+
+    /**
+     * Get the installation and authorized-user history of an application you
+     * manage. Totals are the latest counts; each period carries the count at its
+     * end, and a period with no new sample repeats the one before it.
+     *
+     * @throws AppwriteException
+     */
+    public function getUsage(string $appId, ?UsageRange $range = null): \Appwrite\Models\UsageApp
+    {
+        if ($appId === '') {
+            throw new AppwriteException('Missing required parameter: "appId"');
+        }
+
+        $apiPath = str_replace(
+            ['{appId}'],
+            [self::encodePath($appId)],
+            '/apps/{appId}/usage'
+        );
+
+        $apiParams = [];
+        $apiParams['appId'] = $appId;
+
+        if (!is_null($range)) {
+            $apiParams['range'] = $range;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['accept'] = 'application/json';
+
+        $response = $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+
+        if (!is_array($response)) {
+            throw new \UnexpectedValueException('Expected array response when hydrating a response model.');
+        }
+
+        return \Appwrite\Models\UsageApp::from($response);
     }
 }

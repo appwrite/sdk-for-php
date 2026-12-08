@@ -34,7 +34,8 @@ final class TeamsTest extends TestCase
                     "\$updatedAt" => "2020-10-15T06:38:00.000+00:00",
                     "name" => "VIP",
                     "total" => 7,
-                    "prefs" => []
+                    "prefs" => [],
+                    "ssoRequired" => true
                 ]
             ]
         ];
@@ -77,7 +78,8 @@ final class TeamsTest extends TestCase
             "\$updatedAt" => "2020-10-15T06:38:00.000+00:00",
             "name" => "VIP",
             "total" => 7,
-            "prefs" => []
+            "prefs" => [],
+            "ssoRequired" => true
         ];
 
         $this->client
@@ -118,7 +120,8 @@ final class TeamsTest extends TestCase
             "\$updatedAt" => "2020-10-15T06:38:00.000+00:00",
             "name" => "VIP",
             "total" => 7,
-            "prefs" => []
+            "prefs" => [],
+            "ssoRequired" => true
         ];
 
         $this->client
@@ -155,7 +158,8 @@ final class TeamsTest extends TestCase
             "\$updatedAt" => "2020-10-15T06:38:00.000+00:00",
             "name" => "VIP",
             "total" => 7,
-            "prefs" => []
+            "prefs" => [],
+            "ssoRequired" => true
         ];
 
         $this->client
@@ -787,5 +791,509 @@ final class TeamsTest extends TestCase
         );
 
         $this->assertInstanceOf(\Appwrite\Models\Preferences::class, $response);
+    }
+    public function testMethodListSSODomains(): void
+    {
+        $data = [
+            "total" => 5,
+            "domains" => [
+                [
+                    "\$id" => "5e5ea5c16897e",
+                    "\$createdAt" => "2020-10-15T06:38:00.000+00:00",
+                    "\$updatedAt" => "2020-10-15T06:38:00.000+00:00",
+                    "teamId" => "5e5ea5c16897e",
+                    "domain" => "example.com",
+                    "status" => "unverified",
+                    "recordName" => "_5e5ea5c15117e.example.com",
+                    "recordValue" => "team:5e5ea5c16897e"
+                ]
+            ]
+        ];
+
+        $this->client
+            ->expects()->call(
+                'GET',
+                '/teams/%3CTEAM_ID%3E/sso/domains',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['teamId', 'queries', 'total'], array_keys($params));
+                    $expected = [
+                        'teamId' => "<TEAM_ID>",
+                        'queries' => [],
+                        'total' => false,
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->teams->listSSODomains(
+            "<TEAM_ID>",
+            queries: [],
+            total: false
+        );
+
+        $this->assertInstanceOf(\Appwrite\Models\SsoDomainList::class, $response);
+    }
+    public function testMethodCreateSSODomain(): void
+    {
+        $data = [
+            "\$id" => "5e5ea5c16897e",
+            "\$createdAt" => "2020-10-15T06:38:00.000+00:00",
+            "\$updatedAt" => "2020-10-15T06:38:00.000+00:00",
+            "teamId" => "5e5ea5c16897e",
+            "domain" => "example.com",
+            "status" => "unverified",
+            "recordName" => "_5e5ea5c15117e.example.com",
+            "recordValue" => "team:5e5ea5c16897e"
+        ];
+
+        $this->client
+            ->expects()->call(
+                'POST',
+                '/teams/%3CTEAM_ID%3E/sso/domains',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['teamId', 'domain'], array_keys($params));
+                    $expected = [
+                        'teamId' => "<TEAM_ID>",
+                        'domain' => "example.com",
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->teams->createSSODomain(
+            "<TEAM_ID>",
+            "example.com"
+        );
+
+        $this->assertInstanceOf(\Appwrite\Models\SsoDomain::class, $response);
+    }
+    public function testMethodGetSSODomain(): void
+    {
+        $data = [
+            "\$id" => "5e5ea5c16897e",
+            "\$createdAt" => "2020-10-15T06:38:00.000+00:00",
+            "\$updatedAt" => "2020-10-15T06:38:00.000+00:00",
+            "teamId" => "5e5ea5c16897e",
+            "domain" => "example.com",
+            "status" => "unverified",
+            "recordName" => "_5e5ea5c15117e.example.com",
+            "recordValue" => "team:5e5ea5c16897e"
+        ];
+
+        $this->client
+            ->expects()->call(
+                'GET',
+                '/teams/%3CTEAM_ID%3E/sso/domains/%3CDOMAIN_ID%3E',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['teamId', 'domainId'], array_keys($params));
+                    $expected = [
+                        'teamId' => "<TEAM_ID>",
+                        'domainId' => "<DOMAIN_ID>",
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->teams->getSSODomain(
+            "<TEAM_ID>",
+            "<DOMAIN_ID>"
+        );
+
+        $this->assertInstanceOf(\Appwrite\Models\SsoDomain::class, $response);
+    }
+    public function testMethodDeleteSSODomain(): void
+    {
+        $data = '';
+
+        $this->client
+            ->expects()->call(
+                'DELETE',
+                '/teams/%3CTEAM_ID%3E/sso/domains/%3CDOMAIN_ID%3E',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['teamId', 'domainId'], array_keys($params));
+                    $expected = [
+                        'teamId' => "<TEAM_ID>",
+                        'domainId' => "<DOMAIN_ID>",
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->teams->deleteSSODomain(
+            "<TEAM_ID>",
+            "<DOMAIN_ID>"
+        );
+
+        $this->assertSame($data, $response);
+    }
+    public function testMethodUpdateSSODomainStatus(): void
+    {
+        $data = [
+            "\$id" => "5e5ea5c16897e",
+            "\$createdAt" => "2020-10-15T06:38:00.000+00:00",
+            "\$updatedAt" => "2020-10-15T06:38:00.000+00:00",
+            "teamId" => "5e5ea5c16897e",
+            "domain" => "example.com",
+            "status" => "unverified",
+            "recordName" => "_5e5ea5c15117e.example.com",
+            "recordValue" => "team:5e5ea5c16897e"
+        ];
+
+        $this->client
+            ->expects()->call(
+                'PATCH',
+                '/teams/%3CTEAM_ID%3E/sso/domains/%3CDOMAIN_ID%3E/status',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['teamId', 'domainId'], array_keys($params));
+                    $expected = [
+                        'teamId' => "<TEAM_ID>",
+                        'domainId' => "<DOMAIN_ID>",
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->teams->updateSSODomainStatus(
+            "<TEAM_ID>",
+            "<DOMAIN_ID>"
+        );
+
+        $this->assertInstanceOf(\Appwrite\Models\SsoDomain::class, $response);
+    }
+    public function testMethodListSSOProviders(): void
+    {
+        $data = [
+            "total" => 5,
+            "providers" => [
+                [
+                    "\$id" => "5e5ea5c16897e",
+                    "\$createdAt" => "2020-10-15T06:38:00.000+00:00",
+                    "\$updatedAt" => "2020-10-15T06:38:00.000+00:00",
+                    "teamId" => "5e5ea5c16897e",
+                    "type" => "oidc",
+                    "name" => "Okta",
+                    "roles" => [],
+                    "enabled" => true,
+                    "oidcClientId" => "0oa8k2f9xQe1Vb3Zd5d7",
+                    "oidcClientSecretSet" => true,
+                    "oidcWellKnownURL" => "https://example.okta.com/.well-known/openid-configuration",
+                    "oidcAuthorizationURL" => "[OIDCAUTHORIZATIONURL]",
+                    "oidcTokenURL" => "[OIDCTOKENURL]",
+                    "oidcUserInfoURL" => "[OIDCUSERINFOURL]"
+                ]
+            ]
+        ];
+
+        $this->client
+            ->expects()->call(
+                'GET',
+                '/teams/%3CTEAM_ID%3E/sso/providers',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['teamId', 'queries', 'total'], array_keys($params));
+                    $expected = [
+                        'teamId' => "<TEAM_ID>",
+                        'queries' => [],
+                        'total' => false,
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->teams->listSSOProviders(
+            "<TEAM_ID>",
+            queries: [],
+            total: false
+        );
+
+        $this->assertInstanceOf(\Appwrite\Models\SsoProviderList::class, $response);
+    }
+    public function testMethodCreateOidcSsoProvider(): void
+    {
+        $data = [
+            "\$id" => "5e5ea5c16897e",
+            "\$createdAt" => "2020-10-15T06:38:00.000+00:00",
+            "\$updatedAt" => "2020-10-15T06:38:00.000+00:00",
+            "teamId" => "5e5ea5c16897e",
+            "type" => "oidc",
+            "name" => "Okta",
+            "roles" => [],
+            "enabled" => true,
+            "oidcClientId" => "0oa8k2f9xQe1Vb3Zd5d7",
+            "oidcClientSecretSet" => true,
+            "oidcWellKnownURL" => "https://example.okta.com/.well-known/openid-configuration",
+            "oidcAuthorizationURL" => "[OIDCAUTHORIZATIONURL]",
+            "oidcTokenURL" => "[OIDCTOKENURL]",
+            "oidcUserInfoURL" => "[OIDCUSERINFOURL]"
+        ];
+
+        $this->client
+            ->expects()->call(
+                'POST',
+                '/teams/%3CTEAM_ID%3E/sso/providers/oidc',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['teamId', 'name', 'roles', 'clientId', 'clientSecret', 'wellKnownURL', 'authorizationURL', 'tokenURL', 'userInfoURL', 'enabled'], array_keys($params));
+                    $expected = [
+                        'teamId' => "<TEAM_ID>",
+                        'name' => "<NAME>",
+                        'roles' => [],
+                        'clientId' => "<CLIENT_ID>",
+                        'clientSecret' => "<CLIENT_SECRET>",
+                        'wellKnownURL' => "wellKnownURL",
+                        'authorizationURL' => "authorizationURL",
+                        'tokenURL' => "tokenURL",
+                        'userInfoURL' => "userInfoURL",
+                        'enabled' => false,
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->teams->createOidcSsoProvider(
+            "<TEAM_ID>",
+            "<NAME>",
+            [],
+            "<CLIENT_ID>",
+            "<CLIENT_SECRET>",
+            wellKnownURL: "wellKnownURL",
+            authorizationURL: "authorizationURL",
+            tokenURL: "tokenURL",
+            userInfoURL: "userInfoURL",
+            enabled: false
+        );
+
+        $this->assertInstanceOf(\Appwrite\Models\SsoProvider::class, $response);
+    }
+    public function testMethodUpdateOidcSsoProvider(): void
+    {
+        $data = [
+            "\$id" => "5e5ea5c16897e",
+            "\$createdAt" => "2020-10-15T06:38:00.000+00:00",
+            "\$updatedAt" => "2020-10-15T06:38:00.000+00:00",
+            "teamId" => "5e5ea5c16897e",
+            "type" => "oidc",
+            "name" => "Okta",
+            "roles" => [],
+            "enabled" => true,
+            "oidcClientId" => "0oa8k2f9xQe1Vb3Zd5d7",
+            "oidcClientSecretSet" => true,
+            "oidcWellKnownURL" => "https://example.okta.com/.well-known/openid-configuration",
+            "oidcAuthorizationURL" => "[OIDCAUTHORIZATIONURL]",
+            "oidcTokenURL" => "[OIDCTOKENURL]",
+            "oidcUserInfoURL" => "[OIDCUSERINFOURL]"
+        ];
+
+        $this->client
+            ->expects()->call(
+                'PUT',
+                '/teams/%3CTEAM_ID%3E/sso/providers/oidc/%3CPROVIDER_ID%3E',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['teamId', 'providerId', 'name', 'roles', 'clientId', 'clientSecret', 'wellKnownURL', 'authorizationURL', 'tokenURL', 'userInfoURL', 'enabled'], array_keys($params));
+                    $expected = [
+                        'teamId' => "<TEAM_ID>",
+                        'providerId' => "<PROVIDER_ID>",
+                        'name' => "<NAME>",
+                        'roles' => [],
+                        'clientId' => "<CLIENT_ID>",
+                        'clientSecret' => "<CLIENT_SECRET>",
+                        'wellKnownURL' => "wellKnownURL",
+                        'authorizationURL' => "authorizationURL",
+                        'tokenURL' => "tokenURL",
+                        'userInfoURL' => "userInfoURL",
+                        'enabled' => false,
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->teams->updateOidcSsoProvider(
+            "<TEAM_ID>",
+            "<PROVIDER_ID>",
+            "<NAME>",
+            [],
+            "<CLIENT_ID>",
+            clientSecret: "<CLIENT_SECRET>",
+            wellKnownURL: "wellKnownURL",
+            authorizationURL: "authorizationURL",
+            tokenURL: "tokenURL",
+            userInfoURL: "userInfoURL",
+            enabled: false
+        );
+
+        $this->assertInstanceOf(\Appwrite\Models\SsoProvider::class, $response);
+    }
+    public function testMethodGetSSOProvider(): void
+    {
+        $data = [
+            "\$id" => "5e5ea5c16897e",
+            "\$createdAt" => "2020-10-15T06:38:00.000+00:00",
+            "\$updatedAt" => "2020-10-15T06:38:00.000+00:00",
+            "teamId" => "5e5ea5c16897e",
+            "type" => "oidc",
+            "name" => "Okta",
+            "roles" => [],
+            "enabled" => true,
+            "oidcClientId" => "0oa8k2f9xQe1Vb3Zd5d7",
+            "oidcClientSecretSet" => true,
+            "oidcWellKnownURL" => "https://example.okta.com/.well-known/openid-configuration",
+            "oidcAuthorizationURL" => "[OIDCAUTHORIZATIONURL]",
+            "oidcTokenURL" => "[OIDCTOKENURL]",
+            "oidcUserInfoURL" => "[OIDCUSERINFOURL]"
+        ];
+
+        $this->client
+            ->expects()->call(
+                'GET',
+                '/teams/%3CTEAM_ID%3E/sso/providers/%3CPROVIDER_ID%3E',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['teamId', 'providerId'], array_keys($params));
+                    $expected = [
+                        'teamId' => "<TEAM_ID>",
+                        'providerId' => "<PROVIDER_ID>",
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->teams->getSSOProvider(
+            "<TEAM_ID>",
+            "<PROVIDER_ID>"
+        );
+
+        $this->assertInstanceOf(\Appwrite\Models\SsoProvider::class, $response);
+    }
+    public function testMethodDeleteSSOProvider(): void
+    {
+        $data = '';
+
+        $this->client
+            ->expects()->call(
+                'DELETE',
+                '/teams/%3CTEAM_ID%3E/sso/providers/%3CPROVIDER_ID%3E',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['teamId', 'providerId'], array_keys($params));
+                    $expected = [
+                        'teamId' => "<TEAM_ID>",
+                        'providerId' => "<PROVIDER_ID>",
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->teams->deleteSSOProvider(
+            "<TEAM_ID>",
+            "<PROVIDER_ID>"
+        );
+
+        $this->assertSame($data, $response);
+    }
+    public function testMethodUpdateSSORequired(): void
+    {
+        $data = [
+            "\$id" => "5e5ea5c16897e",
+            "\$createdAt" => "2020-10-15T06:38:00.000+00:00",
+            "\$updatedAt" => "2020-10-15T06:38:00.000+00:00",
+            "name" => "VIP",
+            "total" => 7,
+            "prefs" => [],
+            "ssoRequired" => true
+        ];
+
+        $this->client
+            ->expects()->call(
+                'PATCH',
+                '/teams/%3CTEAM_ID%3E/sso/required',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['teamId', 'required'], array_keys($params));
+                    $expected = [
+                        'teamId' => "<TEAM_ID>",
+                        'required' => false,
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->teams->updateSSORequired(
+            "<TEAM_ID>",
+            false
+        );
+
+        $this->assertInstanceOf(\Appwrite\Models\Team::class, $response);
     }
 }

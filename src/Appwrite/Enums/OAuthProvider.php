@@ -16,9 +16,11 @@ class OAuthProvider implements JsonSerializable, Stringable
     private static OAuthProvider $AUTH0;
     private static OAuthProvider $AUTHENTIK;
     private static OAuthProvider $AUTODESK;
+    private static OAuthProvider $BIRD;
     private static OAuthProvider $BITBUCKET;
     private static OAuthProvider $BITLY;
     private static OAuthProvider $BOX;
+    private static OAuthProvider $CLERK;
     private static OAuthProvider $CLOUDFLARE;
     private static OAuthProvider $DAILYMOTION;
     private static OAuthProvider $DISCORD;
@@ -58,6 +60,7 @@ class OAuthProvider implements JsonSerializable, Stringable
     private static OAuthProvider $SPOTIFY;
     private static OAuthProvider $STRAVA;
     private static OAuthProvider $STRIPE;
+    private static OAuthProvider $SUPABASE;
     private static OAuthProvider $TIKTOK;
     private static OAuthProvider $TRADESHIFT;
     private static OAuthProvider $TRADESHIFTBOX;
@@ -132,6 +135,12 @@ class OAuthProvider implements JsonSerializable, Stringable
 
         return self::$AUTODESK;
     }
+    public static function BIRD(): OAuthProvider
+    {
+        self::$BIRD ??= new OAuthProvider('bird');
+
+        return self::$BIRD;
+    }
     public static function BITBUCKET(): OAuthProvider
     {
         self::$BITBUCKET ??= new OAuthProvider('bitbucket');
@@ -149,6 +158,12 @@ class OAuthProvider implements JsonSerializable, Stringable
         self::$BOX ??= new OAuthProvider('box');
 
         return self::$BOX;
+    }
+    public static function CLERK(): OAuthProvider
+    {
+        self::$CLERK ??= new OAuthProvider('clerk');
+
+        return self::$CLERK;
     }
     public static function CLOUDFLARE(): OAuthProvider
     {
@@ -384,6 +399,12 @@ class OAuthProvider implements JsonSerializable, Stringable
 
         return self::$STRIPE;
     }
+    public static function SUPABASE(): OAuthProvider
+    {
+        self::$SUPABASE ??= new OAuthProvider('supabase');
+
+        return self::$SUPABASE;
+    }
     public static function TIKTOK(): OAuthProvider
     {
         self::$TIKTOK ??= new OAuthProvider('tiktok');
@@ -497,9 +518,11 @@ class OAuthProvider implements JsonSerializable, Stringable
             'auth0' => self::AUTH0(),
             'authentik' => self::AUTHENTIK(),
             'autodesk' => self::AUTODESK(),
+            'bird' => self::BIRD(),
             'bitbucket' => self::BITBUCKET(),
             'bitly' => self::BITLY(),
             'box' => self::BOX(),
+            'clerk' => self::CLERK(),
             'cloudflare' => self::CLOUDFLARE(),
             'dailymotion' => self::DAILYMOTION(),
             'discord' => self::DISCORD(),
@@ -539,6 +562,7 @@ class OAuthProvider implements JsonSerializable, Stringable
             'spotify' => self::SPOTIFY(),
             'strava' => self::STRAVA(),
             'stripe' => self::STRIPE(),
+            'supabase' => self::SUPABASE(),
             'tiktok' => self::TIKTOK(),
             'tradeshift' => self::TRADESHIFT(),
             'tradeshiftBox' => self::TRADESHIFTBOX(),

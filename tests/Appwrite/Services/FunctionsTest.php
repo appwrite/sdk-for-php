@@ -77,6 +77,9 @@ final class FunctionsTest extends TestCase
                     "providerBranch" => "main",
                     "providerRootDirectory" => "functions/helloWorld",
                     "providerSilentMode" => true,
+                    "providerComments" => true,
+                    "providerDeployments" => true,
+                    "providerStatuses" => true,
                     "providerBranches" => [],
                     "providerPaths" => [],
                     "buildSpecification" => "s-1vcpu-512mb",
@@ -160,6 +163,9 @@ final class FunctionsTest extends TestCase
             "providerBranch" => "main",
             "providerRootDirectory" => "functions/helloWorld",
             "providerSilentMode" => true,
+            "providerComments" => true,
+            "providerDeployments" => true,
+            "providerStatuses" => true,
             "providerBranches" => [],
             "providerPaths" => [],
             "buildSpecification" => "s-1vcpu-512mb",
@@ -173,7 +179,7 @@ final class FunctionsTest extends TestCase
                 '/functions',
                 Mockery::any(),
                 Mockery::on(function (array $params): bool {
-                    $this->assertSame(['functionId', 'name', 'runtime', 'execute', 'events', 'schedule', 'timeout', 'enabled', 'logging', 'entrypoint', 'commands', 'scopes', 'installationId', 'providerRepositoryId', 'providerBranch', 'providerSilentMode', 'providerRootDirectory', 'providerBranches', 'providerPaths', 'buildSpecification', 'runtimeSpecification', 'deploymentRetention', 'interval', 'description'], array_keys($params));
+                    $this->assertSame(['functionId', 'name', 'runtime', 'execute', 'events', 'schedule', 'timeout', 'enabled', 'logging', 'entrypoint', 'commands', 'scopes', 'installationId', 'providerRepositoryId', 'providerBranch', 'providerSilentMode', 'providerRootDirectory', 'providerBranches', 'providerPaths', 'buildSpecification', 'runtimeSpecification', 'deploymentRetention', 'interval', 'description', 'providerComments', 'providerDeployments', 'providerStatuses'], array_keys($params));
                     $expected = [
                         'functionId' => "<FUNCTION_ID>",
                         'name' => "<NAME>",
@@ -199,6 +205,9 @@ final class FunctionsTest extends TestCase
                         'deploymentRetention' => 1,
                         'interval' => 1,
                         'description' => "<DESCRIPTION>",
+                        'providerComments' => false,
+                        'providerDeployments' => false,
+                        'providerStatuses' => false,
                     ];
                     $this->assertSame($expected, array_intersect_key($params, $expected));
 
@@ -234,7 +243,10 @@ final class FunctionsTest extends TestCase
             runtimeSpecification: "s-1vcpu-512mb",
             deploymentRetention: 1,
             interval: 1,
-            description: "<DESCRIPTION>"
+            description: "<DESCRIPTION>",
+            providerComments: false,
+            providerDeployments: false,
+            providerStatuses: false
         );
 
         $this->assertInstanceOf(\Appwrite\Models\FunctionModel::class, $response);
@@ -369,6 +381,9 @@ final class FunctionsTest extends TestCase
             "providerBranch" => "main",
             "providerRootDirectory" => "functions/helloWorld",
             "providerSilentMode" => true,
+            "providerComments" => true,
+            "providerDeployments" => true,
+            "providerStatuses" => true,
             "providerBranches" => [],
             "providerPaths" => [],
             "buildSpecification" => "s-1vcpu-512mb",
@@ -446,6 +461,9 @@ final class FunctionsTest extends TestCase
             "providerBranch" => "main",
             "providerRootDirectory" => "functions/helloWorld",
             "providerSilentMode" => true,
+            "providerComments" => true,
+            "providerDeployments" => true,
+            "providerStatuses" => true,
             "providerBranches" => [],
             "providerPaths" => [],
             "buildSpecification" => "s-1vcpu-512mb",
@@ -459,7 +477,7 @@ final class FunctionsTest extends TestCase
                 '/functions/%3CFUNCTION_ID%3E',
                 Mockery::any(),
                 Mockery::on(function (array $params): bool {
-                    $this->assertSame(['functionId', 'name', 'runtime', 'execute', 'events', 'schedule', 'timeout', 'enabled', 'logging', 'entrypoint', 'commands', 'scopes', 'installationId', 'providerRepositoryId', 'providerBranch', 'providerSilentMode', 'providerRootDirectory', 'providerBranches', 'providerPaths', 'buildSpecification', 'runtimeSpecification', 'deploymentRetention', 'interval', 'description', 'emailEnabled'], array_keys($params));
+                    $this->assertSame(['functionId', 'name', 'runtime', 'execute', 'events', 'schedule', 'timeout', 'enabled', 'logging', 'entrypoint', 'commands', 'scopes', 'installationId', 'providerRepositoryId', 'providerBranch', 'providerSilentMode', 'providerRootDirectory', 'providerBranches', 'providerPaths', 'buildSpecification', 'runtimeSpecification', 'deploymentRetention', 'interval', 'description', 'providerComments', 'providerDeployments', 'providerStatuses', 'emailEnabled'], array_keys($params));
                     $expected = [
                         'functionId' => "<FUNCTION_ID>",
                         'name' => "<NAME>",
@@ -485,6 +503,9 @@ final class FunctionsTest extends TestCase
                         'deploymentRetention' => 1,
                         'interval' => 1,
                         'description' => "<DESCRIPTION>",
+                        'providerComments' => false,
+                        'providerDeployments' => false,
+                        'providerStatuses' => false,
                         'emailEnabled' => false,
                     ];
                     $this->assertSame($expected, array_intersect_key($params, $expected));
@@ -522,6 +543,9 @@ final class FunctionsTest extends TestCase
             deploymentRetention: 1,
             interval: 1,
             description: "<DESCRIPTION>",
+            providerComments: false,
+            providerDeployments: false,
+            providerStatuses: false,
             emailEnabled: false
         );
 
@@ -601,6 +625,9 @@ final class FunctionsTest extends TestCase
             "providerBranch" => "main",
             "providerRootDirectory" => "functions/helloWorld",
             "providerSilentMode" => true,
+            "providerComments" => true,
+            "providerDeployments" => true,
+            "providerStatuses" => true,
             "providerBranches" => [],
             "providerPaths" => [],
             "buildSpecification" => "s-1vcpu-512mb",

@@ -1547,11 +1547,7 @@ final class MysqlTest extends TestCase
             "maxConnections" => 200,
             "defaultPoolSize" => 25,
             "port" => 6432,
-            "readWriteSplitting" => true,
-            "poolerCpuRequest" => "100m",
-            "poolerCpuLimit" => "200m",
-            "poolerMemoryRequest" => "64Mi",
-            "poolerMemoryLimit" => "128Mi"
+            "readWriteSplitting" => true
         ];
 
         $this->client
@@ -1588,11 +1584,7 @@ final class MysqlTest extends TestCase
             "maxConnections" => 200,
             "defaultPoolSize" => 25,
             "port" => 6432,
-            "readWriteSplitting" => true,
-            "poolerCpuRequest" => "100m",
-            "poolerCpuLimit" => "200m",
-            "poolerMemoryRequest" => "64Mi",
-            "poolerMemoryLimit" => "128Mi"
+            "readWriteSplitting" => true
         ];
 
         $this->client
@@ -1601,17 +1593,13 @@ final class MysqlTest extends TestCase
                 '/mysql/%3CDATABASE_ID%3E/pooler',
                 Mockery::any(),
                 Mockery::on(function (array $params): bool {
-                    $this->assertSame(['databaseId', 'mode', 'maxConnections', 'defaultPoolSize', 'readWriteSplitting', 'poolerCpuRequest', 'poolerCpuLimit', 'poolerMemoryRequest', 'poolerMemoryLimit'], array_keys($params));
+                    $this->assertSame(['databaseId', 'mode', 'maxConnections', 'defaultPoolSize', 'readWriteSplitting'], array_keys($params));
                     $expected = [
                         'databaseId' => "<DATABASE_ID>",
                         'mode' => "transaction",
                         'maxConnections' => 1,
                         'defaultPoolSize' => 1,
                         'readWriteSplitting' => false,
-                        'poolerCpuRequest' => "<POOLER_CPU_REQUEST>",
-                        'poolerCpuLimit' => "<POOLER_CPU_LIMIT>",
-                        'poolerMemoryRequest' => "<POOLER_MEMORY_REQUEST>",
-                        'poolerMemoryLimit' => "<POOLER_MEMORY_LIMIT>",
                     ];
                     $this->assertSame($expected, array_intersect_key($params, $expected));
 
@@ -1628,11 +1616,7 @@ final class MysqlTest extends TestCase
             mode: "transaction",
             maxConnections: 1,
             defaultPoolSize: 1,
-            readWriteSplitting: false,
-            poolerCpuRequest: "<POOLER_CPU_REQUEST>",
-            poolerCpuLimit: "<POOLER_CPU_LIMIT>",
-            poolerMemoryRequest: "<POOLER_MEMORY_REQUEST>",
-            poolerMemoryLimit: "<POOLER_MEMORY_LIMIT>"
+            readWriteSplitting: false
         );
 
         $this->assertInstanceOf(\Appwrite\Models\DedicatedDatabasePooler::class, $response);

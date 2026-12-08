@@ -370,15 +370,17 @@ class Avatars extends Service
     }
 
     /**
-     * Update the profile photo of the currently authenticated user. The uploaded
-     * image takes priority over every other photo source, including OAuth2
-     * identity photos, Gravatar, and Libravatar. Updating an already customized
-     * photo replaces it. The image must be at most 5MB and is sent in a single
-     * request.
+     * Update the profile photo of the currently authenticated user, or of the
+     * user passed as `userId`. Setting another user's photo needs the
+     * `users.write` scope, so only API keys and Console admins can pass `userId`.
+     * The uploaded image takes priority over every other photo source, including
+     * OAuth2 identity photos, Gravatar, and Libravatar. Updating an already
+     * customized photo replaces it. The image must be at most 5MB and is sent in
+     * a single request.
      *
      * @throws AppwriteException
      */
-    public function updatePhoto(InputFile $file, ?callable $onProgress = null): \Appwrite\Models\Account
+    public function updatePhoto(InputFile $file, ?string $userId = null, ?callable $onProgress = null): \Appwrite\Models\Account
     {
         $apiPath = str_replace(
             [],
@@ -388,6 +390,10 @@ class Avatars extends Service
 
         $apiParams = [];
         $apiParams['file'] = $file;
+
+        if (!is_null($userId)) {
+            $apiParams['userId'] = $userId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
@@ -530,15 +536,16 @@ class Avatars extends Service
     }
 
     /**
-     * Delete the profile photo of the currently authenticated user and store the
-     * built-in static placeholder in its place. The placeholder is the user's
-     * photo from then on, so it takes priority over every other photo source —
-     * OAuth2 identity photos, Gravatar, Libravatar, and initials — until a new
-     * photo is uploaded with avatars.updatePhoto.
+     * Delete the profile photo of the currently authenticated user, or of the
+     * user passed as `userId`, and store the built-in static placeholder in its
+     * place. The placeholder is the user's photo from then on, so it takes
+     * priority over every other photo source — OAuth2 identity photos,
+     * Gravatar, Libravatar, and initials — until a new photo is uploaded with
+     * avatars.updatePhoto.
      *
      * @throws AppwriteException
      */
-    public function deletePhoto(): string
+    public function deletePhoto(?string $userId = null): string
     {
         $apiPath = str_replace(
             [],
@@ -547,6 +554,10 @@ class Avatars extends Service
         );
 
         $apiParams = [];
+
+        if (!is_null($userId)) {
+            $apiParams['userId'] = $userId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
@@ -712,6 +723,254 @@ class Avatars extends Service
 
         return $this->client->call(
             Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Returns the photo of a team: the uploaded photo (see
+     * avatars.updateTeamPhoto), else the initials of the team name, else a
+     * built-in static placeholder.
+     *
+     * @throws AppwriteException
+     */
+    public function getTeamPhoto(string $teamId, ?int $width = null, ?int $height = null, ?int $quality = null, ?string $output = null): string
+    {
+        if ($teamId === '') {
+            throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+
+        $apiPath = str_replace(
+            ['{teamId}'],
+            [self::encodePath($teamId)],
+            '/avatars/teams/{teamId}/photo'
+        );
+
+        $apiParams = [];
+        $apiParams['teamId'] = $teamId;
+
+        if (!is_null($width)) {
+            $apiParams['width'] = $width;
+        }
+
+        if (!is_null($height)) {
+            $apiParams['height'] = $height;
+        }
+
+        if (!is_null($quality)) {
+            $apiParams['quality'] = $quality;
+        }
+
+        if (!is_null($output)) {
+            $apiParams['output'] = $output;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['accept'] = 'image/*';
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Update the photo of a team. Updating an already customized photo replaces
+     * it. The image must be at most 5MB and is sent in a single request.
+     *
+     * @throws AppwriteException
+     */
+    public function updateTeamPhoto(string $teamId, InputFile $file, ?callable $onProgress = null): \Appwrite\Models\Team
+    {
+        if ($teamId === '') {
+            throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+
+        $apiPath = str_replace(
+            ['{teamId}'],
+            [self::encodePath($teamId)],
+            '/avatars/teams/{teamId}/photo'
+        );
+
+        $apiParams = [];
+        $apiParams['teamId'] = $teamId;
+        $apiParams['file'] = $file;
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['content-type'] = 'multipart/form-data';
+        $apiHeaders['accept'] = 'application/json';
+        if (empty($file->getPath() ?? null)) {
+            $size = strlen($file->getData());
+            $mimeType = $file->getMimeType();
+            $postedName = $file->getFilename();
+            if ($size <= Client::CHUNK_SIZE) {
+                $apiParams['file'] = Part::body('file', $file->getData(), $postedName, $mimeType);
+                $response = $this->client->call(Client::METHOD_PUT, $apiPath, $apiHeaders, $apiParams);
+                if (!is_array($response)) {
+                    throw new \UnexpectedValueException('Expected array response when hydrating a response model.');
+                }
+
+                return \Appwrite\Models\Team::from($response);
+            }
+        } else {
+            $size = filesize($file->getPath());
+            $mimeType = $file->getMimeType() ?? mime_content_type($file->getPath());
+            $postedName = $file->getFilename() ?? basename($file->getPath());
+            //send single file if size is less than or equal to 5MB
+            if ($size <= Client::CHUNK_SIZE) {
+                $apiParams['file'] = Part::file('file', $file->getPath(), $postedName, $mimeType);
+                $response = $this->client->call(Client::METHOD_PUT, $apiPath, $apiHeaders, $apiParams);
+                if (!is_array($response)) {
+                    throw new \UnexpectedValueException('Expected array response when hydrating a response model.');
+                }
+
+                return \Appwrite\Models\Team::from($response);
+            }
+        }
+
+        $counter = 0;
+
+
+        $apiHeaders = [
+            'X-Appwrite-Project' => $this->client->getConfig('project'),
+            'content-type' => 'multipart/form-data',
+            'accept' => 'application/json',
+        ];
+        $handle = null;
+
+        if (!empty($file->getPath())) {
+            $handle = @fopen($file->getPath(), "rb");
+        }
+
+        $uploadId = '';
+        $totalChunks = (int) ceil($size / Client::CHUNK_SIZE);
+        $chunks = [];
+        $start = $counter * Client::CHUNK_SIZE;
+        while ($start < $size) {
+            $chunks[] = [
+                'index' => $counter,
+                'start' => $start,
+                'end' => min($start + Client::CHUNK_SIZE, $size),
+            ];
+            $counter++;
+            $start += Client::CHUNK_SIZE;
+        }
+
+        $readChunk = function (int $start, int $end) use ($handle, $file): string|false {
+            if (!empty($handle)) {
+                fseek($handle, $start);
+                return @fread($handle, $end - $start);
+            }
+
+            return substr($file->getData(), $start, $end - $start);
+        };
+
+        $uploadChunk = function (array $chunk, string $currentUploadId = '') use ($readChunk, $apiPath, $apiHeaders, $apiParams, $mimeType, $postedName, $size) {
+            $chunkParams = $apiParams;
+            $chunkHeaders = $apiHeaders;
+            $data = $readChunk($chunk['start'], $chunk['end']);
+            if (!is_string($data)) {
+                throw new AppwriteException('Failed to read upload chunk');
+            }
+            $chunkParams['file'] = Part::body('file', $data, $postedName, $mimeType);
+            $chunkHeaders['content-range'] = 'bytes ' . $chunk['start'] . '-' . ($chunk['end'] - 1) . '/' . $size;
+            if (!empty($currentUploadId)) {
+                $chunkHeaders['x-appwrite-id'] = $currentUploadId;
+            }
+
+            return $this->client->call(Client::METHOD_PUT, $apiPath, $chunkHeaders, $chunkParams);
+        };
+
+        $isUploadComplete = function ($chunkResponse) use ($totalChunks): bool {
+            if (!is_array($chunkResponse) || !isset($chunkResponse['chunksUploaded'])) {
+                return false;
+            }
+
+            return (int) $chunkResponse['chunksUploaded'] >= (int) ($chunkResponse['chunksTotal'] ?? $totalChunks);
+        };
+
+        $response = $uploadChunk($chunks[0], $uploadId);
+        $uploadId = $response['$id'];
+        $completedCount = $chunks[0]['index'] + 1;
+        $uploadedSize = $chunks[0]['end'];
+        if ($onProgress !== null) {
+            $onProgress([
+                '$id' => $response['$id'],
+                'progress' => $uploadedSize / $size * 100,
+                'sizeUploaded' => $uploadedSize,
+                'chunksTotal' => $totalChunks,
+                'chunksUploaded' => $completedCount,
+            ]);
+        }
+
+        $remainingChunks = array_slice($chunks, 1);
+        $completedResponse = $isUploadComplete($response) ? $response : null;
+
+        foreach ($remainingChunks as $chunk) {
+            $response = $uploadChunk($chunk, $uploadId);
+            $completedCount++;
+            $uploadedSize += $chunk['end'] - $chunk['start'];
+            if ($isUploadComplete($response)) {
+                $completedResponse = $response;
+            }
+            if ($onProgress !== null) {
+                $onProgress([
+                    '$id' => $uploadId,
+                    'progress' => $uploadedSize / $size * 100,
+                    'sizeUploaded' => $uploadedSize,
+                    'chunksTotal' => $totalChunks,
+                    'chunksUploaded' => $completedCount,
+                ]);
+            }
+        }
+
+        $response = $completedResponse ?? $response;
+        if (!empty($handle)) {
+            @fclose($handle);
+        }
+        if (!is_array($response)) {
+            throw new \UnexpectedValueException('Expected array response when hydrating a response model.');
+        }
+
+        return \Appwrite\Models\Team::from($response);
+    }
+
+    /**
+     * Delete the photo of a team and store the built-in static placeholder in its
+     * place. The placeholder is the team's photo from then on, so it takes
+     * priority over the initials of the team name until a new photo is uploaded
+     * with avatars.updateTeamPhoto.
+     *
+     * @throws AppwriteException
+     */
+    public function deleteTeamPhoto(string $teamId): string
+    {
+        if ($teamId === '') {
+            throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+
+        $apiPath = str_replace(
+            ['{teamId}'],
+            [self::encodePath($teamId)],
+            '/avatars/teams/{teamId}/photo'
+        );
+
+        $apiParams = [];
+        $apiParams['teamId'] = $teamId;
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
             $apiParams
