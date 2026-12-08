@@ -276,3 +276,176 @@ PUT https://cloud.appwrite.io/v1/teams/{teamId}/prefs
 | teamId | string | **Required** Team ID. |  |
 | prefs | object | Prefs key-value JSON object. | {} |
 
+
+```http request
+GET https://cloud.appwrite.io/v1/teams/{teamId}/sso/domains
+```
+
+** List the domains a team claimed for single sign-on, with their verification status and the TXT record that proves each one. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| teamId | string | **Required** Team ID. |  |
+| queries | array | Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: domain, status | [] |
+| total | boolean | When set to false, the total count returned will be 0 and will not be calculated. | 1 |
+
+
+```http request
+POST https://cloud.appwrite.io/v1/teams/{teamId}/sso/domains
+```
+
+** Claim a domain for the team's single sign-on. Prove the team owns it by adding the TXT record the response names (`recordName` holding `recordValue`), then verify it with `updateSSODomainStatus`. The team's identity providers sign in only emails on its verified domains. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| teamId | string | **Required** Team ID. |  |
+| domain | string | Domain, for example `example.com`. |  |
+
+
+```http request
+GET https://cloud.appwrite.io/v1/teams/{teamId}/sso/domains/{domainId}
+```
+
+** Get one of a team's SSO domains, with its verification status and the TXT record that proves it. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| teamId | string | **Required** Team ID. |  |
+| domainId | string | **Required** Domain ID. |  |
+
+
+```http request
+DELETE https://cloud.appwrite.io/v1/teams/{teamId}/sso/domains/{domainId}
+```
+
+** Release one of a team's SSO domains. The team's identity providers stop signing in emails on it; people who already joined stay members. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| teamId | string | **Required** Team ID. |  |
+| domainId | string | **Required** Domain ID. |  |
+
+
+```http request
+PATCH https://cloud.appwrite.io/v1/teams/{teamId}/sso/domains/{domainId}/status
+```
+
+** Verify a team's SSO domain: checks the TXT record the domain names (`recordName` holding `recordValue`), and marks the domain verified when it is there. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| teamId | string | **Required** Team ID. |  |
+| domainId | string | **Required** Domain ID. |  |
+
+
+```http request
+GET https://cloud.appwrite.io/v1/teams/{teamId}/sso/providers
+```
+
+** List the team's identity providers for single sign-on. Client secrets are never returned. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| teamId | string | **Required** Team ID. |  |
+| queries | array | Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, type, enabled | [] |
+| total | boolean | When set to false, the total count returned will be 0 and will not be calculated. | 1 |
+
+
+```http request
+POST https://cloud.appwrite.io/v1/teams/{teamId}/sso/providers/oidc
+```
+
+** Connect an OpenID Connect identity provider to the team for single sign-on. People with an email on one of the team's verified SSO domains sign in through it and join the team with its roles. Pass the discovery URL; the authorization, token and user info URLs override what it publishes. Only team owners can connect identity providers. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| teamId | string | **Required** Team ID. |  |
+| name | string | Name people see when they choose how to sign in, for example `Okta`. |  |
+| roles | array | Roles people get when they join the team through this identity provider, for example `["developer"]`. At least one is required. |  |
+| clientId | string | Client ID of the application registered at the identity provider. |  |
+| clientSecret | string | Client secret of that application. |  |
+| wellKnownURL | string | OpenID Connect discovery URL, for example `https://example.okta.com/.well-known/openid-configuration`. |  |
+| authorizationURL | string | Authorization endpoint. Required without a discovery URL. |  |
+| tokenURL | string | Token endpoint. Required without a discovery URL. |  |
+| userInfoURL | string | User info endpoint. Required without a discovery URL. |  |
+| enabled | boolean | Whether people can sign in through the identity provider. | 1 |
+
+
+```http request
+PUT https://cloud.appwrite.io/v1/teams/{teamId}/sso/providers/oidc/{providerId}
+```
+
+** Update one of the team's OpenID Connect identity providers. Omit the client secret to keep the stored one. Only team owners can change identity providers. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| teamId | string | **Required** Team ID. |  |
+| providerId | string | **Required** Identity provider ID. |  |
+| name | string | Name people see when they choose how to sign in. |  |
+| roles | array | Roles people get when they join the team through this identity provider. At least one is required. |  |
+| clientId | string | Client ID of the application registered at the identity provider. |  |
+| clientSecret | string | Client secret of that application. Omit to keep the stored one. |  |
+| wellKnownURL | string | OpenID Connect discovery URL. |  |
+| authorizationURL | string | Authorization endpoint. Required without a discovery URL. |  |
+| tokenURL | string | Token endpoint. Required without a discovery URL. |  |
+| userInfoURL | string | User info endpoint. Required without a discovery URL. |  |
+| enabled | boolean | Whether people can sign in through the identity provider. | 1 |
+
+
+```http request
+GET https://cloud.appwrite.io/v1/teams/{teamId}/sso/providers/{providerId}
+```
+
+** Get one of the team's identity providers for single sign-on. The client secret is never returned. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| teamId | string | **Required** Team ID. |  |
+| providerId | string | **Required** Identity provider ID. |  |
+
+
+```http request
+DELETE https://cloud.appwrite.io/v1/teams/{teamId}/sso/providers/{providerId}
+```
+
+** Disconnect one of the team's identity providers. People who joined through it stay members. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| teamId | string | **Required** Team ID. |  |
+| providerId | string | **Required** Identity provider ID. |  |
+
+
+```http request
+PATCH https://cloud.appwrite.io/v1/teams/{teamId}/sso/required
+```
+
+** Require single sign-on for a team, or stop requiring it. While required, members with an email on the team's verified domains can reach the team only on a session from single sign-on. Owners are never required: they can always sign in with any method, so a broken identity provider cannot lock the team out. Requiring it needs a verified domain and an enabled identity provider. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| teamId | string | **Required** Team ID. |  |
+| required | boolean | Whether members on the team's verified domains must reach it through single sign-on. Owners are exempt and can always sign in with any method. |  |
+

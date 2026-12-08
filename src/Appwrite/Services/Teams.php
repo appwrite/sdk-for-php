@@ -834,4 +834,535 @@ class Teams extends Service
 
         return \Appwrite\Models\Preferences::from($response);
     }
+
+    /**
+     * List the domains a team claimed for single sign-on, with their verification
+     * status and the TXT record that proves each one.
+     *
+     * @throws AppwriteException
+     */
+    public function listSSODomains(string $teamId, ?array $queries = null, ?bool $total = null): \Appwrite\Models\SsoDomainList
+    {
+        if ($teamId === '') {
+            throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+
+        $apiPath = str_replace(
+            ['{teamId}'],
+            [self::encodePath($teamId)],
+            '/teams/{teamId}/sso/domains'
+        );
+
+        $apiParams = [];
+        $apiParams['teamId'] = $teamId;
+
+        if (!is_null($queries)) {
+            $apiParams['queries'] = $queries;
+        }
+
+        if (!is_null($total)) {
+            $apiParams['total'] = $total;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['accept'] = 'application/json';
+
+        $response = $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+
+        if (!is_array($response)) {
+            throw new \UnexpectedValueException('Expected array response when hydrating a response model.');
+        }
+
+        return \Appwrite\Models\SsoDomainList::from($response);
+    }
+
+    /**
+     * Claim a domain for the team's single sign-on. Prove the team owns it by
+     * adding the TXT record the response names (`recordName` holding
+     * `recordValue`), then verify it with `updateSSODomainStatus`. The team's
+     * identity providers sign in only emails on its verified domains.
+     *
+     * @throws AppwriteException
+     */
+    public function createSSODomain(string $teamId, string $domain): \Appwrite\Models\SsoDomain
+    {
+        if ($teamId === '') {
+            throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+
+        $apiPath = str_replace(
+            ['{teamId}'],
+            [self::encodePath($teamId)],
+            '/teams/{teamId}/sso/domains'
+        );
+
+        $apiParams = [];
+        $apiParams['teamId'] = $teamId;
+        $apiParams['domain'] = $domain;
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+
+        $response = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+
+        if (!is_array($response)) {
+            throw new \UnexpectedValueException('Expected array response when hydrating a response model.');
+        }
+
+        return \Appwrite\Models\SsoDomain::from($response);
+    }
+
+    /**
+     * Get one of a team's SSO domains, with its verification status and the TXT
+     * record that proves it.
+     *
+     * @throws AppwriteException
+     */
+    public function getSSODomain(string $teamId, string $domainId): \Appwrite\Models\SsoDomain
+    {
+        if ($teamId === '') {
+            throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+
+        if ($domainId === '') {
+            throw new AppwriteException('Missing required parameter: "domainId"');
+        }
+
+        $apiPath = str_replace(
+            ['{teamId}', '{domainId}'],
+            [self::encodePath($teamId), self::encodePath($domainId)],
+            '/teams/{teamId}/sso/domains/{domainId}'
+        );
+
+        $apiParams = [];
+        $apiParams['teamId'] = $teamId;
+        $apiParams['domainId'] = $domainId;
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['accept'] = 'application/json';
+
+        $response = $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+
+        if (!is_array($response)) {
+            throw new \UnexpectedValueException('Expected array response when hydrating a response model.');
+        }
+
+        return \Appwrite\Models\SsoDomain::from($response);
+    }
+
+    /**
+     * Release one of a team's SSO domains. The team's identity providers stop
+     * signing in emails on it; people who already joined stay members.
+     *
+     * @throws AppwriteException
+     */
+    public function deleteSSODomain(string $teamId, string $domainId): string
+    {
+        if ($teamId === '') {
+            throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+
+        if ($domainId === '') {
+            throw new AppwriteException('Missing required parameter: "domainId"');
+        }
+
+        $apiPath = str_replace(
+            ['{teamId}', '{domainId}'],
+            [self::encodePath($teamId), self::encodePath($domainId)],
+            '/teams/{teamId}/sso/domains/{domainId}'
+        );
+
+        $apiParams = [];
+        $apiParams['teamId'] = $teamId;
+        $apiParams['domainId'] = $domainId;
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_DELETE,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Verify a team's SSO domain: checks the TXT record the domain names
+     * (`recordName` holding `recordValue`), and marks the domain verified when it
+     * is there.
+     *
+     * @throws AppwriteException
+     */
+    public function updateSSODomainStatus(string $teamId, string $domainId): \Appwrite\Models\SsoDomain
+    {
+        if ($teamId === '') {
+            throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+
+        if ($domainId === '') {
+            throw new AppwriteException('Missing required parameter: "domainId"');
+        }
+
+        $apiPath = str_replace(
+            ['{teamId}', '{domainId}'],
+            [self::encodePath($teamId), self::encodePath($domainId)],
+            '/teams/{teamId}/sso/domains/{domainId}/status'
+        );
+
+        $apiParams = [];
+        $apiParams['teamId'] = $teamId;
+        $apiParams['domainId'] = $domainId;
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+
+        $response = $this->client->call(
+            Client::METHOD_PATCH,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+
+        if (!is_array($response)) {
+            throw new \UnexpectedValueException('Expected array response when hydrating a response model.');
+        }
+
+        return \Appwrite\Models\SsoDomain::from($response);
+    }
+
+    /**
+     * List the team's identity providers for single sign-on. Client secrets are
+     * never returned.
+     *
+     * @throws AppwriteException
+     */
+    public function listSSOProviders(string $teamId, ?array $queries = null, ?bool $total = null): \Appwrite\Models\SsoProviderList
+    {
+        if ($teamId === '') {
+            throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+
+        $apiPath = str_replace(
+            ['{teamId}'],
+            [self::encodePath($teamId)],
+            '/teams/{teamId}/sso/providers'
+        );
+
+        $apiParams = [];
+        $apiParams['teamId'] = $teamId;
+
+        if (!is_null($queries)) {
+            $apiParams['queries'] = $queries;
+        }
+
+        if (!is_null($total)) {
+            $apiParams['total'] = $total;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['accept'] = 'application/json';
+
+        $response = $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+
+        if (!is_array($response)) {
+            throw new \UnexpectedValueException('Expected array response when hydrating a response model.');
+        }
+
+        return \Appwrite\Models\SsoProviderList::from($response);
+    }
+
+    /**
+     * Connect an OpenID Connect identity provider to the team for single sign-on.
+     * People with an email on one of the team's verified SSO domains sign in
+     * through it and join the team with its roles. Pass the discovery URL; the
+     * authorization, token and user info URLs override what it publishes. Only
+     * team owners can connect identity providers.
+     *
+     * @throws AppwriteException
+     */
+    public function createOidcSsoProvider(string $teamId, string $name, array $roles, string $clientId, string $clientSecret, ?string $wellKnownURL = null, ?string $authorizationURL = null, ?string $tokenURL = null, ?string $userInfoURL = null, ?bool $enabled = null): \Appwrite\Models\SsoProvider
+    {
+        if ($teamId === '') {
+            throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+
+        $apiPath = str_replace(
+            ['{teamId}'],
+            [self::encodePath($teamId)],
+            '/teams/{teamId}/sso/providers/oidc'
+        );
+
+        $apiParams = [];
+        $apiParams['teamId'] = $teamId;
+        $apiParams['name'] = $name;
+        $apiParams['roles'] = $roles;
+        $apiParams['clientId'] = $clientId;
+        $apiParams['clientSecret'] = $clientSecret;
+
+        if (!is_null($wellKnownURL)) {
+            $apiParams['wellKnownURL'] = $wellKnownURL;
+        }
+
+        if (!is_null($authorizationURL)) {
+            $apiParams['authorizationURL'] = $authorizationURL;
+        }
+
+        if (!is_null($tokenURL)) {
+            $apiParams['tokenURL'] = $tokenURL;
+        }
+
+        if (!is_null($userInfoURL)) {
+            $apiParams['userInfoURL'] = $userInfoURL;
+        }
+
+        if (!is_null($enabled)) {
+            $apiParams['enabled'] = $enabled;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+
+        $response = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+
+        if (!is_array($response)) {
+            throw new \UnexpectedValueException('Expected array response when hydrating a response model.');
+        }
+
+        return \Appwrite\Models\SsoProvider::from($response);
+    }
+
+    /**
+     * Update one of the team's OpenID Connect identity providers. Omit the client
+     * secret to keep the stored one. Only team owners can change identity
+     * providers.
+     *
+     * @throws AppwriteException
+     */
+    public function updateOidcSsoProvider(string $teamId, string $providerId, string $name, array $roles, string $clientId, ?string $clientSecret = null, ?string $wellKnownURL = null, ?string $authorizationURL = null, ?string $tokenURL = null, ?string $userInfoURL = null, ?bool $enabled = null): \Appwrite\Models\SsoProvider
+    {
+        if ($teamId === '') {
+            throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+
+        if ($providerId === '') {
+            throw new AppwriteException('Missing required parameter: "providerId"');
+        }
+
+        $apiPath = str_replace(
+            ['{teamId}', '{providerId}'],
+            [self::encodePath($teamId), self::encodePath($providerId)],
+            '/teams/{teamId}/sso/providers/oidc/{providerId}'
+        );
+
+        $apiParams = [];
+        $apiParams['teamId'] = $teamId;
+        $apiParams['providerId'] = $providerId;
+        $apiParams['name'] = $name;
+        $apiParams['roles'] = $roles;
+        $apiParams['clientId'] = $clientId;
+        $apiParams['clientSecret'] = $clientSecret;
+
+        if (!is_null($wellKnownURL)) {
+            $apiParams['wellKnownURL'] = $wellKnownURL;
+        }
+
+        if (!is_null($authorizationURL)) {
+            $apiParams['authorizationURL'] = $authorizationURL;
+        }
+
+        if (!is_null($tokenURL)) {
+            $apiParams['tokenURL'] = $tokenURL;
+        }
+
+        if (!is_null($userInfoURL)) {
+            $apiParams['userInfoURL'] = $userInfoURL;
+        }
+
+        if (!is_null($enabled)) {
+            $apiParams['enabled'] = $enabled;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+
+        $response = $this->client->call(
+            Client::METHOD_PUT,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+
+        if (!is_array($response)) {
+            throw new \UnexpectedValueException('Expected array response when hydrating a response model.');
+        }
+
+        return \Appwrite\Models\SsoProvider::from($response);
+    }
+
+    /**
+     * Get one of the team's identity providers for single sign-on. The client
+     * secret is never returned.
+     *
+     * @throws AppwriteException
+     */
+    public function getSSOProvider(string $teamId, string $providerId): \Appwrite\Models\SsoProvider
+    {
+        if ($teamId === '') {
+            throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+
+        if ($providerId === '') {
+            throw new AppwriteException('Missing required parameter: "providerId"');
+        }
+
+        $apiPath = str_replace(
+            ['{teamId}', '{providerId}'],
+            [self::encodePath($teamId), self::encodePath($providerId)],
+            '/teams/{teamId}/sso/providers/{providerId}'
+        );
+
+        $apiParams = [];
+        $apiParams['teamId'] = $teamId;
+        $apiParams['providerId'] = $providerId;
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['accept'] = 'application/json';
+
+        $response = $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+
+        if (!is_array($response)) {
+            throw new \UnexpectedValueException('Expected array response when hydrating a response model.');
+        }
+
+        return \Appwrite\Models\SsoProvider::from($response);
+    }
+
+    /**
+     * Disconnect one of the team's identity providers. People who joined through
+     * it stay members.
+     *
+     * @throws AppwriteException
+     */
+    public function deleteSSOProvider(string $teamId, string $providerId): string
+    {
+        if ($teamId === '') {
+            throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+
+        if ($providerId === '') {
+            throw new AppwriteException('Missing required parameter: "providerId"');
+        }
+
+        $apiPath = str_replace(
+            ['{teamId}', '{providerId}'],
+            [self::encodePath($teamId), self::encodePath($providerId)],
+            '/teams/{teamId}/sso/providers/{providerId}'
+        );
+
+        $apiParams = [];
+        $apiParams['teamId'] = $teamId;
+        $apiParams['providerId'] = $providerId;
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_DELETE,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Require single sign-on for a team, or stop requiring it. While required,
+     * members with an email on the team's verified domains can reach the team
+     * only on a session from single sign-on. Owners are never required: they can
+     * always sign in with any method, so a broken identity provider cannot lock
+     * the team out. Requiring it needs a verified domain and an enabled identity
+     * provider.
+     *
+     * @throws AppwriteException
+     */
+    public function updateSSORequired(string $teamId, bool $required): \Appwrite\Models\Team
+    {
+        if ($teamId === '') {
+            throw new AppwriteException('Missing required parameter: "teamId"');
+        }
+
+        $apiPath = str_replace(
+            ['{teamId}'],
+            [self::encodePath($teamId)],
+            '/teams/{teamId}/sso/required'
+        );
+
+        $apiParams = [];
+        $apiParams['teamId'] = $teamId;
+        $apiParams['required'] = $required;
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+
+        $response = $this->client->call(
+            Client::METHOD_PATCH,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+
+        if (!is_array($response)) {
+            throw new \UnexpectedValueException('Expected array response when hydrating a response model.');
+        }
+
+        return \Appwrite\Models\Team::from($response);
+    }
 }

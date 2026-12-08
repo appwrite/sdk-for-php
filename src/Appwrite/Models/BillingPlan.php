@@ -28,6 +28,7 @@ readonly class BillingPlan
      * @param int $storage storage
      * @param int $imageTransformations image transformations
      * @param int $screenshotsGenerated screenshots generated
+     * @param int $reviewCredits code review credits included per month
      * @param int $webhooks webhooks
      * @param int $wafRules maximum waf rules per project
      * @param int $environments maximum environments per project. 0 when the plan does not offer environments.
@@ -52,9 +53,18 @@ readonly class BillingPlan
      * @param int $topics topics for messaging
      * @param int $authPhone sms authentications per month
      * @param int $domains custom domains
+     * @param int $analyticsProperties analytics properties per project. 0 means unlimited.
      * @param int $usageLogs usage history days
      * @param int $projectInactivityDays number of days of console inactivity before a project is paused. 0 means pausing is disabled.
      * @param int $alertLimit alert threshold percentage
+     * @param int $monitors maximum usage monitors per project. 0 means unlimited.
+     * @param int $probes maximum synthetic checks (http, dns, tcp and smtp monitors) per organization. 0 means unlimited; checks past the included ones are billed through the probes addon.
+     * @param bool $monitorsAllowProbes does the plan allow synthetic checks (http, dns, tcp and smtp monitors) or only usage and budget monitors.
+     * @param int $alertInterval seconds between usage monitor evaluations.
+     * @param int $probeInterval shortest seconds between two checks of a synthetic check. 0 means the plan sets no minimum.
+     * @param int $escalations maximum escalations per organization. 0 means unlimited.
+     * @param int $escalationSteps maximum steps per escalation. 0 means unlimited.
+     * @param int $alertRetention days resolved alerts are kept. 0 means they are kept indefinitely.
      * @param BillingPlanAddon $addons addons
      * @param bool $budgetCapEnabled budget cap enabled or disabled.
      * @param bool $customSmtp custom smtp
@@ -69,6 +79,7 @@ readonly class BillingPlan
      * @param bool $supportsOrganizationRoles does plan support organization roles
      * @param bool $supportsCredits does plan support credit
      * @param bool $supportsDedicatedDatabases does plan support dedicated databases.
+     * @param bool $supportsAI does plan support the ai service.
      * @param bool $supportsDisposableEmailValidation does plan support blocking disposable email addresses.
      * @param bool $supportsCanonicalEmailValidation does plan support requiring canonical email addresses.
      * @param bool $supportsFreeEmailValidation does plan support blocking free email addresses.
@@ -90,6 +101,7 @@ readonly class BillingPlan
      * @param int|null $activityLogs activity log days
      * @param array|null $usageLogsIntervals usage log time intervals allowed for this plan (e.g. 15m, 1h, 1d).
      * @param array|null $usageAggregateOnlyMetrics metrics this plan only records as a total. they cannot be broken down by dimension or filtered, because the stored events cover a fraction of the real traffic.
+     * @param int|null $escalationRepeat most times an escalation's steps run again. null when the plan does not cap repeats.
      * @param UsageBillingPlan|null $usage additional resources. null when the plan does not support usage billing.
      * @param array|null $eligibleCountries iso country codes eligible for this regional plan. empty means no restriction.
      * @param bool|null $backupsEnabled does plan support backup policies.
@@ -109,6 +121,7 @@ readonly class BillingPlan
         public int $storage,
         public int $imageTransformations,
         public int $screenshotsGenerated,
+        public int $reviewCredits,
         public int $webhooks,
         public int $wafRules,
         public int $environments,
@@ -133,9 +146,18 @@ readonly class BillingPlan
         public int $topics,
         public int $authPhone,
         public int $domains,
+        public int $analyticsProperties,
         public int $usageLogs,
         public int $projectInactivityDays,
         public int $alertLimit,
+        public int $monitors,
+        public int $probes,
+        public bool $monitorsAllowProbes,
+        public int $alertInterval,
+        public int $probeInterval,
+        public int $escalations,
+        public int $escalationSteps,
+        public int $alertRetention,
         public BillingPlanAddon $addons,
         public bool $budgetCapEnabled,
         public bool $customSmtp,
@@ -150,6 +172,7 @@ readonly class BillingPlan
         public bool $supportsOrganizationRoles,
         public bool $supportsCredits,
         public bool $supportsDedicatedDatabases,
+        public bool $supportsAI,
         public bool $supportsDisposableEmailValidation,
         public bool $supportsCanonicalEmailValidation,
         public bool $supportsFreeEmailValidation,
@@ -171,6 +194,7 @@ readonly class BillingPlan
         public ?int $activityLogs = null,
         public ?array $usageLogsIntervals = null,
         public ?array $usageAggregateOnlyMetrics = null,
+        public ?int $escalationRepeat = null,
         public ?UsageBillingPlan $usage = null,
         public ?array $eligibleCountries = null,
         public ?bool $backupsEnabled = null,
@@ -197,6 +221,7 @@ readonly class BillingPlan
             'storage' => 0,
             'imageTransformations' => 0,
             'screenshotsGenerated' => 0,
+            'reviewCredits' => 0,
             'webhooks' => 0,
             'wafRules' => 0,
             'environments' => 0,
@@ -221,9 +246,18 @@ readonly class BillingPlan
             'topics' => 0,
             'authPhone' => 0,
             'domains' => 0,
+            'analyticsProperties' => 0,
             'usageLogs' => 0,
             'projectInactivityDays' => 0,
             'alertLimit' => 80,
+            'monitors' => 0,
+            'probes' => 0,
+            'monitorsAllowProbes' => true,
+            'alertInterval' => 0,
+            'probeInterval' => 0,
+            'escalations' => 0,
+            'escalationSteps' => 0,
+            'alertRetention' => 0,
             'budgetCapEnabled' => false,
             'customSmtp' => false,
             'emailBranding' => false,
@@ -237,6 +271,7 @@ readonly class BillingPlan
             'supportsOrganizationRoles' => true,
             'supportsCredits' => false,
             'supportsDedicatedDatabases' => false,
+            'supportsAI' => false,
             'supportsDisposableEmailValidation' => false,
             'supportsCanonicalEmailValidation' => false,
             'supportsFreeEmailValidation' => false,
@@ -272,6 +307,7 @@ readonly class BillingPlan
             storage: $data['storage'],
             imageTransformations: $data['imageTransformations'],
             screenshotsGenerated: $data['screenshotsGenerated'],
+            reviewCredits: $data['reviewCredits'],
             webhooks: $data['webhooks'],
             wafRules: $data['wafRules'],
             environments: $data['environments'],
@@ -296,9 +332,18 @@ readonly class BillingPlan
             topics: $data['topics'],
             authPhone: $data['authPhone'],
             domains: $data['domains'],
+            analyticsProperties: $data['analyticsProperties'],
             usageLogs: $data['usageLogs'],
             projectInactivityDays: $data['projectInactivityDays'],
             alertLimit: $data['alertLimit'],
+            monitors: $data['monitors'],
+            probes: $data['probes'],
+            monitorsAllowProbes: $data['monitorsAllowProbes'],
+            alertInterval: $data['alertInterval'],
+            probeInterval: $data['probeInterval'],
+            escalations: $data['escalations'],
+            escalationSteps: $data['escalationSteps'],
+            alertRetention: $data['alertRetention'],
             addons: static::hydrateTypedValue(BillingPlanAddon::class, $data['addons']),
             budgetCapEnabled: $data['budgetCapEnabled'],
             customSmtp: $data['customSmtp'],
@@ -313,6 +358,7 @@ readonly class BillingPlan
             supportsOrganizationRoles: $data['supportsOrganizationRoles'],
             supportsCredits: $data['supportsCredits'],
             supportsDedicatedDatabases: $data['supportsDedicatedDatabases'],
+            supportsAI: $data['supportsAI'],
             supportsDisposableEmailValidation: $data['supportsDisposableEmailValidation'],
             supportsCanonicalEmailValidation: $data['supportsCanonicalEmailValidation'],
             supportsFreeEmailValidation: $data['supportsFreeEmailValidation'],
@@ -334,6 +380,7 @@ readonly class BillingPlan
             activityLogs: $data['activityLogs'] ?? null,
             usageLogsIntervals: $data['usageLogsIntervals'] ?? null,
             usageAggregateOnlyMetrics: $data['usageAggregateOnlyMetrics'] ?? null,
+            escalationRepeat: $data['escalationRepeat'] ?? null,
             usage: array_key_exists('usage', $data) ? static::hydrateTypedValue(UsageBillingPlan::class, $data['usage'], true) : null,
             eligibleCountries: $data['eligibleCountries'] ?? null,
             backupsEnabled: $data['backupsEnabled'] ?? null,
@@ -360,6 +407,7 @@ readonly class BillingPlan
             'storage' => static::serializeValue($this->storage),
             'imageTransformations' => static::serializeValue($this->imageTransformations),
             'screenshotsGenerated' => static::serializeValue($this->screenshotsGenerated),
+            'reviewCredits' => static::serializeValue($this->reviewCredits),
             'members' => static::serializeValue($this->members),
             'webhooks' => static::serializeValue($this->webhooks),
             'wafRules' => static::serializeValue($this->wafRules),
@@ -388,12 +436,22 @@ readonly class BillingPlan
             'topics' => static::serializeValue($this->topics),
             'authPhone' => static::serializeValue($this->authPhone),
             'domains' => static::serializeValue($this->domains),
+            'analyticsProperties' => static::serializeValue($this->analyticsProperties),
             'activityLogs' => static::serializeValue($this->activityLogs),
             'usageLogs' => static::serializeValue($this->usageLogs),
             'usageLogsIntervals' => static::serializeValue($this->usageLogsIntervals),
             'usageAggregateOnlyMetrics' => static::serializeValue($this->usageAggregateOnlyMetrics),
             'projectInactivityDays' => static::serializeValue($this->projectInactivityDays),
             'alertLimit' => static::serializeValue($this->alertLimit),
+            'monitors' => static::serializeValue($this->monitors),
+            'probes' => static::serializeValue($this->probes),
+            'monitorsAllowProbes' => static::serializeValue($this->monitorsAllowProbes),
+            'alertInterval' => static::serializeValue($this->alertInterval),
+            'probeInterval' => static::serializeValue($this->probeInterval),
+            'escalations' => static::serializeValue($this->escalations),
+            'escalationSteps' => static::serializeValue($this->escalationSteps),
+            'escalationRepeat' => static::serializeValue($this->escalationRepeat),
+            'alertRetention' => static::serializeValue($this->alertRetention),
             'usage' => static::serializeValue($this->usage),
             'addons' => static::serializeValue($this->addons),
             'budgetCapEnabled' => static::serializeValue($this->budgetCapEnabled),
@@ -410,6 +468,7 @@ readonly class BillingPlan
             'supportsOrganizationRoles' => static::serializeValue($this->supportsOrganizationRoles),
             'supportsCredits' => static::serializeValue($this->supportsCredits),
             'supportsDedicatedDatabases' => static::serializeValue($this->supportsDedicatedDatabases),
+            'supportsAI' => static::serializeValue($this->supportsAI),
             'supportsDisposableEmailValidation' => static::serializeValue($this->supportsDisposableEmailValidation),
             'supportsCanonicalEmailValidation' => static::serializeValue($this->supportsCanonicalEmailValidation),
             'supportsFreeEmailValidation' => static::serializeValue($this->supportsFreeEmailValidation),

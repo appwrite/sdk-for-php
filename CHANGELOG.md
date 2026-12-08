@@ -1,5 +1,20 @@
 # Change Log
 
+## 34.0.0
+
+* Breaking: Updated the `X-Appwrite-Response-Format` header to `3.0.0`, matching Appwrite 3.0
+* Breaking: `analytics.createEvent` now returns a string instead of an array
+* Breaking: Removed the pooler resource parameters from `mysql.updatePooler` and `postgresql.updatePooler`
+* Breaking: Added `userId` before `onProgress` in `avatars.updatePhoto`; pass `onProgress` by name
+* Breaking: Added `providerComments`, `providerDeployments` and `providerStatuses` before `emailEnabled` in `functions.update`
+* Breaking: Added `password`, `attempts` and `attemptsInterval` before `schedule` in the WAF challenge rule methods
+* Breaking: Added `goalId` before `dateRange` in `analytics.listMetrics`; pass the later parameters by name
+* Added: `sandboxes` and `logs` services
+* Added: team single sign-on methods and team photos through `avatars`
+* Added: analytics goals and `apps.getUsage`
+* Added: `mutableContent` on push messages and Bird, Clerk and Supabase OAuth2 providers
+* Added: `setForwardedIP` on `Client`
+
 ## 33.0.0
 
 * Breaking: Replaced `userId` with `tokenId` on `createSession` and `updateRecoveryOTP`. Token creation returned the existing account's ID, revealing whether an email or phone was registered; tokens are now redeemed by their own `$id`

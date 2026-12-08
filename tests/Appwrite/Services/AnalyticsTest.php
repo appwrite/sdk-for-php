@@ -10,6 +10,7 @@ use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
 use Mockery\MockInterface;
 use PHPUnit\Framework\TestCase;
 use Appwrite\Enums\AnalyticsPropertyType;
+use Appwrite\Enums\AnalyticsGoalType;
 use Appwrite\Enums\AnalyticsInterval;
 use Appwrite\Enums\AnalyticsDimension;
 
@@ -466,7 +467,7 @@ final class AnalyticsTest extends TestCase
     }
     public function testMethodCreateEvent(): void
     {
-        $data = [];
+        $data = '';
 
         $this->client
             ->expects()->call(
@@ -520,6 +521,235 @@ final class AnalyticsTest extends TestCase
 
         $this->assertSame($data, $response);
     }
+    public function testMethodListGoals(): void
+    {
+        $data = [
+            "total" => 5,
+            "goals" => [
+                [
+                    "\$id" => "5e5ea5c16897e",
+                    "\$createdAt" => "2020-10-15T06:38:00.000+00:00",
+                    "\$updatedAt" => "2020-10-15T06:38:00.000+00:00",
+                    "propertyId" => "5e5ea5c16897e",
+                    "name" => "Signed up",
+                    "type" => "event",
+                    "eventName" => "signup",
+                    "pagePath" => "/pricing",
+                    "queries" => []
+                ]
+            ]
+        ];
+
+        $this->client
+            ->expects()->call(
+                'GET',
+                '/analytics/properties/%3CPROPERTY_ID%3E/goals',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['propertyId', 'queries', 'search', 'total'], array_keys($params));
+                    $expected = [
+                        'propertyId' => "<PROPERTY_ID>",
+                        'queries' => [],
+                        'search' => "<SEARCH>",
+                        'total' => false,
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->analytics->listGoals(
+            "<PROPERTY_ID>",
+            queries: [],
+            search: "<SEARCH>",
+            total: false
+        );
+
+        $this->assertInstanceOf(\Appwrite\Models\AnalyticsGoalList::class, $response);
+    }
+    public function testMethodCreateGoal(): void
+    {
+        $data = [
+            "\$id" => "5e5ea5c16897e",
+            "\$createdAt" => "2020-10-15T06:38:00.000+00:00",
+            "\$updatedAt" => "2020-10-15T06:38:00.000+00:00",
+            "propertyId" => "5e5ea5c16897e",
+            "name" => "Signed up",
+            "type" => "event",
+            "eventName" => "signup",
+            "pagePath" => "/pricing",
+            "queries" => []
+        ];
+
+        $this->client
+            ->expects()->call(
+                'POST',
+                '/analytics/properties/%3CPROPERTY_ID%3E/goals',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['propertyId', 'goalId', 'name', 'type', 'eventName', 'pagePath', 'queries'], array_keys($params));
+                    $expected = [
+                        'propertyId' => "<PROPERTY_ID>",
+                        'goalId' => "<GOAL_ID>",
+                        'name' => "<NAME>",
+                        'type' => AnalyticsGoalType::EVENT(),
+                        'eventName' => "<EVENT_NAME>",
+                        'pagePath' => "<PAGE_PATH>",
+                        'queries' => [],
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->analytics->createGoal(
+            "<PROPERTY_ID>",
+            "<GOAL_ID>",
+            "<NAME>",
+            AnalyticsGoalType::EVENT(),
+            eventName: "<EVENT_NAME>",
+            pagePath: "<PAGE_PATH>",
+            queries: []
+        );
+
+        $this->assertInstanceOf(\Appwrite\Models\AnalyticsGoal::class, $response);
+    }
+    public function testMethodGetGoal(): void
+    {
+        $data = [
+            "\$id" => "5e5ea5c16897e",
+            "\$createdAt" => "2020-10-15T06:38:00.000+00:00",
+            "\$updatedAt" => "2020-10-15T06:38:00.000+00:00",
+            "propertyId" => "5e5ea5c16897e",
+            "name" => "Signed up",
+            "type" => "event",
+            "eventName" => "signup",
+            "pagePath" => "/pricing",
+            "queries" => []
+        ];
+
+        $this->client
+            ->expects()->call(
+                'GET',
+                '/analytics/properties/%3CPROPERTY_ID%3E/goals/%3CGOAL_ID%3E',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['propertyId', 'goalId'], array_keys($params));
+                    $expected = [
+                        'propertyId' => "<PROPERTY_ID>",
+                        'goalId' => "<GOAL_ID>",
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->analytics->getGoal(
+            "<PROPERTY_ID>",
+            "<GOAL_ID>"
+        );
+
+        $this->assertInstanceOf(\Appwrite\Models\AnalyticsGoal::class, $response);
+    }
+    public function testMethodUpdateGoal(): void
+    {
+        $data = [
+            "\$id" => "5e5ea5c16897e",
+            "\$createdAt" => "2020-10-15T06:38:00.000+00:00",
+            "\$updatedAt" => "2020-10-15T06:38:00.000+00:00",
+            "propertyId" => "5e5ea5c16897e",
+            "name" => "Signed up",
+            "type" => "event",
+            "eventName" => "signup",
+            "pagePath" => "/pricing",
+            "queries" => []
+        ];
+
+        $this->client
+            ->expects()->call(
+                'PATCH',
+                '/analytics/properties/%3CPROPERTY_ID%3E/goals/%3CGOAL_ID%3E',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['propertyId', 'goalId', 'name', 'type', 'eventName', 'pagePath', 'queries'], array_keys($params));
+                    $expected = [
+                        'propertyId' => "<PROPERTY_ID>",
+                        'goalId' => "<GOAL_ID>",
+                        'name' => "<NAME>",
+                        'type' => AnalyticsGoalType::EVENT(),
+                        'eventName' => "<EVENT_NAME>",
+                        'pagePath' => "<PAGE_PATH>",
+                        'queries' => [],
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->analytics->updateGoal(
+            "<PROPERTY_ID>",
+            "<GOAL_ID>",
+            name: "<NAME>",
+            type: AnalyticsGoalType::EVENT(),
+            eventName: "<EVENT_NAME>",
+            pagePath: "<PAGE_PATH>",
+            queries: []
+        );
+
+        $this->assertInstanceOf(\Appwrite\Models\AnalyticsGoal::class, $response);
+    }
+    public function testMethodDeleteGoal(): void
+    {
+        $data = '';
+
+        $this->client
+            ->expects()->call(
+                'DELETE',
+                '/analytics/properties/%3CPROPERTY_ID%3E/goals/%3CGOAL_ID%3E',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['propertyId', 'goalId'], array_keys($params));
+                    $expected = [
+                        'propertyId' => "<PROPERTY_ID>",
+                        'goalId' => "<GOAL_ID>",
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->analytics->deleteGoal(
+            "<PROPERTY_ID>",
+            "<GOAL_ID>"
+        );
+
+        $this->assertSame($data, $response);
+    }
     public function testMethodListMetrics(): void
     {
         $data = [
@@ -530,7 +760,9 @@ final class AnalyticsTest extends TestCase
                     "sessions" => 4567,
                     "events" => 8910
                 ]
-            ]
+            ],
+            "startAt" => "2020-10-15T06:38:00.000+00:00",
+            "endAt" => "2020-10-15T06:38:00.000+00:00"
         ];
 
         $this->client
@@ -539,13 +771,14 @@ final class AnalyticsTest extends TestCase
                 '/analytics/properties/%3CPROPERTY_ID%3E/metrics',
                 Mockery::any(),
                 Mockery::on(function (array $params): bool {
-                    $this->assertSame(['propertyId', 'queries', 'interval', 'dimensions', 'propKey', 'dateRange', 'startAt', 'endAt', 'limit', 'total'], array_keys($params));
+                    $this->assertSame(['propertyId', 'queries', 'interval', 'dimensions', 'propKey', 'goalId', 'dateRange', 'startAt', 'endAt', 'limit', 'total'], array_keys($params));
                     $expected = [
                         'propertyId' => "<PROPERTY_ID>",
                         'queries' => [],
                         'interval' => AnalyticsInterval::ONEHOUR(),
                         'dimensions' => [AnalyticsDimension::COUNTRY()],
                         'propKey' => "<PROP_KEY>",
+                        'goalId' => "<GOAL_ID>",
                         'dateRange' => "<DATE_RANGE>",
                         'startAt' => "2020-10-15T06:38:00.000+00:00",
                         'endAt' => "2020-10-15T06:38:00.000+00:00",
@@ -568,6 +801,7 @@ final class AnalyticsTest extends TestCase
             interval: AnalyticsInterval::ONEHOUR(),
             dimensions: [AnalyticsDimension::COUNTRY()],
             propKey: "<PROP_KEY>",
+            goalId: "<GOAL_ID>",
             dateRange: "<DATE_RANGE>",
             startAt: "2020-10-15T06:38:00.000+00:00",
             endAt: "2020-10-15T06:38:00.000+00:00",

@@ -29,6 +29,7 @@ class ProjectPolicyId implements JsonSerializable, Stringable
     private static ProjectPolicyId $DENYREALTIMEGUESTS;
     private static ProjectPolicyId $PASSKEY;
     private static ProjectPolicyId $ACCOUNTDEVICES;
+    private static ProjectPolicyId $AIDATA;
 
     private function __construct(private readonly string $value)
     {
@@ -164,6 +165,12 @@ class ProjectPolicyId implements JsonSerializable, Stringable
 
         return self::$ACCOUNTDEVICES;
     }
+    public static function AIDATA(): ProjectPolicyId
+    {
+        self::$AIDATA ??= new ProjectPolicyId('ai-data');
+
+        return self::$AIDATA;
+    }
 
     public static function from(string $value): self
     {
@@ -188,6 +195,7 @@ class ProjectPolicyId implements JsonSerializable, Stringable
             'deny-realtime-guests' => self::DENYREALTIMEGUESTS(),
             'passkey' => self::PASSKEY(),
             'account-devices' => self::ACCOUNTDEVICES(),
+            'ai-data' => self::AIDATA(),
             default => throw new \InvalidArgumentException('Unknown ProjectPolicyId value: ' . $value),
         };
     }

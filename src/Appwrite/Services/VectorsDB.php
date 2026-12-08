@@ -691,10 +691,7 @@ class VectorsDB extends Service
         if (!is_null($permissions)) {
             $apiParams['permissions'] = $permissions;
         }
-
-        if (!is_null($documentSecurity)) {
-            $apiParams['documentSecurity'] = $documentSecurity;
-        }
+        $apiParams['documentSecurity'] = $documentSecurity;
         $apiParams['enabled'] = $enabled;
         $apiParams['description'] = $description;
 

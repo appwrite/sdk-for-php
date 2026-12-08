@@ -8,6 +8,7 @@ use Appwrite\AppwriteException;
 use Appwrite\Client;
 use Appwrite\Service;
 use Appwrite\Enums\AnalyticsPropertyType;
+use Appwrite\Enums\AnalyticsGoalType;
 use Appwrite\Enums\AnalyticsInterval;
 
 class Analytics extends Service
@@ -454,7 +455,7 @@ class Analytics extends Service
      *
      * @throws AppwriteException
      */
-    public function createEvent(string $propertyId, string $name, string $url, ?string $domain = null, ?string $referrer = null, ?int $screenWidth = null, ?string $sessionHash = null, ?int $scrollDepth = null, ?int $engagementTime = null, ?array $props = null, ?string $userId = null, ?string $ip = null, ?string $userAgent = null, ?bool $interactive = null): array
+    public function createEvent(string $propertyId, string $name, string $url, ?string $domain = null, ?string $referrer = null, ?int $screenWidth = null, ?string $sessionHash = null, ?int $scrollDepth = null, ?int $engagementTime = null, ?array $props = null, ?string $userId = null, ?string $ip = null, ?string $userAgent = null, ?bool $interactive = null): string
     {
         if ($propertyId === '') {
             throw new AppwriteException('Missing required parameter: "propertyId"');
@@ -526,6 +527,246 @@ class Analytics extends Service
     }
 
     /**
+     * List the goals of an analytics property.
+     *
+     * @throws AppwriteException
+     */
+    public function listGoals(string $propertyId, ?array $queries = null, ?string $search = null, ?bool $total = null): \Appwrite\Models\AnalyticsGoalList
+    {
+        if ($propertyId === '') {
+            throw new AppwriteException('Missing required parameter: "propertyId"');
+        }
+
+        $apiPath = str_replace(
+            ['{propertyId}'],
+            [self::encodePath($propertyId)],
+            '/analytics/properties/{propertyId}/goals'
+        );
+
+        $apiParams = [];
+        $apiParams['propertyId'] = $propertyId;
+
+        if (!is_null($queries)) {
+            $apiParams['queries'] = $queries;
+        }
+
+        if (!is_null($search)) {
+            $apiParams['search'] = $search;
+        }
+
+        if (!is_null($total)) {
+            $apiParams['total'] = $total;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['accept'] = 'application/json';
+
+        $response = $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+
+        if (!is_array($response)) {
+            throw new \UnexpectedValueException('Expected array response when hydrating a response model.');
+        }
+
+        return \Appwrite\Models\AnalyticsGoalList::from($response);
+    }
+
+    /**
+     * Create a goal on an analytics property. An `event` goal completes on a
+     * custom event name; a `page` goal completes on a view of a matching path,
+     * where `*` matches within one path segment and `**` across segments. Either
+     * can be narrowed with `props.<key>` queries.
+     *
+     * @throws AppwriteException
+     */
+    public function createGoal(string $propertyId, string $goalId, string $name, AnalyticsGoalType $type, ?string $eventName = null, ?string $pagePath = null, ?array $queries = null): \Appwrite\Models\AnalyticsGoal
+    {
+        if ($propertyId === '') {
+            throw new AppwriteException('Missing required parameter: "propertyId"');
+        }
+
+        $apiPath = str_replace(
+            ['{propertyId}'],
+            [self::encodePath($propertyId)],
+            '/analytics/properties/{propertyId}/goals'
+        );
+
+        $apiParams = [];
+        $apiParams['propertyId'] = $propertyId;
+        $apiParams['goalId'] = $goalId;
+        $apiParams['name'] = $name;
+        $apiParams['type'] = $type;
+
+        if (!is_null($eventName)) {
+            $apiParams['eventName'] = $eventName;
+        }
+
+        if (!is_null($pagePath)) {
+            $apiParams['pagePath'] = $pagePath;
+        }
+
+        if (!is_null($queries)) {
+            $apiParams['queries'] = $queries;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+
+        $response = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+
+        if (!is_array($response)) {
+            throw new \UnexpectedValueException('Expected array response when hydrating a response model.');
+        }
+
+        return \Appwrite\Models\AnalyticsGoal::from($response);
+    }
+
+    /**
+     * Get an analytics goal by its unique ID.
+     *
+     * @throws AppwriteException
+     */
+    public function getGoal(string $propertyId, string $goalId): \Appwrite\Models\AnalyticsGoal
+    {
+        if ($propertyId === '') {
+            throw new AppwriteException('Missing required parameter: "propertyId"');
+        }
+
+        if ($goalId === '') {
+            throw new AppwriteException('Missing required parameter: "goalId"');
+        }
+
+        $apiPath = str_replace(
+            ['{propertyId}', '{goalId}'],
+            [self::encodePath($propertyId), self::encodePath($goalId)],
+            '/analytics/properties/{propertyId}/goals/{goalId}'
+        );
+
+        $apiParams = [];
+        $apiParams['propertyId'] = $propertyId;
+        $apiParams['goalId'] = $goalId;
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['accept'] = 'application/json';
+
+        $response = $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+
+        if (!is_array($response)) {
+            throw new \UnexpectedValueException('Expected array response when hydrating a response model.');
+        }
+
+        return \Appwrite\Models\AnalyticsGoal::from($response);
+    }
+
+    /**
+     * Update an analytics goal. Only the attributes you pass are changed; omitted
+     * attributes keep their current value. Switching `type` also needs the
+     * matching `eventName` or `pagePath`, and an empty value for the other.
+     *
+     * @throws AppwriteException
+     */
+    public function updateGoal(string $propertyId, string $goalId, ?string $name = null, ?AnalyticsGoalType $type = null, ?string $eventName = null, ?string $pagePath = null, ?array $queries = null): \Appwrite\Models\AnalyticsGoal
+    {
+        if ($propertyId === '') {
+            throw new AppwriteException('Missing required parameter: "propertyId"');
+        }
+
+        if ($goalId === '') {
+            throw new AppwriteException('Missing required parameter: "goalId"');
+        }
+
+        $apiPath = str_replace(
+            ['{propertyId}', '{goalId}'],
+            [self::encodePath($propertyId), self::encodePath($goalId)],
+            '/analytics/properties/{propertyId}/goals/{goalId}'
+        );
+
+        $apiParams = [];
+        $apiParams['propertyId'] = $propertyId;
+        $apiParams['goalId'] = $goalId;
+        $apiParams['name'] = $name;
+        $apiParams['type'] = $type;
+        $apiParams['eventName'] = $eventName;
+        $apiParams['pagePath'] = $pagePath;
+        $apiParams['queries'] = $queries;
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+
+        $response = $this->client->call(
+            Client::METHOD_PATCH,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+
+        if (!is_array($response)) {
+            throw new \UnexpectedValueException('Expected array response when hydrating a response model.');
+        }
+
+        return \Appwrite\Models\AnalyticsGoal::from($response);
+    }
+
+    /**
+     * Delete an analytics goal. Its conversions are computed at read time, so no
+     * event data is removed.
+     *
+     * @throws AppwriteException
+     */
+    public function deleteGoal(string $propertyId, string $goalId): string
+    {
+        if ($propertyId === '') {
+            throw new AppwriteException('Missing required parameter: "propertyId"');
+        }
+
+        if ($goalId === '') {
+            throw new AppwriteException('Missing required parameter: "goalId"');
+        }
+
+        $apiPath = str_replace(
+            ['{propertyId}', '{goalId}'],
+            [self::encodePath($propertyId), self::encodePath($goalId)],
+            '/analytics/properties/{propertyId}/goals/{goalId}'
+        );
+
+        $apiParams = [];
+        $apiParams['propertyId'] = $propertyId;
+        $apiParams['goalId'] = $goalId;
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_DELETE,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
      * Read analytics metrics (visitors, sessions, pageviews, events, bounceRate,
      * …) for a property over a date range.
      *
@@ -549,14 +790,30 @@ class Analytics extends Service
      * Custom event props: `dimensions[]=props` ranks the prop keys seen in the
      * window, and adding `propKey` ranks the values of that one key. `queries[]`
      * filters on a prop's value with the `props.<key>` attribute, e.g.
-     * `equal("props.plan", ["pro"])`.
+     * `Query.equal("props.plan", ["pro"])`.
+     *
+     * Breakdown rows read from events carry `firstSeen` and `lastSeen`, the first
+     * and last event time for that value in the window. For a mobile app,
+     * `dimensions[]=props` with `propKey=appVersion` lists its releases with when
+     * each was first seen, and `Query.equal("props.appVersion", ["1.2.0",
+     * "1.3.0"])` narrows a series or breakdown to those versions.
+     *
+     * **Totals include bots** (crawlers, AI agents, monitors). For human traffic
+     * only, filter with `Query.equal("trafficType", ["human"])`; break down by
+     * `trafficType`, `botCategory` or `botName` to analyse the bots.
+     *
+     * Goals: pass `goalId` to add `conversions`, `conversionEvents` and
+     * `conversionRate` to every row; `visitors` stays the row's full population.
+     * `dimensions[]=goal` returns one row per goal, with `value` the goal name,
+     * `visitors` its converters and `events` its completions. `goalId` is not
+     * available with the `entryPage` and `exitPage` breakdowns yet.
      *
      * Combining `dimensions[]` with `interval` is not supported yet. `queries[]`
      * filters the underlying events using standard Utopia query syntax.
      *
      * @throws AppwriteException
      */
-    public function listMetrics(string $propertyId, ?array $queries = null, ?AnalyticsInterval $interval = null, ?array $dimensions = null, ?string $propKey = null, ?string $dateRange = null, ?string $startAt = null, ?string $endAt = null, ?int $limit = null, ?bool $total = null): \Appwrite\Models\AnalyticsMetricList
+    public function listMetrics(string $propertyId, ?array $queries = null, ?AnalyticsInterval $interval = null, ?array $dimensions = null, ?string $propKey = null, ?string $goalId = null, ?string $dateRange = null, ?string $startAt = null, ?string $endAt = null, ?int $limit = null, ?bool $total = null): \Appwrite\Models\AnalyticsMetricList
     {
         if ($propertyId === '') {
             throw new AppwriteException('Missing required parameter: "propertyId"');
@@ -585,6 +842,10 @@ class Analytics extends Service
 
         if (!is_null($propKey)) {
             $apiParams['propKey'] = $propKey;
+        }
+
+        if (!is_null($goalId)) {
+            $apiParams['goalId'] = $goalId;
         }
 
         if (!is_null($dateRange)) {

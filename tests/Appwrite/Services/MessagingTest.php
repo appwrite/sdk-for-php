@@ -234,7 +234,7 @@ final class MessagingTest extends TestCase
                 '/messaging/messages/push',
                 Mockery::any(),
                 Mockery::on(function (array $params): bool {
-                    $this->assertSame(['messageId', 'title', 'body', 'topics', 'users', 'targets', 'data', 'action', 'image', 'icon', 'sound', 'color', 'tag', 'badge', 'draft', 'scheduledAt', 'contentAvailable', 'critical', 'priority', 'channelId'], array_keys($params));
+                    $this->assertSame(['messageId', 'title', 'body', 'topics', 'users', 'targets', 'data', 'action', 'image', 'icon', 'sound', 'color', 'tag', 'badge', 'draft', 'scheduledAt', 'contentAvailable', 'critical', 'priority', 'channelId', 'mutableContent'], array_keys($params));
                     $expected = [
                         'messageId' => "<MESSAGE_ID>",
                         'title' => "<TITLE>",
@@ -256,6 +256,7 @@ final class MessagingTest extends TestCase
                         'critical' => false,
                         'priority' => MessagePriority::NORMAL(),
                         'channelId' => "<CHANNEL_ID>",
+                        'mutableContent' => false,
                     ];
                     $this->assertSame($expected, array_intersect_key($params, $expected));
 
@@ -287,7 +288,8 @@ final class MessagingTest extends TestCase
             contentAvailable: false,
             critical: false,
             priority: MessagePriority::NORMAL(),
-            channelId: "<CHANNEL_ID>"
+            channelId: "<CHANNEL_ID>",
+            mutableContent: false
         );
 
         $this->assertInstanceOf(\Appwrite\Models\Message::class, $response);
@@ -313,7 +315,7 @@ final class MessagingTest extends TestCase
                 '/messaging/messages/push/%3CMESSAGE_ID%3E',
                 Mockery::any(),
                 Mockery::on(function (array $params): bool {
-                    $this->assertSame(['messageId', 'topics', 'users', 'targets', 'title', 'body', 'data', 'action', 'image', 'icon', 'sound', 'color', 'tag', 'badge', 'draft', 'scheduledAt', 'contentAvailable', 'critical', 'priority', 'channelId'], array_keys($params));
+                    $this->assertSame(['messageId', 'topics', 'users', 'targets', 'title', 'body', 'data', 'action', 'image', 'icon', 'sound', 'color', 'tag', 'badge', 'draft', 'scheduledAt', 'contentAvailable', 'critical', 'priority', 'channelId', 'mutableContent'], array_keys($params));
                     $expected = [
                         'messageId' => "<MESSAGE_ID>",
                         'topics' => [],
@@ -335,6 +337,7 @@ final class MessagingTest extends TestCase
                         'critical' => false,
                         'priority' => MessagePriority::NORMAL(),
                         'channelId' => "<CHANNEL_ID>",
+                        'mutableContent' => false,
                     ];
                     $this->assertSame($expected, array_intersect_key($params, $expected));
 
@@ -366,7 +369,8 @@ final class MessagingTest extends TestCase
             contentAvailable: false,
             critical: false,
             priority: MessagePriority::NORMAL(),
-            channelId: "<CHANNEL_ID>"
+            channelId: "<CHANNEL_ID>",
+            mutableContent: false
         );
 
         $this->assertInstanceOf(\Appwrite\Models\Message::class, $response);

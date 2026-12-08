@@ -12,23 +12,40 @@ class AlertMetric implements JsonSerializable, Stringable
     private static AlertMetric $NETWORKREQUESTS;
     private static AlertMetric $NETWORKINBOUND;
     private static AlertMetric $NETWORKOUTBOUND;
+    private static AlertMetric $NETWORKBANDWIDTH;
     private static AlertMetric $EXECUTIONS;
     private static AlertMetric $EXECUTIONSMBSECONDS;
+    private static AlertMetric $FUNCTIONSEXECUTIONS;
+    private static AlertMetric $SITESEXECUTIONS;
+    private static AlertMetric $COMPUTEMBSECONDS;
+    private static AlertMetric $FUNCTIONSMBSECONDS;
+    private static AlertMetric $SITESMBSECONDS;
     private static AlertMetric $REALTIMECONNECTIONS;
+    private static AlertMetric $REALTIMEMESSAGESSENT;
+    private static AlertMetric $REALTIMEBANDWIDTH;
     private static AlertMetric $WEBHOOKSEVENTSSENT;
     private static AlertMetric $WEBHOOKSEVENTSFAILED;
+    private static AlertMetric $WEBHOOKS;
     private static AlertMetric $USERSMAU;
     private static AlertMetric $AUTHMETHODPHONE;
     private static AlertMetric $USERS;
     private static AlertMetric $DATABASESOPERATIONSREADS;
     private static AlertMetric $DATABASESOPERATIONSWRITES;
+    private static AlertMetric $COLLECTIONS;
+    private static AlertMetric $DOCUMENTS;
     private static AlertMetric $DATABASESSTORAGE;
     private static AlertMetric $STORAGE;
     private static AlertMetric $FILESSTORAGE;
     private static AlertMetric $MESSAGESSENT;
     private static AlertMetric $MESSAGESSMSSENT;
     private static AlertMetric $MESSAGESFAILED;
+    private static AlertMetric $TOPICS;
     private static AlertMetric $AVATARSSCREENSHOTSGENERATED;
+    private static AlertMetric $RENDITIONSSUCCESS;
+    private static AlertMetric $RENDITIONSFAILED;
+    private static AlertMetric $VIDEOSMBSECONDS;
+    private static AlertMetric $VIDEOS;
+    private static AlertMetric $VIDEOSSTORAGE;
     private static AlertMetric $DEDICATEDDATABASESCPU;
     private static AlertMetric $DEDICATEDDATABASESMEMORY;
     private static AlertMetric $DEDICATEDDATABASESSTORAGE;
@@ -36,6 +53,7 @@ class AlertMetric implements JsonSerializable, Stringable
     private static AlertMetric $DEDICATEDDATABASESQPS;
     private static AlertMetric $DEDICATEDDATABASESIOPSREAD;
     private static AlertMetric $DEDICATEDDATABASESIOPSWRITE;
+    private static AlertMetric $FILESIMAGESTRANSFORMED;
     private static AlertMetric $ANALYTICSEVENTS;
     private static AlertMetric $ANALYTICSPAGEVIEWS;
     private static AlertMetric $BILLINGBUDGETUSED;
@@ -72,6 +90,12 @@ class AlertMetric implements JsonSerializable, Stringable
 
         return self::$NETWORKOUTBOUND;
     }
+    public static function NETWORKBANDWIDTH(): AlertMetric
+    {
+        self::$NETWORKBANDWIDTH ??= new AlertMetric('network.bandwidth');
+
+        return self::$NETWORKBANDWIDTH;
+    }
     public static function EXECUTIONS(): AlertMetric
     {
         self::$EXECUTIONS ??= new AlertMetric('executions');
@@ -84,11 +108,53 @@ class AlertMetric implements JsonSerializable, Stringable
 
         return self::$EXECUTIONSMBSECONDS;
     }
+    public static function FUNCTIONSEXECUTIONS(): AlertMetric
+    {
+        self::$FUNCTIONSEXECUTIONS ??= new AlertMetric('functions.executions');
+
+        return self::$FUNCTIONSEXECUTIONS;
+    }
+    public static function SITESEXECUTIONS(): AlertMetric
+    {
+        self::$SITESEXECUTIONS ??= new AlertMetric('sites.executions');
+
+        return self::$SITESEXECUTIONS;
+    }
+    public static function COMPUTEMBSECONDS(): AlertMetric
+    {
+        self::$COMPUTEMBSECONDS ??= new AlertMetric('compute.mbSeconds');
+
+        return self::$COMPUTEMBSECONDS;
+    }
+    public static function FUNCTIONSMBSECONDS(): AlertMetric
+    {
+        self::$FUNCTIONSMBSECONDS ??= new AlertMetric('functions.mbSeconds');
+
+        return self::$FUNCTIONSMBSECONDS;
+    }
+    public static function SITESMBSECONDS(): AlertMetric
+    {
+        self::$SITESMBSECONDS ??= new AlertMetric('sites.mbSeconds');
+
+        return self::$SITESMBSECONDS;
+    }
     public static function REALTIMECONNECTIONS(): AlertMetric
     {
         self::$REALTIMECONNECTIONS ??= new AlertMetric('realtime.connections');
 
         return self::$REALTIMECONNECTIONS;
+    }
+    public static function REALTIMEMESSAGESSENT(): AlertMetric
+    {
+        self::$REALTIMEMESSAGESSENT ??= new AlertMetric('realtime.messages.sent');
+
+        return self::$REALTIMEMESSAGESSENT;
+    }
+    public static function REALTIMEBANDWIDTH(): AlertMetric
+    {
+        self::$REALTIMEBANDWIDTH ??= new AlertMetric('realtime.bandwidth');
+
+        return self::$REALTIMEBANDWIDTH;
     }
     public static function WEBHOOKSEVENTSSENT(): AlertMetric
     {
@@ -101,6 +167,12 @@ class AlertMetric implements JsonSerializable, Stringable
         self::$WEBHOOKSEVENTSFAILED ??= new AlertMetric('webhooks.events.failed');
 
         return self::$WEBHOOKSEVENTSFAILED;
+    }
+    public static function WEBHOOKS(): AlertMetric
+    {
+        self::$WEBHOOKS ??= new AlertMetric('webhooks');
+
+        return self::$WEBHOOKS;
     }
     public static function USERSMAU(): AlertMetric
     {
@@ -131,6 +203,18 @@ class AlertMetric implements JsonSerializable, Stringable
         self::$DATABASESOPERATIONSWRITES ??= new AlertMetric('databases.operations.writes');
 
         return self::$DATABASESOPERATIONSWRITES;
+    }
+    public static function COLLECTIONS(): AlertMetric
+    {
+        self::$COLLECTIONS ??= new AlertMetric('collections');
+
+        return self::$COLLECTIONS;
+    }
+    public static function DOCUMENTS(): AlertMetric
+    {
+        self::$DOCUMENTS ??= new AlertMetric('documents');
+
+        return self::$DOCUMENTS;
     }
     public static function DATABASESSTORAGE(): AlertMetric
     {
@@ -168,11 +252,47 @@ class AlertMetric implements JsonSerializable, Stringable
 
         return self::$MESSAGESFAILED;
     }
+    public static function TOPICS(): AlertMetric
+    {
+        self::$TOPICS ??= new AlertMetric('topics');
+
+        return self::$TOPICS;
+    }
     public static function AVATARSSCREENSHOTSGENERATED(): AlertMetric
     {
         self::$AVATARSSCREENSHOTSGENERATED ??= new AlertMetric('avatars.screenshotsGenerated');
 
         return self::$AVATARSSCREENSHOTSGENERATED;
+    }
+    public static function RENDITIONSSUCCESS(): AlertMetric
+    {
+        self::$RENDITIONSSUCCESS ??= new AlertMetric('renditions.success');
+
+        return self::$RENDITIONSSUCCESS;
+    }
+    public static function RENDITIONSFAILED(): AlertMetric
+    {
+        self::$RENDITIONSFAILED ??= new AlertMetric('renditions.failed');
+
+        return self::$RENDITIONSFAILED;
+    }
+    public static function VIDEOSMBSECONDS(): AlertMetric
+    {
+        self::$VIDEOSMBSECONDS ??= new AlertMetric('videos.mbSeconds');
+
+        return self::$VIDEOSMBSECONDS;
+    }
+    public static function VIDEOS(): AlertMetric
+    {
+        self::$VIDEOS ??= new AlertMetric('videos');
+
+        return self::$VIDEOS;
+    }
+    public static function VIDEOSSTORAGE(): AlertMetric
+    {
+        self::$VIDEOSSTORAGE ??= new AlertMetric('videos.storage');
+
+        return self::$VIDEOSSTORAGE;
     }
     public static function DEDICATEDDATABASESCPU(): AlertMetric
     {
@@ -216,6 +336,12 @@ class AlertMetric implements JsonSerializable, Stringable
 
         return self::$DEDICATEDDATABASESIOPSWRITE;
     }
+    public static function FILESIMAGESTRANSFORMED(): AlertMetric
+    {
+        self::$FILESIMAGESTRANSFORMED ??= new AlertMetric('files.imagesTransformed');
+
+        return self::$FILESIMAGESTRANSFORMED;
+    }
     public static function ANALYTICSEVENTS(): AlertMetric
     {
         self::$ANALYTICSEVENTS ??= new AlertMetric('analytics.events');
@@ -241,23 +367,40 @@ class AlertMetric implements JsonSerializable, Stringable
             'network.requests' => self::NETWORKREQUESTS(),
             'network.inbound' => self::NETWORKINBOUND(),
             'network.outbound' => self::NETWORKOUTBOUND(),
+            'network.bandwidth' => self::NETWORKBANDWIDTH(),
             'executions' => self::EXECUTIONS(),
             'executions.mbSeconds' => self::EXECUTIONSMBSECONDS(),
+            'functions.executions' => self::FUNCTIONSEXECUTIONS(),
+            'sites.executions' => self::SITESEXECUTIONS(),
+            'compute.mbSeconds' => self::COMPUTEMBSECONDS(),
+            'functions.mbSeconds' => self::FUNCTIONSMBSECONDS(),
+            'sites.mbSeconds' => self::SITESMBSECONDS(),
             'realtime.connections' => self::REALTIMECONNECTIONS(),
+            'realtime.messages.sent' => self::REALTIMEMESSAGESSENT(),
+            'realtime.bandwidth' => self::REALTIMEBANDWIDTH(),
             'webhooks.events.sent' => self::WEBHOOKSEVENTSSENT(),
             'webhooks.events.failed' => self::WEBHOOKSEVENTSFAILED(),
+            'webhooks' => self::WEBHOOKS(),
             'users.mau' => self::USERSMAU(),
             'auth.method.phone' => self::AUTHMETHODPHONE(),
             'users' => self::USERS(),
             'databases.operations.reads' => self::DATABASESOPERATIONSREADS(),
             'databases.operations.writes' => self::DATABASESOPERATIONSWRITES(),
+            'collections' => self::COLLECTIONS(),
+            'documents' => self::DOCUMENTS(),
             'databases.storage' => self::DATABASESSTORAGE(),
             'storage' => self::STORAGE(),
             'files.storage' => self::FILESSTORAGE(),
             'messages.sent' => self::MESSAGESSENT(),
             'messages.sms.sent' => self::MESSAGESSMSSENT(),
             'messages.failed' => self::MESSAGESFAILED(),
+            'topics' => self::TOPICS(),
             'avatars.screenshotsGenerated' => self::AVATARSSCREENSHOTSGENERATED(),
+            'renditions.success' => self::RENDITIONSSUCCESS(),
+            'renditions.failed' => self::RENDITIONSFAILED(),
+            'videos.mbSeconds' => self::VIDEOSMBSECONDS(),
+            'videos' => self::VIDEOS(),
+            'videos.storage' => self::VIDEOSSTORAGE(),
             'dedicatedDatabases.cpu' => self::DEDICATEDDATABASESCPU(),
             'dedicatedDatabases.memory' => self::DEDICATEDDATABASESMEMORY(),
             'dedicatedDatabases.storage' => self::DEDICATEDDATABASESSTORAGE(),
@@ -265,6 +408,7 @@ class AlertMetric implements JsonSerializable, Stringable
             'dedicatedDatabases.qps' => self::DEDICATEDDATABASESQPS(),
             'dedicatedDatabases.iopsRead' => self::DEDICATEDDATABASESIOPSREAD(),
             'dedicatedDatabases.iopsWrite' => self::DEDICATEDDATABASESIOPSWRITE(),
+            'files.imagesTransformed' => self::FILESIMAGESTRANSFORMED(),
             'analytics.events' => self::ANALYTICSEVENTS(),
             'analytics.pageviews' => self::ANALYTICSPAGEVIEWS(),
             'billing.budgetUsed' => self::BILLINGBUDGETUSED(),

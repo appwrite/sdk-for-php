@@ -22,6 +22,7 @@ readonly class BillingLimits
      * @param int|null $executions executions limit
      * @param int|null $gBHours gbhours limit
      * @param int|null $imageTransformations image transformations limit
+     * @param int|null $reviewCredits code review credits limit
      * @param int|null $authPhone auth phone limit
      * @param int|null $budgetLimit budget limit percentage
      */
@@ -32,6 +33,7 @@ readonly class BillingLimits
         public ?int $executions = null,
         public ?int $gBHours = null,
         public ?int $imageTransformations = null,
+        public ?int $reviewCredits = null,
         public ?int $authPhone = null,
         public ?int $budgetLimit = null
     ) {
@@ -50,6 +52,7 @@ readonly class BillingLimits
             executions: $data['executions'] ?? null,
             gBHours: $data['GBHours'] ?? null,
             imageTransformations: $data['imageTransformations'] ?? null,
+            reviewCredits: $data['reviewCredits'] ?? null,
             authPhone: $data['authPhone'] ?? null,
             budgetLimit: $data['budgetLimit'] ?? null
         );
@@ -67,6 +70,7 @@ readonly class BillingLimits
             'executions' => static::serializeValue($this->executions),
             'GBHours' => static::serializeValue($this->gBHours),
             'imageTransformations' => static::serializeValue($this->imageTransformations),
+            'reviewCredits' => static::serializeValue($this->reviewCredits),
             'authPhone' => static::serializeValue($this->authPhone),
             'budgetLimit' => static::serializeValue($this->budgetLimit)
         ];

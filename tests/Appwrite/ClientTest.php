@@ -185,6 +185,13 @@ final class ClientTest extends TestCase
         $this->assertSame($client, $result);
     }
 
+    public function testSetForwardedIPReturnsClient(): void
+    {
+        $client = new Client();
+        $result = $client->setForwardedIP('test-value');
+        $this->assertSame($client, $result);
+    }
+
     public function testSetCookieReturnsClient(): void
     {
         $client = new Client();

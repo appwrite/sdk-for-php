@@ -9,6 +9,7 @@ use Mockery;
 use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
 use Mockery\MockInterface;
 use PHPUnit\Framework\TestCase;
+use Appwrite\Enums\UsageRange;
 
 final class AppsTest extends TestCase
 {
@@ -54,6 +55,7 @@ final class AppsTest extends TestCase
                     "userId" => "5e5ea5c16897e",
                     "installationScopes" => [],
                     "installationRedirectUrl" => "https://example.com/setup",
+                    "installs" => 12,
                     "secrets" => [
                         [
                             "\$id" => "5e5ea5c16897e",
@@ -126,6 +128,7 @@ final class AppsTest extends TestCase
             "userId" => "5e5ea5c16897e",
             "installationScopes" => [],
             "installationRedirectUrl" => "https://example.com/setup",
+            "installs" => 12,
             "secrets" => [
                 [
                     "\$id" => "5e5ea5c16897e",
@@ -300,6 +303,7 @@ final class AppsTest extends TestCase
             "userId" => "5e5ea5c16897e",
             "installationScopes" => [],
             "installationRedirectUrl" => "https://example.com/setup",
+            "installs" => 12,
             "secrets" => [
                 [
                     "\$id" => "5e5ea5c16897e",
@@ -368,6 +372,7 @@ final class AppsTest extends TestCase
             "userId" => "5e5ea5c16897e",
             "installationScopes" => [],
             "installationRedirectUrl" => "https://example.com/setup",
+            "installs" => 12,
             "secrets" => [
                 [
                     "\$id" => "5e5ea5c16897e",
@@ -825,6 +830,7 @@ final class AppsTest extends TestCase
             "userId" => "5e5ea5c16897e",
             "installationScopes" => [],
             "installationRedirectUrl" => "https://example.com/setup",
+            "installs" => 12,
             "secrets" => [
                 [
                     "\$id" => "5e5ea5c16897e",
@@ -1055,6 +1061,7 @@ final class AppsTest extends TestCase
             "userId" => "5e5ea5c16897e",
             "installationScopes" => [],
             "installationRedirectUrl" => "https://example.com/setup",
+            "installs" => 12,
             "secrets" => [
                 [
                     "\$id" => "5e5ea5c16897e",
@@ -1126,5 +1133,53 @@ final class AppsTest extends TestCase
         );
 
         $this->assertSame($data, $response);
+    }
+    public function testMethodGetUsage(): void
+    {
+        $data = [
+            "range" => "30d",
+            "installationsTotal" => 0,
+            "usersTotal" => 0,
+            "installations" => [
+                [
+                    "value" => 1,
+                    "date" => "2020-10-15T06:38:00.000+00:00"
+                ]
+            ],
+            "users" => [
+                [
+                    "value" => 1,
+                    "date" => "2020-10-15T06:38:00.000+00:00"
+                ]
+            ]
+        ];
+
+        $this->client
+            ->expects()->call(
+                'GET',
+                '/apps/%3CAPP_ID%3E/usage',
+                Mockery::any(),
+                Mockery::on(function (array $params): bool {
+                    $this->assertSame(['appId', 'range'], array_keys($params));
+                    $expected = [
+                        'appId' => "<APP_ID>",
+                        'range' => UsageRange::TWENTYFOURHOURS(),
+                    ];
+                    $this->assertSame($expected, array_intersect_key($params, $expected));
+
+                    return true;
+                })
+            )
+            ->andReturn($data);
+        $this->client
+            ->allows()->getConfig(Mockery::any())
+            ->andReturn('');
+
+        $response = $this->apps->getUsage(
+            "<APP_ID>",
+            range: UsageRange::TWENTYFOURHOURS()
+        );
+
+        $this->assertInstanceOf(\Appwrite\Models\UsageApp::class, $response);
     }
 }

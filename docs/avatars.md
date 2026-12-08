@@ -138,20 +138,27 @@ Passing `userId` — `current()` for the authenticated user — resolves the pho
 PUT https://cloud.appwrite.io/v1/avatars/photo
 ```
 
-** Update the profile photo of the currently authenticated user. The uploaded image takes priority over every other photo source, including OAuth2 identity photos, Gravatar, and Libravatar. Updating an already customized photo replaces it. The image must be at most 5MB and is sent in a single request. **
+** Update the profile photo of the currently authenticated user, or of the user passed as `userId`. Setting another user's photo needs the `users.write` scope, so only API keys and Console admins can pass `userId`. The uploaded image takes priority over every other photo source, including OAuth2 identity photos, Gravatar, and Libravatar. Updating an already customized photo replaces it. The image must be at most 5MB and is sent in a single request. **
 
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | file | file | Binary image file of at most 5MB. Allowed file types are png, jpg, jpeg, and webp. |  |
+| userId | string | User ID whose photo to change. Needs the `users.write` scope. Defaults to the currently authenticated user. |  |
 
 
 ```http request
 DELETE https://cloud.appwrite.io/v1/avatars/photo
 ```
 
-** Delete the profile photo of the currently authenticated user and store the built-in static placeholder in its place. The placeholder is the user's photo from then on, so it takes priority over every other photo source — OAuth2 identity photos, Gravatar, Libravatar, and initials — until a new photo is uploaded with avatars.updatePhoto. **
+** Delete the profile photo of the currently authenticated user, or of the user passed as `userId`, and store the built-in static placeholder in its place. The placeholder is the user's photo from then on, so it takes priority over every other photo source — OAuth2 identity photos, Gravatar, Libravatar, and initials — until a new photo is uploaded with avatars.updatePhoto. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| userId | string | User ID whose photo to change. Needs the `users.write` scope. Defaults to the currently authenticated user. |  |
 
 
 ```http request
@@ -207,4 +214,48 @@ Set `output` to `auto` to receive avif or webp when the `Accept` header of your 
 | height | integer | Output image height. Pass 0 to use original height, or an integer between 1 to 2000. Defaults to 0 (original height). | 0 |
 | quality | integer | Screenshot quality. Pass an integer between 0 to 100. Defaults to keep existing image quality. | -1 |
 | output | string | Output format type (jpeg, jpg, png, gif, webp, heic and avif). Pass auto to serve avif or webp when the Accept header of your request supports it, falling back to png. |  |
+
+
+```http request
+GET https://cloud.appwrite.io/v1/avatars/teams/{teamId}/photo
+```
+
+** Returns the photo of a team: the uploaded photo (see avatars.updateTeamPhoto), else the initials of the team name, else a built-in static placeholder. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| teamId | string | **Required** Team ID. |  |
+| width | integer | Output image width in pixels. Pass an integer between 0 and 2000. Defaults to 256. | 256 |
+| height | integer | Output image height in pixels. Pass an integer between 0 and 2000. Defaults to 256. | 256 |
+| quality | integer | Output image quality between 0 and 100. Defaults to 100. | 100 |
+| output | string | Output image format. Defaults to 'png'. | png |
+
+
+```http request
+PUT https://cloud.appwrite.io/v1/avatars/teams/{teamId}/photo
+```
+
+** Update the photo of a team. Updating an already customized photo replaces it. The image must be at most 5MB and is sent in a single request. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| teamId | string | **Required** Team ID. |  |
+| file | file | Binary image file of at most 5MB. Allowed file types are png, jpg, jpeg, and webp. |  |
+
+
+```http request
+DELETE https://cloud.appwrite.io/v1/avatars/teams/{teamId}/photo
+```
+
+** Delete the photo of a team and store the built-in static placeholder in its place. The placeholder is the team's photo from then on, so it takes priority over the initials of the team name until a new photo is uploaded with avatars.updateTeamPhoto. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| teamId | string | **Required** Team ID. |  |
 

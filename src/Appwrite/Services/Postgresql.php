@@ -1385,7 +1385,7 @@ class Postgresql extends Service
      *
      * @throws AppwriteException
      */
-    public function updatePooler(string $databaseId, ?string $mode = null, ?int $maxConnections = null, ?int $defaultPoolSize = null, ?bool $readWriteSplitting = null, ?string $poolerCpuRequest = null, ?string $poolerCpuLimit = null, ?string $poolerMemoryRequest = null, ?string $poolerMemoryLimit = null): \Appwrite\Models\DedicatedDatabasePooler
+    public function updatePooler(string $databaseId, ?string $mode = null, ?int $maxConnections = null, ?int $defaultPoolSize = null, ?bool $readWriteSplitting = null): \Appwrite\Models\DedicatedDatabasePooler
     {
         if ($databaseId === '') {
             throw new AppwriteException('Missing required parameter: "databaseId"');
@@ -1403,10 +1403,6 @@ class Postgresql extends Service
         $apiParams['maxConnections'] = $maxConnections;
         $apiParams['defaultPoolSize'] = $defaultPoolSize;
         $apiParams['readWriteSplitting'] = $readWriteSplitting;
-        $apiParams['poolerCpuRequest'] = $poolerCpuRequest;
-        $apiParams['poolerCpuLimit'] = $poolerCpuLimit;
-        $apiParams['poolerMemoryRequest'] = $poolerMemoryRequest;
-        $apiParams['poolerMemoryLimit'] = $poolerMemoryLimit;
 
         $apiHeaders = [];
         $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
