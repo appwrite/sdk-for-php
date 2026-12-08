@@ -182,6 +182,88 @@ POST https://cloud.appwrite.io/v1/analytics/properties/{propertyId}/events
 
 
 ```http request
+GET https://cloud.appwrite.io/v1/analytics/properties/{propertyId}/goals
+```
+
+** List the goals of an analytics property. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| propertyId | string | **Required** Analytics property unique ID. |  |
+| queries | array | Array of query strings generated using the Query class provided by the SDK. [Learn more about queries](https://appwrite.io/docs/queries). Maximum of 100 queries are allowed, each 4096 characters long. You may filter on the following attributes: name, type, eventName | [] |
+| search | string | Search term to filter your list results. Matches the goal ID, name, event name and page path. Max length: 256 chars. |  |
+| total | boolean | When set to false, the total count returned will be 0 and will not be calculated. | 1 |
+
+
+```http request
+POST https://cloud.appwrite.io/v1/analytics/properties/{propertyId}/goals
+```
+
+** Create a goal on an analytics property. An `event` goal completes on a custom event name; a `page` goal completes on a view of a matching path, where `*` matches within one path segment and `**` across segments. Either can be narrowed with `props.<key>` queries. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| propertyId | string | **Required** Analytics property unique ID. |  |
+| goalId | string | Unique ID. Choose a custom ID or generate a random ID with `ID.unique()`. Max length is 36 chars. |  |
+| name | string | Goal name. Max length: 128 chars. |  |
+| type | string | Goal type: `event` matches a custom event name, `page` matches a page or screen path. |  |
+| eventName | string | Custom event name an `event` goal completes on. Max length: 64 chars. |  |
+| pagePath | string | Path a `page` goal completes on, e.g. `/pricing` or `/blog/**`. Max length: 2048 chars. |  |
+| queries | array | Up to 5 custom prop filters the completing event must also match, e.g. `equal("props.plan", ["pro"])`. Allowed methods: equal, notEqual, contains, startsWith, endsWith. | [] |
+
+
+```http request
+GET https://cloud.appwrite.io/v1/analytics/properties/{propertyId}/goals/{goalId}
+```
+
+** Get an analytics goal by its unique ID. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| propertyId | string | **Required** Analytics property unique ID. |  |
+| goalId | string | **Required** Goal unique ID. |  |
+
+
+```http request
+PATCH https://cloud.appwrite.io/v1/analytics/properties/{propertyId}/goals/{goalId}
+```
+
+** Update an analytics goal. Only the attributes you pass are changed; omitted attributes keep their current value. Switching `type` also needs the matching `eventName` or `pagePath`, and an empty value for the other. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| propertyId | string | **Required** Analytics property unique ID. |  |
+| goalId | string | **Required** Goal unique ID. |  |
+| name | string | Goal name. Max length: 128 chars. |  |
+| type | string | Goal type: `event` matches a custom event name, `page` matches a page or screen path. |  |
+| eventName | string | Custom event name an `event` goal completes on. Max length: 64 chars. |  |
+| pagePath | string | Path a `page` goal completes on, e.g. `/pricing` or `/blog/**`. Max length: 2048 chars. |  |
+| queries | array | Up to 5 custom prop filters the completing event must also match. Pass an empty list to remove them. |  |
+
+
+```http request
+DELETE https://cloud.appwrite.io/v1/analytics/properties/{propertyId}/goals/{goalId}
+```
+
+** Delete an analytics goal. Its conversions are computed at read time, so no event data is removed. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| propertyId | string | **Required** Analytics property unique ID. |  |
+| goalId | string | **Required** Goal unique ID. |  |
+
+
+```http request
 GET https://cloud.appwrite.io/v1/analytics/properties/{propertyId}/metrics
 ```
 
@@ -196,7 +278,13 @@ GET https://cloud.appwrite.io/v1/analytics/properties/{propertyId}/metrics
 
 `userId` and `users` cover identified traffic only: events sent with an API key's `userId`, or from a signed-in session on a property with `identifyUsers` on. A `userId` breakdown leaves out anonymous events; returned values are the project's user IDs.
 
-Custom event props: `dimensions[]=props` ranks the prop keys seen in the window, and adding `propKey` ranks the values of that one key. `queries[]` filters on a prop's value with the `props.<key>` attribute, e.g. `equal("props.plan", ["pro"])`.
+Custom event props: `dimensions[]=props` ranks the prop keys seen in the window, and adding `propKey` ranks the values of that one key. `queries[]` filters on a prop's value with the `props.<key>` attribute, e.g. `Query.equal("props.plan", ["pro"])`.
+
+Breakdown rows read from events carry `firstSeen` and `lastSeen`, the first and last event time for that value in the window. For a mobile app, `dimensions[]=props` with `propKey=appVersion` lists its releases with when each was first seen, and `Query.equal("props.appVersion", ["1.2.0", "1.3.0"])` narrows a series or breakdown to those versions.
+
+**Totals include bots** (crawlers, AI agents, monitors). For human traffic only, filter with `Query.equal("trafficType", ["human"])`; break down by `trafficType`, `botCategory` or `botName` to analyse the bots.
+
+Goals: pass `goalId` to add `conversions`, `conversionEvents` and `conversionRate` to every row; `visitors` stays the row's full population. `dimensions[]=goal` returns one row per goal, with `value` the goal name, `visitors` its converters and `events` its completions. `goalId` is not available with the `entryPage` and `exitPage` breakdowns yet.
 
 Combining `dimensions[]` with `interval` is not supported yet. `queries[]` filters the underlying events using standard Utopia query syntax. **
 
@@ -205,11 +293,12 @@ Combining `dimensions[]` with `interval` is not supported yet. `queries[]` filte
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | propertyId | string | **Required** Analytics property unique ID. |  |
-| queries | array | Up to 10 filter queries in Utopia syntax. Allowed attributes: country, region, city, browser, browserVersion, operatingSystem, operatingSystemVersion, device, screenSize, referrerSource, channel, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, page, hostname, trafficType, botName, botCategory, userId, eventName, and `props.<key>` for a custom prop. page, userId, eventName and `props.<key>` are only accepted alongside `interval`, or with a breakdown on a dimension other than entryPage, exitPage. Allowed methods: equal, notEqual, contains, startsWith, endsWith. Example: `queries[]=equal("country", ["US"])`. | [] |
+| queries | array | Up to 10 filter queries in Utopia syntax. Allowed attributes: country, region, city, browser, browserVersion, operatingSystem, operatingSystemVersion, device, screenSize, referrerSource, channel, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, page, hostname, trafficType, botName, botCategory, userId, eventName, and `props.<key>` for a custom prop. page, userId, eventName and `props.<key>` are only accepted alongside `interval`, or with a breakdown on a dimension other than entryPage, exitPage. Allowed methods: equal, notEqual, contains, startsWith, endsWith. Example: `queries[]={"method":"equal","attribute":"country","values":["US"]}`, which the SDKs build with `Query.equal("country", ["US"])`. | [] |
 | interval | string | Time bucket size. Omit (null) for a flat aggregate over the whole window. Allowed: 1h, 1d, 1w, 1m. |  |
-| dimensions | array | Dimension to break the metrics down by. One at most for now; the parameter is a list so that cap can be raised without a breaking change. Allowed: country, region, city, browser, browserVersion, operatingSystem, operatingSystemVersion, device, screenSize, referrerSource, channel, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, page, hostname, entryPage, exitPage, trafficType, botName, botCategory, userId, eventName, props. | [] |
+| dimensions | array | Dimension to break the metrics down by. One at most for now; the parameter is a list so that cap can be raised without a breaking change. Allowed: country, region, city, browser, browserVersion, operatingSystem, operatingSystemVersion, device, screenSize, referrerSource, channel, utmSource, utmMedium, utmCampaign, utmContent, utmTerm, page, hostname, entryPage, exitPage, trafficType, botName, botCategory, userId, eventName, props, goal. | [] |
 | propKey | string | Custom prop key whose values to rank, with `dimensions[]=props`. Omit to rank the prop keys themselves. |  |
-| dateRange | string | Date range shorthand (e.g. 7d, 30d). Ignored for any bound you supply explicitly via startAt/endAt. | 30d |
+| goalId | string | Goal whose conversions to add to every row. Omit for no conversion columns. |  |
+| dateRange | string | Date range shorthand: `<N>h`, `<N>d`, `<N>w`, `<N>m` or `<N>mo` (calendar months), or `all` for everything the plan retains. Ignored when you pass `startAt`; with `endAt` alone, the range ends at `endAt`. The response echoes the window read in `startAt` and `endAt`. | 30d |
 | startAt | string | Explicit window start in ISO 8601. Defaults to endAt minus dateRange. |  |
 | endAt | string | Explicit window end in ISO 8601. Defaults to the current time. |  |
 | limit | integer | Maximum number of ranked values to return. | 100 |

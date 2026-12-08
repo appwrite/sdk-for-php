@@ -143,6 +143,12 @@ class ProjectKeyScopes implements JsonSerializable, Stringable
     private static ProjectKeyScopes $OAUTH2READ;
     private static ProjectKeyScopes $OAUTH2WRITE;
     private static ProjectKeyScopes $OAUTH2INTROSPECT;
+    private static ProjectKeyScopes $AICOMPLETIONSREAD;
+    private static ProjectKeyScopes $AICOMPLETIONSWRITE;
+    private static ProjectKeyScopes $AIGENERATIONSREAD;
+    private static ProjectKeyScopes $AIGENERATIONSWRITE;
+    private static ProjectKeyScopes $SANDBOXESREAD;
+    private static ProjectKeyScopes $SANDBOXESWRITE;
     private static ProjectKeyScopes $ANALYTICSREAD;
     private static ProjectKeyScopes $ANALYTICSWRITE;
 
@@ -964,6 +970,42 @@ class ProjectKeyScopes implements JsonSerializable, Stringable
 
         return self::$OAUTH2INTROSPECT;
     }
+    public static function AICOMPLETIONSREAD(): ProjectKeyScopes
+    {
+        self::$AICOMPLETIONSREAD ??= new ProjectKeyScopes('ai.completions.read');
+
+        return self::$AICOMPLETIONSREAD;
+    }
+    public static function AICOMPLETIONSWRITE(): ProjectKeyScopes
+    {
+        self::$AICOMPLETIONSWRITE ??= new ProjectKeyScopes('ai.completions.write');
+
+        return self::$AICOMPLETIONSWRITE;
+    }
+    public static function AIGENERATIONSREAD(): ProjectKeyScopes
+    {
+        self::$AIGENERATIONSREAD ??= new ProjectKeyScopes('ai.generations.read');
+
+        return self::$AIGENERATIONSREAD;
+    }
+    public static function AIGENERATIONSWRITE(): ProjectKeyScopes
+    {
+        self::$AIGENERATIONSWRITE ??= new ProjectKeyScopes('ai.generations.write');
+
+        return self::$AIGENERATIONSWRITE;
+    }
+    public static function SANDBOXESREAD(): ProjectKeyScopes
+    {
+        self::$SANDBOXESREAD ??= new ProjectKeyScopes('sandboxes.read');
+
+        return self::$SANDBOXESREAD;
+    }
+    public static function SANDBOXESWRITE(): ProjectKeyScopes
+    {
+        self::$SANDBOXESWRITE ??= new ProjectKeyScopes('sandboxes.write');
+
+        return self::$SANDBOXESWRITE;
+    }
     public static function ANALYTICSREAD(): ProjectKeyScopes
     {
         self::$ANALYTICSREAD ??= new ProjectKeyScopes('analytics.read');
@@ -1114,6 +1156,12 @@ class ProjectKeyScopes implements JsonSerializable, Stringable
             'oauth2.read' => self::OAUTH2READ(),
             'oauth2.write' => self::OAUTH2WRITE(),
             'oauth2.introspect' => self::OAUTH2INTROSPECT(),
+            'ai.completions.read' => self::AICOMPLETIONSREAD(),
+            'ai.completions.write' => self::AICOMPLETIONSWRITE(),
+            'ai.generations.read' => self::AIGENERATIONSREAD(),
+            'ai.generations.write' => self::AIGENERATIONSWRITE(),
+            'sandboxes.read' => self::SANDBOXESREAD(),
+            'sandboxes.write' => self::SANDBOXESWRITE(),
             'analytics.read' => self::ANALYTICSREAD(),
             'analytics.write' => self::ANALYTICSWRITE(),
             default => throw new \InvalidArgumentException('Unknown ProjectKeyScopes value: ' . $value),

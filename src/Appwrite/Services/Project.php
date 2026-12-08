@@ -1227,6 +1227,43 @@ class Project extends Service
     }
 
     /**
+     * Update the project OAuth2 Bird configuration.
+     *
+     * @throws AppwriteException
+     */
+    public function updateOAuth2Bird(?string $clientId = null, ?string $clientSecret = null, ?bool $enabled = null): \Appwrite\Models\OAuth2Bird
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/project/oauth2/bird'
+        );
+
+        $apiParams = [];
+        $apiParams['clientId'] = $clientId;
+        $apiParams['clientSecret'] = $clientSecret;
+        $apiParams['enabled'] = $enabled;
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+
+        $response = $this->client->call(
+            Client::METHOD_PATCH,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+
+        if (!is_array($response)) {
+            throw new \UnexpectedValueException('Expected array response when hydrating a response model.');
+        }
+
+        return \Appwrite\Models\OAuth2Bird::from($response);
+    }
+
+    /**
      * Update the project OAuth2 Bitbucket configuration.
      *
      * @throws AppwriteException
@@ -1335,6 +1372,44 @@ class Project extends Service
         }
 
         return \Appwrite\Models\OAuth2Box::from($response);
+    }
+
+    /**
+     * Update the project OAuth2 Clerk configuration.
+     *
+     * @throws AppwriteException
+     */
+    public function updateOAuth2Clerk(?string $clientId = null, ?string $clientSecret = null, ?string $endpoint = null, ?bool $enabled = null): \Appwrite\Models\OAuth2Clerk
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/project/oauth2/clerk'
+        );
+
+        $apiParams = [];
+        $apiParams['clientId'] = $clientId;
+        $apiParams['clientSecret'] = $clientSecret;
+        $apiParams['endpoint'] = $endpoint;
+        $apiParams['enabled'] = $enabled;
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+
+        $response = $this->client->call(
+            Client::METHOD_PATCH,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+
+        if (!is_array($response)) {
+            throw new \UnexpectedValueException('Expected array response when hydrating a response model.');
+        }
+
+        return \Appwrite\Models\OAuth2Clerk::from($response);
     }
 
     /**
@@ -2803,6 +2878,43 @@ class Project extends Service
     }
 
     /**
+     * Update the project OAuth2 Supabase configuration.
+     *
+     * @throws AppwriteException
+     */
+    public function updateOAuth2Supabase(?string $clientId = null, ?string $clientSecret = null, ?bool $enabled = null): \Appwrite\Models\OAuth2Supabase
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/project/oauth2/supabase'
+        );
+
+        $apiParams = [];
+        $apiParams['clientId'] = $clientId;
+        $apiParams['clientSecret'] = $clientSecret;
+        $apiParams['enabled'] = $enabled;
+
+        $apiHeaders = [];
+        $apiHeaders['X-Appwrite-Project'] = $this->client->getConfig('project');
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+
+        $response = $this->client->call(
+            Client::METHOD_PATCH,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+
+        if (!is_array($response)) {
+            throw new \UnexpectedValueException('Expected array response when hydrating a response model.');
+        }
+
+        return \Appwrite\Models\OAuth2Supabase::from($response);
+    }
+
+    /**
      * Update the project OAuth2 TikTok configuration.
      *
      * @throws AppwriteException
@@ -3401,7 +3513,7 @@ class Project extends Service
      *
      * @throws AppwriteException
      */
-    public function getOAuth2Provider(ProjectOAuthProviderId $providerId): \Appwrite\Models\OAuth2Github|\Appwrite\Models\OAuth2Discord|\Appwrite\Models\OAuth2Figma|\Appwrite\Models\OAuth2Dropbox|\Appwrite\Models\OAuth2Dailymotion|\Appwrite\Models\OAuth2Bitbucket|\Appwrite\Models\OAuth2Bitly|\Appwrite\Models\OAuth2Box|\Appwrite\Models\OAuth2Autodesk|\Appwrite\Models\OAuth2Google|\Appwrite\Models\OAuth2Zoom|\Appwrite\Models\OAuth2Zoho|\Appwrite\Models\OAuth2Yandex|\Appwrite\Models\OAuth2X|\Appwrite\Models\OAuth2WordPress|\Appwrite\Models\OAuth2Webflow|\Appwrite\Models\OAuth2Twitch|\Appwrite\Models\OAuth2Stripe|\Appwrite\Models\OAuth2Spotify|\Appwrite\Models\OAuth2Slack|\Appwrite\Models\OAuth2Podio|\Appwrite\Models\OAuth2Notion|\Appwrite\Models\OAuth2Salesforce|\Appwrite\Models\OAuth2Yahoo|\Appwrite\Models\OAuth2HuggingFace|\Appwrite\Models\OAuth2Instagram|\Appwrite\Models\OAuth2Patreon|\Appwrite\Models\OAuth2Strava|\Appwrite\Models\OAuth2VK|\Appwrite\Models\OAuth2Netlify|\Appwrite\Models\OAuth2Railway|\Appwrite\Models\OAuth2Reddit|\Appwrite\Models\OAuth2Vercel|\Appwrite\Models\OAuth2Atlassian|\Appwrite\Models\OAuth2Line|\Appwrite\Models\OAuth2Linear|\Appwrite\Models\OAuth2Roblox|\Appwrite\Models\OAuth2WorkOS|\Appwrite\Models\OAuth2Resend|\Appwrite\Models\OAuth2Cloudflare|\Appwrite\Models\OAuth2Linkedin|\Appwrite\Models\OAuth2Disqus|\Appwrite\Models\OAuth2Amazon|\Appwrite\Models\OAuth2Etsy|\Appwrite\Models\OAuth2Facebook|\Appwrite\Models\OAuth2Tradeshift|\Appwrite\Models\OAuth2Paypal|\Appwrite\Models\OAuth2Gitlab|\Appwrite\Models\OAuth2Authentik|\Appwrite\Models\OAuth2Auth0|\Appwrite\Models\OAuth2FusionAuth|\Appwrite\Models\OAuth2Keycloak|\Appwrite\Models\OAuth2Oidc|\Appwrite\Models\OAuth2Apple|\Appwrite\Models\OAuth2Okta|\Appwrite\Models\OAuth2Kick|\Appwrite\Models\OAuth2Microsoft|\Appwrite\Models\OAuth2TikTok|\Appwrite\Models\OAuth2Kakao|\Appwrite\Models\OAuth2Naver|\Appwrite\Models\OAuth2Vipps
+    public function getOAuth2Provider(ProjectOAuthProviderId $providerId): \Appwrite\Models\OAuth2Github|\Appwrite\Models\OAuth2Discord|\Appwrite\Models\OAuth2Figma|\Appwrite\Models\OAuth2Dropbox|\Appwrite\Models\OAuth2Dailymotion|\Appwrite\Models\OAuth2Bitbucket|\Appwrite\Models\OAuth2Bitly|\Appwrite\Models\OAuth2Box|\Appwrite\Models\OAuth2Autodesk|\Appwrite\Models\OAuth2Google|\Appwrite\Models\OAuth2Zoom|\Appwrite\Models\OAuth2Zoho|\Appwrite\Models\OAuth2Yandex|\Appwrite\Models\OAuth2X|\Appwrite\Models\OAuth2WordPress|\Appwrite\Models\OAuth2Webflow|\Appwrite\Models\OAuth2Twitch|\Appwrite\Models\OAuth2Stripe|\Appwrite\Models\OAuth2Spotify|\Appwrite\Models\OAuth2Slack|\Appwrite\Models\OAuth2Podio|\Appwrite\Models\OAuth2Notion|\Appwrite\Models\OAuth2Salesforce|\Appwrite\Models\OAuth2Yahoo|\Appwrite\Models\OAuth2HuggingFace|\Appwrite\Models\OAuth2Instagram|\Appwrite\Models\OAuth2Patreon|\Appwrite\Models\OAuth2Strava|\Appwrite\Models\OAuth2VK|\Appwrite\Models\OAuth2Netlify|\Appwrite\Models\OAuth2Clerk|\Appwrite\Models\OAuth2Supabase|\Appwrite\Models\OAuth2Railway|\Appwrite\Models\OAuth2Reddit|\Appwrite\Models\OAuth2Vercel|\Appwrite\Models\OAuth2Atlassian|\Appwrite\Models\OAuth2Line|\Appwrite\Models\OAuth2Linear|\Appwrite\Models\OAuth2Roblox|\Appwrite\Models\OAuth2WorkOS|\Appwrite\Models\OAuth2Resend|\Appwrite\Models\OAuth2Bird|\Appwrite\Models\OAuth2Cloudflare|\Appwrite\Models\OAuth2Linkedin|\Appwrite\Models\OAuth2Disqus|\Appwrite\Models\OAuth2Amazon|\Appwrite\Models\OAuth2Etsy|\Appwrite\Models\OAuth2Facebook|\Appwrite\Models\OAuth2Tradeshift|\Appwrite\Models\OAuth2Paypal|\Appwrite\Models\OAuth2Gitlab|\Appwrite\Models\OAuth2Authentik|\Appwrite\Models\OAuth2Auth0|\Appwrite\Models\OAuth2FusionAuth|\Appwrite\Models\OAuth2Keycloak|\Appwrite\Models\OAuth2Oidc|\Appwrite\Models\OAuth2Apple|\Appwrite\Models\OAuth2Okta|\Appwrite\Models\OAuth2Kick|\Appwrite\Models\OAuth2Microsoft|\Appwrite\Models\OAuth2TikTok|\Appwrite\Models\OAuth2Kakao|\Appwrite\Models\OAuth2Naver|\Appwrite\Models\OAuth2Vipps
     {
         $apiPath = str_replace(
             ['{providerId}'],
@@ -3547,6 +3659,14 @@ class Project extends Service
             return \Appwrite\Models\OAuth2Netlify::from($response);
         }
 
+        if (($response['$id'] ?? null) === 'clerk') {
+            return \Appwrite\Models\OAuth2Clerk::from($response);
+        }
+
+        if (($response['$id'] ?? null) === 'supabase') {
+            return \Appwrite\Models\OAuth2Supabase::from($response);
+        }
+
         if (($response['$id'] ?? null) === 'railway') {
             return \Appwrite\Models\OAuth2Railway::from($response);
         }
@@ -3581,6 +3701,10 @@ class Project extends Service
 
         if (($response['$id'] ?? null) === 'resend') {
             return \Appwrite\Models\OAuth2Resend::from($response);
+        }
+
+        if (($response['$id'] ?? null) === 'bird') {
+            return \Appwrite\Models\OAuth2Bird::from($response);
         }
 
         if (($response['$id'] ?? null) === 'cloudflare') {
@@ -5160,7 +5284,7 @@ class Project extends Service
      *
      * @throws AppwriteException
      */
-    public function getPolicy(ProjectPolicyId $policyId): \Appwrite\Models\PolicyPasswordDictionary|\Appwrite\Models\PolicyPasswordHistory|\Appwrite\Models\PolicyPasswordStrength|\Appwrite\Models\PolicyPasswordPersonalData|\Appwrite\Models\PolicyPasswordPwned|\Appwrite\Models\PolicyPasswordRotation|\Appwrite\Models\PolicySessionAlert|\Appwrite\Models\PolicySessionDuration|\Appwrite\Models\PolicySessionInvalidation|\Appwrite\Models\PolicySessionLimit|\Appwrite\Models\PolicyUserLimit|\Appwrite\Models\PolicyMembershipPrivacy|\Appwrite\Models\PolicyMfaFactors|\Appwrite\Models\PolicyDenyAliasedEmail|\Appwrite\Models\PolicyDenyDisposableEmail|\Appwrite\Models\PolicyDenyFreeEmail|\Appwrite\Models\PolicyDenyCorporateEmail|\Appwrite\Models\PolicyDenyRealtimeGuests|\Appwrite\Models\PolicyPasskey|\Appwrite\Models\PolicyAccountDevices
+    public function getPolicy(ProjectPolicyId $policyId): \Appwrite\Models\PolicyPasswordDictionary|\Appwrite\Models\PolicyPasswordHistory|\Appwrite\Models\PolicyPasswordStrength|\Appwrite\Models\PolicyPasswordPersonalData|\Appwrite\Models\PolicyPasswordPwned|\Appwrite\Models\PolicyPasswordRotation|\Appwrite\Models\PolicySessionAlert|\Appwrite\Models\PolicySessionDuration|\Appwrite\Models\PolicySessionInvalidation|\Appwrite\Models\PolicySessionLimit|\Appwrite\Models\PolicyUserLimit|\Appwrite\Models\PolicyMembershipPrivacy|\Appwrite\Models\PolicyMfaFactors|\Appwrite\Models\PolicyDenyAliasedEmail|\Appwrite\Models\PolicyDenyDisposableEmail|\Appwrite\Models\PolicyDenyFreeEmail|\Appwrite\Models\PolicyDenyCorporateEmail|\Appwrite\Models\PolicyDenyRealtimeGuests|\Appwrite\Models\PolicyPasskey|\Appwrite\Models\PolicyAccountDevices|\Appwrite\Models\PolicyAiData
     {
         $apiPath = str_replace(
             ['{policyId}'],
@@ -5264,6 +5388,10 @@ class Project extends Service
 
         if (($response['$id'] ?? null) === 'account-devices') {
             return \Appwrite\Models\PolicyAccountDevices::from($response);
+        }
+
+        if (($response['$id'] ?? null) === 'ai-data') {
+            return \Appwrite\Models\PolicyAiData::from($response);
         }
 
         throw new \UnexpectedValueException('Unable to match response to any expected response model.');

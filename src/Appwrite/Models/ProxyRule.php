@@ -38,6 +38,7 @@ readonly class ProxyRule
      * @param string $certificateStatus certificate status, as last reported by the certificate provider. possible values are "pending", "processing", "issued", "renewing", "expiring", "blocked", "failed", or "unknown". "expiring" means the certificate expires soon, or has already expired, and the provider has not renewed it yet, "blocked" means the provider waits on a dns record from the domain owner, and "failed" means the provider stopped trying or the last issuance or renewal attempt failed. empty until the certificate is next checked.
      * @param ProxyRuleProtocol $protocol ingress protocol for the rule.
      * @param ProxyRuleDeploymentResourceType|null $deploymentResourceType type of deployment resource: function, site, or dedicateddatabase.
+     * @param list<ProxyRuleRecord>|null $records dns records the domain was last verified against, with what dns returned for each. the caa record, when listed, is required. cname, a and aaaa records are alternatives: the domain is verified when any one of them is. a txt ownership record is listed once another project tried to add the domain: while it is required, the domain verifies only when the txt record also resolves to this project. empty until the domain is first checked.
      */
     public function __construct(
         public string $id,
@@ -57,7 +58,8 @@ readonly class ProxyRule
         public string $expireAt,
         public string $certificateStatus,
         public ProxyRuleProtocol $protocol,
-        public ?ProxyRuleDeploymentResourceType $deploymentResourceType = null
+        public ?ProxyRuleDeploymentResourceType $deploymentResourceType = null,
+        public ?array $records = null
     ) {
     }
 
@@ -107,7 +109,17 @@ readonly class ProxyRule
             expireAt: $data['expireAt'],
             certificateStatus: $data['certificateStatus'],
             protocol: static::hydrateTypedValue(ProxyRuleProtocol::class, $data['protocol']),
-            deploymentResourceType: array_key_exists('deploymentResourceType', $data) ? static::hydrateTypedValue(ProxyRuleDeploymentResourceType::class, $data['deploymentResourceType'], true) : null
+            deploymentResourceType: array_key_exists('deploymentResourceType', $data) ? static::hydrateTypedValue(ProxyRuleDeploymentResourceType::class, $data['deploymentResourceType'], true) : null,
+            records: array_key_exists('records', $data)
+                ? (
+                    is_array($data['records'])
+                        ? array_map(
+                            static fn (mixed $item): mixed => static::hydrateTypedValue(ProxyRuleRecord::class, $item),
+                            $data['records']
+                        )
+                        : $data['records']
+                )
+                : null
         );
     }
 
@@ -134,6 +146,7 @@ readonly class ProxyRule
             'renewAt' => static::serializeValue($this->renewAt),
             'expireAt' => static::serializeValue($this->expireAt),
             'certificateStatus' => static::serializeValue($this->certificateStatus),
+            'records' => static::serializeValue($this->records),
             'protocol' => static::serializeValue($this->protocol)
         ];
     }

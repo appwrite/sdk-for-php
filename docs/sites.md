@@ -42,7 +42,7 @@ POST https://cloud.appwrite.io/v1/sites
 | fallbackFile | string | Fallback file for single page application sites. |  |
 | providerRepositoryId | string | Repository ID of the repo linked to the site. |  |
 | providerBranch | string | Production branch for the repo linked to the site. |  |
-| providerSilentMode | boolean | Is the VCS (Version Control System) connection in silent mode for the repo linked to the site? In silent mode, comments will not be made on commits and pull requests. |  |
+| providerSilentMode | boolean | Is the VCS (Version Control System) connection in silent mode for the repo linked to the site? In silent mode, no comments or checks are posted to commits and pull requests. |  |
 | providerRootDirectory | string | Path to site code in the linked repo. |  |
 | providerBranches | array | List of branch name patterns to trigger automatic deployments. Supports wildcards. Leave empty to deploy on all branches. | [] |
 | providerPaths | array | List of file path patterns to trigger automatic deployments. Supports wildcards. Leave empty to deploy on all file changes. | [] |
@@ -51,6 +51,9 @@ POST https://cloud.appwrite.io/v1/sites
 | deploymentRetention | integer | Days to keep non-active deployments before deletion. Value 0 keeps all deployments unless the server applies a default retention. | 0 |
 | scopes | array | List of scopes allowed for API key auto-generated for every site build and SSR execution. Maximum of 200 scopes are allowed. | [] |
 | description | string | Optional description for the site. |  |
+| providerComments | boolean | Post a build summary on pull requests for the repo linked to the site. Commit statuses are still reported when disabled. Ignored in silent mode. | 1 |
+| providerDeployments | boolean | Deploy every push that matches the branch and path rules for the repo linked to the site. When disabled, deploy manually. | 1 |
+| providerStatuses | boolean | Report the build status on each commit for the repo linked to the site. Ignored in silent mode. | 1 |
 
 
 ```http request
@@ -119,7 +122,7 @@ PUT https://cloud.appwrite.io/v1/sites/{siteId}
 | installationId | string | Appwrite Installation ID for VCS (Version Control System) deployment. |  |
 | providerRepositoryId | string | Repository ID of the repo linked to the site. |  |
 | providerBranch | string | Production branch for the repo linked to the site. |  |
-| providerSilentMode | boolean | Is the VCS (Version Control System) connection in silent mode for the repo linked to the site? In silent mode, comments will not be made on commits and pull requests. |  |
+| providerSilentMode | boolean | Is the VCS (Version Control System) connection in silent mode for the repo linked to the site? In silent mode, no comments or checks are posted to commits and pull requests. |  |
 | providerRootDirectory | string | Path to site code in the linked repo. |  |
 | providerBranches | array | List of branch name patterns to trigger automatic deployments. Supports wildcards. Leave empty to deploy on all branches. |  |
 | providerPaths | array | List of file path patterns to trigger automatic deployments. Supports wildcards. Leave empty to deploy on all file changes. |  |
@@ -128,6 +131,9 @@ PUT https://cloud.appwrite.io/v1/sites/{siteId}
 | deploymentRetention | integer | Days to keep non-active deployments before deletion. Value 0 keeps all deployments unless the server applies a default retention. |  |
 | scopes | array | List of scopes allowed for API key auto-generated for every site build and SSR execution. Maximum of 200 scopes are allowed. |  |
 | description | string | Optional description for the site. |  |
+| providerComments | boolean | Post a build summary on pull requests for the repo linked to the site. Commit statuses are still reported when disabled. Ignored in silent mode. |  |
+| providerDeployments | boolean | Deploy every push that matches the branch and path rules for the repo linked to the site. When disabled, deploy manually. |  |
+| providerStatuses | boolean | Report the build status on each commit for the repo linked to the site. Ignored in silent mode. |  |
 
 
 ```http request
@@ -201,7 +207,7 @@ POST https://cloud.appwrite.io/v1/sites/{siteId}/deployments
 | installCommand | string | Install Commands. |  |
 | buildCommand | string | Build Commands. |  |
 | outputDirectory | string | Output Directory. |  |
-| code | file | Gzip file with your code package. When used with the Appwrite CLI, pass the path to your code directory, and the CLI will automatically package your code. Use a path that is within the current directory. |  |
+| code | file | Tar or gzip-compressed tar file with your code package. When used with the Appwrite CLI, pass the path to your code directory, and the CLI will automatically package your code. Use a path that is within the current directory. |  |
 | activate | boolean | Automatically activate the deployment when it is finished building. |  |
 
 

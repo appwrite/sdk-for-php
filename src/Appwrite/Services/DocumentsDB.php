@@ -691,14 +691,8 @@ class DocumentsDB extends Service
         if (!is_null($permissions)) {
             $apiParams['permissions'] = $permissions;
         }
-
-        if (!is_null($documentSecurity)) {
-            $apiParams['documentSecurity'] = $documentSecurity;
-        }
-
-        if (!is_null($enabled)) {
-            $apiParams['enabled'] = $enabled;
-        }
+        $apiParams['documentSecurity'] = $documentSecurity;
+        $apiParams['enabled'] = $enabled;
 
         if (!is_null($purge)) {
             $apiParams['purge'] = $purge;

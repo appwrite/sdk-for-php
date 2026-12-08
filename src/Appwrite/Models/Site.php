@@ -45,6 +45,9 @@ readonly class Site
      * @param string $providerBranch vcs (version control system) branch name
      * @param string $providerRootDirectory path to site in vcs (version control system) repository
      * @param bool $providerSilentMode is vcs (version control system) connection is in silent mode? when in silence mode, no comments will be posted on the repository pull or merge requests
+     * @param bool $providerComments whether a build summary is posted on pull requests. commit statuses are still reported when disabled.
+     * @param bool $providerDeployments whether pushes that match the branch and path rules are deployed automatically.
+     * @param bool $providerStatuses whether the build status is reported on each commit.
      * @param array $providerBranches list of branch name patterns that trigger automatic deployments. supports glob wildcards. empty list deploys on all branches.
      * @param array $providerPaths list of file path patterns that trigger automatic deployments. supports glob wildcards. empty list deploys on all file changes.
      * @param string $buildSpecification machine specification for deployment builds.
@@ -85,6 +88,9 @@ readonly class Site
         public string $providerBranch,
         public string $providerRootDirectory,
         public bool $providerSilentMode,
+        public bool $providerComments,
+        public bool $providerDeployments,
+        public bool $providerStatuses,
         public array $providerBranches,
         public array $providerPaths,
         public string $buildSpecification,
@@ -132,6 +138,9 @@ readonly class Site
             'providerBranch' => "",
             'providerRootDirectory' => "",
             'providerSilentMode' => false,
+            'providerComments' => true,
+            'providerDeployments' => true,
+            'providerStatuses' => true,
             'providerBranches' => [],
             'providerPaths' => [],
             'buildSpecification' => "s-1vcpu-512mb",
@@ -183,6 +192,9 @@ readonly class Site
             providerBranch: $data['providerBranch'],
             providerRootDirectory: $data['providerRootDirectory'],
             providerSilentMode: $data['providerSilentMode'],
+            providerComments: $data['providerComments'],
+            providerDeployments: $data['providerDeployments'],
+            providerStatuses: $data['providerStatuses'],
             providerBranches: $data['providerBranches'],
             providerPaths: $data['providerPaths'],
             buildSpecification: $data['buildSpecification'],
@@ -230,6 +242,9 @@ readonly class Site
             'providerBranch' => static::serializeValue($this->providerBranch),
             'providerRootDirectory' => static::serializeValue($this->providerRootDirectory),
             'providerSilentMode' => static::serializeValue($this->providerSilentMode),
+            'providerComments' => static::serializeValue($this->providerComments),
+            'providerDeployments' => static::serializeValue($this->providerDeployments),
+            'providerStatuses' => static::serializeValue($this->providerStatuses),
             'providerBranches' => static::serializeValue($this->providerBranches),
             'providerPaths' => static::serializeValue($this->providerPaths),
             'buildSpecification' => static::serializeValue($this->buildSpecification),

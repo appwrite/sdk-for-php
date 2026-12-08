@@ -13,6 +13,7 @@ $client = (new Client())
 $avatars = new Avatars($client);
 
 $result = $avatars->updatePhoto(
-    file: InputFile::withPath('file.png')
+    file: InputFile::withPath('file.png'),
+    userId: '<USER_ID>' // optional
 );
 ```

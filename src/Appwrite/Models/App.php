@@ -41,6 +41,7 @@ readonly class App
      * @param string $userId id of user who owns the application, if owned by user. otherwise, team id will be used.
      * @param array $installationScopes scopes the application requests when installed on a team. organization-level and project-level scopes only.
      * @param string $installationRedirectUrl url users are redirected to after creating or updating an installation of this application. empty for no redirect.
+     * @param int $installs number of teams that have installed this application plus users that have authorized it.
      * @param list<AppSecret> $secrets list of application secrets.
      */
     public function __construct(
@@ -69,6 +70,7 @@ readonly class App
         public string $userId,
         public array $installationScopes,
         public string $installationRedirectUrl,
+        public int $installs,
         public array $secrets
     ) {
     }
@@ -104,6 +106,7 @@ readonly class App
             'userId' => "",
             'installationScopes' => [],
             'installationRedirectUrl' => "",
+            'installs' => 0,
             'secrets' => [],
         ];
 
@@ -133,6 +136,7 @@ readonly class App
             userId: $data['userId'],
             installationScopes: $data['installationScopes'],
             installationRedirectUrl: $data['installationRedirectUrl'],
+            installs: $data['installs'],
             secrets: is_array($data['secrets'])
                 ? array_map(
                     static fn (mixed $item): mixed => static::hydrateTypedValue(AppSecret::class, $item),
@@ -173,6 +177,7 @@ readonly class App
             'userId' => static::serializeValue($this->userId),
             'installationScopes' => static::serializeValue($this->installationScopes),
             'installationRedirectUrl' => static::serializeValue($this->installationRedirectUrl),
+            'installs' => static::serializeValue($this->installs),
             'secrets' => static::serializeValue($this->secrets)
         ];
     }

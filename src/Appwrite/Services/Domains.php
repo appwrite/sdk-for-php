@@ -62,6 +62,16 @@ class Domains extends Service
      * DNS provider is properly configured. After creating the domain, you can use
      * the verification endpoint to check if the domain is ready to be used.
      *
+     * If another organization already holds the domain, prove that you control
+     * its DNS by adding the TXT record at `_appwrite.<domain>` the
+     * `domain_claim_required` error names, then create the domain again: it moves
+     * to your organization, and the other organization's domain and its DNS
+     * records are deleted. Its value names your organization and the generation
+     * of it the claim is for, so a record left behind by a deleted organization
+     * claims nothing; remove the record once the domain has moved. A domain
+     * registered through Appwrite by another organization cannot be claimed this
+     * way.
+     *
      * @throws AppwriteException
      */
     public function create(string $teamId, string $domain): \Appwrite\Models\Domain

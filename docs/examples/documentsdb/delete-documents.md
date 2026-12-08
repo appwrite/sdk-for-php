@@ -3,6 +3,7 @@
 
 use Appwrite\Client;
 use Appwrite\Services\DocumentsDB;
+use Appwrite\Query;
 
 $client = (new Client())
     ->setEndpoint('https://<REGION>.cloud.appwrite.io/v1') // Your API Endpoint
@@ -15,7 +16,7 @@ $result = $documentsDB->deleteDocuments(
     databaseId: '<DATABASE_ID>',
     collectionId: '<COLLECTION_ID>',
     queries: [
-        '{"method":"equal", "attribute":"$id", "values":["<DOCUMENT_ID>"]}'
+        Query::equal('$id', '<DOCUMENT_ID>')
     ], // optional
     transactionId: '<TRANSACTION_ID>' // optional
 );

@@ -451,6 +451,21 @@ PATCH https://cloud.appwrite.io/v1/project/oauth2/autodesk
 
 
 ```http request
+PATCH https://cloud.appwrite.io/v1/project/oauth2/bird
+```
+
+** Update the project OAuth2 Bird configuration. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| clientId | string | 'Client ID' of Bird OAuth2 app. For example: oac_01m7sv000000000000008r9qt6 |  |
+| clientSecret | string | 'Client Secret' of Bird OAuth2 app. For example: D6XGgt0000000000000000000000000000000l7JvQ8 |  |
+| enabled | boolean | OAuth2 sign-in method status. Set to true to enable new session creation. Setting to true will trigger end-to-end credentials validation, and will throw if the credentials are invalid. |  |
+
+
+```http request
 PATCH https://cloud.appwrite.io/v1/project/oauth2/bitbucket
 ```
 
@@ -492,6 +507,22 @@ PATCH https://cloud.appwrite.io/v1/project/oauth2/box
 | --- | --- | --- | --- |
 | clientId | string | 'Client ID' of Box OAuth2 app. For example: deglcs00000000000000000000x2og6y |  |
 | clientSecret | string | 'Client Secret' of Box OAuth2 app. For example: OKM1f100000000000000000000eshEif |  |
+| enabled | boolean | OAuth2 sign-in method status. Set to true to enable new session creation. Setting to true will trigger end-to-end credentials validation, and will throw if the credentials are invalid. |  |
+
+
+```http request
+PATCH https://cloud.appwrite.io/v1/project/oauth2/clerk
+```
+
+** Update the project OAuth2 Clerk configuration. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| clientId | string | 'Client ID' of Clerk OAuth2 app. For example: 0000000000000000 |  |
+| clientSecret | string | 'Client Secret' of Clerk OAuth2 app. For example: 00000000000000000000000000000000 |  |
+| endpoint | string | Frontend API domain of the Clerk instance. For example: clerk.example.com |  |
 | enabled | boolean | OAuth2 sign-in method status. Set to true to enable new session creation. Setting to true will trigger end-to-end credentials validation, and will throw if the credentials are invalid. |  |
 
 
@@ -1099,6 +1130,21 @@ PATCH https://cloud.appwrite.io/v1/project/oauth2/stripe
 | --- | --- | --- | --- |
 | clientId | string | 'Client ID' of Stripe OAuth2 app. For example: ca_UKibXX0000000000000000000006byvR |  |
 | apiSecretKey | string | 'API Secret Key' of Stripe OAuth2 app. For example: sk_51SfOd000000000000000000000000000000000000000000000000000000000000000000000000000000000000000QGWYfp |  |
+| enabled | boolean | OAuth2 sign-in method status. Set to true to enable new session creation. Setting to true will trigger end-to-end credentials validation, and will throw if the credentials are invalid. |  |
+
+
+```http request
+PATCH https://cloud.appwrite.io/v1/project/oauth2/supabase
+```
+
+** Update the project OAuth2 Supabase configuration. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| clientId | string | 'Client ID' of Supabase OAuth2 app. For example: 00000000-0000-0000-0000-000000000000 |  |
+| clientSecret | string | 'Client Secret' of Supabase OAuth2 app. For example: 00000000000000000000000000000000 |  |
 | enabled | boolean | OAuth2 sign-in method status. Set to true to enable new session creation. Setting to true will trigger end-to-end credentials validation, and will throw if the credentials are invalid. |  |
 
 
@@ -1863,7 +1909,7 @@ GET https://cloud.appwrite.io/v1/project/policies/{policyId}
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| policyId | string | **Required** Policy ID. Can be one of: password-dictionary, password-history, password-strength, password-personal-data, password-pwned, password-rotation, session-alert, session-duration, session-invalidation, session-limit, user-limit, membership-privacy, mfa-factors, deny-aliased-email, deny-disposable-email, deny-free-email, deny-corporate-email, deny-realtime-guests, passkey, account-devices. |  |
+| policyId | string | **Required** Policy ID. Can be one of: password-dictionary, password-history, password-strength, password-personal-data, password-pwned, password-rotation, session-alert, session-duration, session-invalidation, session-limit, user-limit, membership-privacy, mfa-factors, deny-aliased-email, deny-disposable-email, deny-free-email, deny-corporate-email, deny-realtime-guests, passkey, account-devices, ai-data. |  |
 
 
 ```http request

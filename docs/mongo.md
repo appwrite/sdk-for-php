@@ -27,7 +27,7 @@ POST https://cloud.appwrite.io/v1/mongo
 | --- | --- | --- | --- |
 | databaseId | string | Database ID. Choose a custom ID or generate a random ID with `ID.unique()`. Valid chars are a-z, A-Z, 0-9, period, hyphen, and underscore. Can't start with a special char. Max length is 36 chars. |  |
 | name | string | Database display name. Max length: 128 chars. |  |
-| version | string | Database engine version. Defaults to latest for selected engine. |  |
+| version | string | Database engine version. Omit to use the recommended default version for the selected engine, which may be lower than the latest supported version. |  |
 | specification | string | Specification identifier. Drives the allocated CPU, memory, storage, storage class, and connection ceiling. | s-1vcpu-1gb |
 | replicas | integer | Number of high availability replicas (0-5). High availability is enabled when greater than 0. | 0 |
 | syncMode | string | Replication sync mode preference. Allowed values: async, sync, quorum. |  |

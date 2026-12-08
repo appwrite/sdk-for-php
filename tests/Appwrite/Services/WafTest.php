@@ -210,7 +210,7 @@ final class WafTest extends TestCase
                 '/waf/rules/challenge',
                 Mockery::any(),
                 Mockery::on(function (array $params): bool {
-                    $this->assertSame(['ruleId', 'resourceType', 'name', 'resourceId', 'description', 'challengeType', 'priority', 'enabled', 'conditions', 'difficulty', 'ttl', 'schedule'], array_keys($params));
+                    $this->assertSame(['ruleId', 'resourceType', 'name', 'resourceId', 'description', 'challengeType', 'priority', 'enabled', 'conditions', 'difficulty', 'ttl', 'password', 'attempts', 'attemptsInterval', 'schedule'], array_keys($params));
                     $expected = [
                         'ruleId' => "<RULE_ID>",
                         'resourceType' => "api",
@@ -223,6 +223,9 @@ final class WafTest extends TestCase
                         'conditions' => [],
                         'difficulty' => 1,
                         'ttl' => 1,
+                        'password' => "password",
+                        'attempts' => 1,
+                        'attemptsInterval' => 1,
                         'schedule' => [],
                     ];
                     $this->assertSame($expected, array_intersect_key($params, $expected));
@@ -247,6 +250,9 @@ final class WafTest extends TestCase
             conditions: [],
             difficulty: 1,
             ttl: 1,
+            password: "password",
+            attempts: 1,
+            attemptsInterval: 1,
             schedule: []
         );
 
@@ -280,7 +286,7 @@ final class WafTest extends TestCase
                 '/waf/rules/challenge/%3CRULE_ID%3E',
                 Mockery::any(),
                 Mockery::on(function (array $params): bool {
-                    $this->assertSame(['ruleId', 'resourceType', 'resourceId', 'name', 'description', 'challengeType', 'priority', 'enabled', 'conditions', 'difficulty', 'ttl', 'schedule'], array_keys($params));
+                    $this->assertSame(['ruleId', 'resourceType', 'resourceId', 'name', 'description', 'challengeType', 'priority', 'enabled', 'conditions', 'difficulty', 'ttl', 'password', 'attempts', 'attemptsInterval', 'schedule'], array_keys($params));
                     $expected = [
                         'ruleId' => "<RULE_ID>",
                         'resourceType' => "api",
@@ -293,6 +299,9 @@ final class WafTest extends TestCase
                         'conditions' => [],
                         'difficulty' => 1,
                         'ttl' => 1,
+                        'password' => "password",
+                        'attempts' => 1,
+                        'attemptsInterval' => 1,
                         'schedule' => [],
                     ];
                     $this->assertSame($expected, array_intersect_key($params, $expected));
@@ -317,6 +326,9 @@ final class WafTest extends TestCase
             conditions: [],
             difficulty: 1,
             ttl: 1,
+            password: "password",
+            attempts: 1,
+            attemptsInterval: 1,
             schedule: []
         );
 
